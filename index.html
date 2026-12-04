@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyrim Voicepack — Covered Mods Directory</title>
+  <style>
+    :root {
+      --bg: #0e1116;
+      --surface: #161b22;
+      --surface-hover: #1e2530;
+      --border: #2a323e;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #d4a359;
+      --accent-soft: rgba(212, 163, 89, 0.14);
+      --accent-hover: #e5b86e;
+      --blue: #58a6ff;
+      --blue-soft: rgba(88, 166, 255, 0.14);
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14);
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 28px 20px 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    h1 span {
+      color: var(--accent);
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .stat-pill strong {
+      color: var(--text);
+      margin-right: 4px;
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 300px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    #searchInput {
+      width: 100%;
+      padding: 12px 40px 12px 42px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    #searchInput:focus {
+      border-color: var(--accent);
+    }
+    #clearBtn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 4px 8px;
+      display: none;
+    }
+    #clearBtn:hover { color: #fff; }
+
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-label input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Alphabet Bar */
+    .alpha-bar {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+    .alpha-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .alpha-btn:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+    .alpha-btn.active {
+      background: var(--accent);
+      color: #0e1116;
+    }
+
+    /* Results bar */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .results-meta strong { color: var(--text); }
+
+    /* Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #1c222b;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-hover); }
+    td {
+      padding: 12px 16px;
+      vertical-align: middle;
+    }
+    .plugin-cell {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #c9d1d9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      opacity: 0.55;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    tr:hover .copy-btn { opacity: 1; }
+    .copy-btn:hover {
+      border-color: var(--border);
+      background: var(--bg);
+      color: var(--accent);
+    }
+    .mod-name {
+      font-weight: 500;
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-main {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .badge-kaidan {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .mod-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: var(--green);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: filter 0.15s;
+    }
+    .mod-link:hover {
+      filter: brightness(1.18);
+      text-decoration: underline;
+    }
+    .no-link {
+      color: #484f58;
+      font-size: 0.82rem;
+    }
+    mark {
+      background: rgba(212, 163, 89, 0.35);
+      color: #fff;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      thead { display: none; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      tbody tr { padding: 12px 14px; }
+      td { padding: 4px 0; }
+      .plugin-cell { font-size: 0.8rem; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Voicepack <span>Mod Coverage</span></h1>
+      <p class="subtitle">Search by mod name or plugin filename (.esp / .esm) to check if your Skyrim Special Edition mod is covered by this voicepack.</p>
+      <div class="stats">
+        <div class="stat-pill"><strong id="statTotal">0</strong> Covered Plugins</div>
+        <div class="stat-pill"><strong id="statMain">0</strong> Main Pack</div>
+        <div class="stat-pill"><strong id="statKaidan">0</strong> Kaidan &amp; Add-ons</div>
+        <div class="stat-pill"><strong id="statLinks">0</strong> Direct Mod Links</div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Search mods or plugins (e.g., Inigo, Vigilant, 3DNPC, Kaidan, Gore)..." autocomplete="off" />
+          <button id="clearBtn" title="Clear search">&times;</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="pills" id="catPills">
+          <button class="pill active" data-cat="all">All Plugins</button>
+          <button class="pill" data-cat="Main Voicepack">Main Voicepack</button>
+          <button class="pill" data-cat="Kaidan & Add-ons">Kaidan &amp; Add-ons</button>
+        </div>
+        <label class="toggle-label">
+          <input type="checkbox" id="linksOnlyToggle" />
+          Only show mods with direct links
+        </label>
+      </div>
+
+      <div class="alpha-bar" id="alphaBar"></div>
+    </section>
+
+    <div class="results-meta">
+      <div>Showing <strong id="shownCount">0</strong> of <strong id="totalCount">0</strong> plugins</div>
+      <div id="activeFilterNote"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 34%;">Plugin Name</th>
+            <th style="width: 38%;">Actual Mod Name</th>
+            <th style="width: 14%;">Pack</th>
+            <th style="width: 14%;">Mod Page</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <strong>No matching mods found</strong>
+        Try searching by the plugin filename (.esp) or a shorter keyword.
+      </div>
+    </div>
+
+    <footer>
+      Tip: Click the copy icon next to any plugin name to copy its exact filename.
+    </footer>
+  </div>
+
+  <script>
+    const MODS = [{"p": "BWB - Kaidan 2 Auto Sleep For Me Now Patch.esp", "n": "Kaidan 2 Extended Edition - Auto Sleep For Me Now Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "BWB - Kaidan 2 Beyond Skyrim Bruma Patch.esp", "n": "Kaidan 2 Extended Edition - Beyond Skyrim: Bruma Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "BWB - Kaidan 2 Extra Dialogue.esp", "n": "Kaidan 2 Extended Edition (Extra Dialogue)", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "EAS - IF Patch.esp", "n": "Eating Animations and Sounds - Kaidan Immersive Features Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "IF-CatsLife.esp", "n": "Kaidan Immersive Features - A Cat's Life Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - Alternate Start Quest.esp", "n": "Kaidan - Alternate Start Quest (Transgressions Unknown)", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - CC Pets.esp", "n": "Kaidan - Creation Club Pets Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - Helgen Reborn.esp", "n": "Kaidan - Helgen Reborn Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - Immersive Features.esp", "n": "Kaidan - Immersive Features", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - LotD Patch.esp", "n": "Kaidan - Legacy of the Dragonborn Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - Survival - iNeed.esp", "n": "Kaidan Survival - iNeed Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - Survival - Last Seed.esp", "n": "Kaidan Survival - Last Seed Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - Survival - Sunhelm Cold.esp", "n": "Kaidan Survival - SunHelm Cold Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - Survival - Sunhelm.esp", "n": "Kaidan Survival - SunHelm Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan - Survival.esp", "n": "Kaidan - Survival", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "Kaidan IF - Blackthorn.esp", "n": "Kaidan Immersive Features - Blackthorn Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "YameteKudasai.esp", "n": "Yamete Kudasai (NSFW / LoversLab)", "l": "LoversLab File Page", "u": "https://www.loverslab.com/files/file/23123-yamete-kudasai/", "s": "Verified", "c": "Kaidan & Add-ons"}, {"p": "00Taliesin.esp", "n": "The Thalmor's Shadow - Taliesin (Custom Voiced Follower)", "l": "Nexus Mods (#93413)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/93413", "s": "Verified", "c": "Main Voicepack"}, {"p": "018Auri.esp", "n": "Song of the Green (Auri Follower)", "l": "Nexus Mods (#11278)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/11278", "s": "Verified", "c": "Main Voicepack"}, {"p": "018AuriVIGILANTPatch.esp", "n": "Song of the Green (Auri Follower) - VIGILANT Commentary Patch", "l": "Nexus Mods (#11278)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/11278", "s": "Verified", "c": "Main Voicepack"}, {"p": "0Kaidan.esp", "n": "Kaidan 2", "l": "Nexus Mods (#19075)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/19075", "s": "Verified", "c": "Main Voicepack"}, {"p": "3DNPC - Quest Requirement Tweaks.esp", "n": "Interesting NPCs - Quest Requirement Tweaks", "l": "Nexus Mods (#77341)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/77341", "s": "Verified", "c": "Main Voicepack"}, {"p": "3DNPC Text Fixes.esp", "n": "JaySerpa's Small Mods and Resources (3DNPC - Text Fixes)", "l": "Nexus Mods (#97490)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/97490", "s": "Verified", "c": "Main Voicepack"}, {"p": "3DNPC.esp", "n": "Interesting NPCs SE (3DNPC)", "l": "Nexus Mods (#29194)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/29194", "s": "Verified", "c": "Main Voicepack"}, {"p": "3DNPCSminorfixes.esp", "n": "3dnpcs Fixes and Tweaks (3dnpcs Minor Fixes)", "l": "Nexus Mods (#131274)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/131274", "s": "Verified", "c": "Main Voicepack"}, {"p": "A new debt additional options.esp", "n": "A New Debt - Alternative Solutions", "l": "Nexus Mods (#148607)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/148607", "s": "Verified", "c": "Main Voicepack"}, {"p": "A Steward for Dawnstar.esp", "n": "A Steward for Dawnstar", "l": "Nexus Mods (#129588)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/129588", "s": "Verified", "c": "Main Voicepack"}, {"p": "Administer Potions.esp", "n": "Administer Potions (ADMP)", "l": "Nexus Mods (#24127)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/24127", "s": "Verified", "c": "Main Voicepack"}, {"p": "AdoptionAndMovingFix.esp", "n": "Adoption and Moving Fix (Gate to Sovngarde / Hearthfire Fix)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "AFDI - TG Alternative Endings Patch.esp", "n": "Aetherium Forge Destroys Items (AFDI) - TG Alternative Endings Patch", "l": "Nexus Mods (#114021)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/114021", "s": "Verified", "c": "Main Voicepack"}, {"p": "Alchemical Appraisal Services.esp", "n": "Alchemical Appraisal Services", "l": "Nexus Mods (#107344)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/107344", "s": "Verified", "c": "Main Voicepack"}, {"p": "Alternate Perspective - Gate to Sovngarde Edition.esp", "n": "Alternate Perspective - Voiced Add-On (Gate to Sovngarde Edition)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "AlternatePerspective.esp", "n": "Alternate Perspective - Alternate Start", "l": "Nexus Mods (#50307)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/50307", "s": "Verified", "c": "Main Voicepack"}, {"p": "Andrealphus Jobs Overhaul - MASTER.esp", "n": "Andrealletius Jobs Overhaul (AJO)", "l": "Nexus Mods (#109363)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/109363", "s": "Verified", "c": "Main Voicepack"}, {"p": "AngisCampTweaks.esp", "n": "Angi's Camp Tweaks", "l": "Nexus Mods (#44914)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/44914", "s": "Verified", "c": "Main Voicepack"}, {"p": "Animunculi Override Training.esp", "n": "Animunculi Override - Dwemer Automaton Hacking Minigame (CSF Add-on)", "l": "Nexus Mods (#114546)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/114546", "s": "Verified", "c": "Main Voicepack"}, {"p": "AP - Missile Additional Bruma Starts.esp", "n": "Missile's Additional Starts for Alternate Perspective (Bruma Add-on)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "AP - Missile Additional Starts.esp", "n": "Missile's Additional Starts for Alternate Perspective", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "AranDiKono.esp", "n": "Aran di Kono", "l": "Nexus Mods (#98194)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/98194", "s": "Verified", "c": "Main Voicepack"}, {"p": "AretinoHome.esp", "n": "Restoring the Aretino Residence SE", "l": "Nexus Mods (#30447)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/30447", "s": "Verified", "c": "Main Voicepack"}, {"p": "Artificer.esp", "n": "Artificer - An Artifact Overhaul", "l": "Nexus Mods (#99619)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/99619", "s": "Verified", "c": "Main Voicepack"}, {"p": "At Your Own Pace - College of Winterhold.esp", "n": "At Your Own Pace (College of Winterhold Module)", "l": "Nexus Mods (#52704)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/52704", "s": "Verified", "c": "Main Voicepack"}, {"p": "At Your Own Pace - Companions.esp", "n": "At Your Own Pace (Companions Module)", "l": "Nexus Mods (#52704)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/52704", "s": "Verified", "c": "Main Voicepack"}, {"p": "At Your Own Pace - Dark Brotherhood.esp", "n": "At Your Own Pace (Dark Brotherhood Module)", "l": "Nexus Mods (#52704)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/52704", "s": "Verified", "c": "Main Voicepack"}, {"p": "At Your Own Pace - Main Quest.esp", "n": "At Your Own Pace (Main Quest Module)", "l": "Nexus Mods (#52704)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/52704", "s": "Verified", "c": "Main Voicepack"}, {"p": "At Your Own Pace - Misc.esp", "n": "At Your Own Pace (Misc Module)", "l": "Nexus Mods (#52704)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/52704", "s": "Verified", "c": "Main Voicepack"}, {"p": "At Your Own Pace - Thieves Guild.esp", "n": "At Your Own Pace (Thieves Guild Module)", "l": "Nexus Mods (#52704)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/52704", "s": "Verified", "c": "Main Voicepack"}, {"p": "Auri3DNPC_patch.esp", "n": "Auri 3DNPC Banter Patch", "l": "Nexus Mods (#154104)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/154104", "s": "Verified", "c": "Main Voicepack"}, {"p": "AuthenticCWFollowers.esp", "n": "Authentic Civil War Followers Hadvar and Ralof SE", "l": "Nexus Mods (#72000)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/72000", "s": "Verified", "c": "Main Voicepack"}, {"p": "AuthenticSindingFollower.esp", "n": "Authentic Sinding Werewolf Follower SE", "l": "Nexus Mods (#33517)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/33517", "s": "Verified", "c": "Main Voicepack"}, {"p": "Autographs.esp", "n": "Autographs (Of Skyrim)", "l": "Nexus Mods (#100385)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/100385", "s": "Verified", "c": "Main Voicepack"}, {"p": "AX ValSerano-CC.esp", "n": "Val Serano - Pirate Follower and Quest Adventure (CC Patch)", "l": "Nexus Mods (#103669)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/103669", "s": "Verified", "c": "Main Voicepack"}, {"p": "AX ValSerano-CoWQE.esp", "n": "Val Serano - Pirate Follower and Quest Adventure (CoWQE Patch)", "l": "Nexus Mods (#103669)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/103669", "s": "Verified", "c": "Main Voicepack"}, {"p": "AX ValSerano-DaedricShrinesAIO.esp", "n": "Val Serano - Pirate Follower and Quest Adventure (Daedric Shrines AIO Patch)", "l": "Nexus Mods (#103669)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/103669", "s": "Verified", "c": "Main Voicepack"}, {"p": "AX ValSerano-SSEC.esp", "n": "Val Serano - Pirate Follower and Quest Adventure (SSEC Patch)", "l": "Nexus Mods (#103669)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/103669", "s": "Verified", "c": "Main Voicepack"}, {"p": "AX ValSerano-USSEP.esp", "n": "Val Serano - Pirate Follower and Quest Adventure (USSEP Patch)", "l": "Nexus Mods (#103669)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/103669", "s": "Verified", "c": "Main Voicepack"}, {"p": "AX ValSerano.esp", "n": "Val Serano - Pirate Follower and Quest Adventure", "l": "Nexus Mods (#103669)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/103669", "s": "Verified", "c": "Main Voicepack"}, {"p": "BardExcavation.esp", "n": "Bards College Excavation", "l": "Nexus Mods (#36950)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/36950", "s": "Verified", "c": "Main Voicepack"}, {"p": "BetalillesHammerfellQuestBundle.esp", "n": "Betalille's Hammerfell Quests Bundle - The Gray Cowl of Nocturnal", "l": "Nexus Mods (#89977)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/89977", "s": "Verified", "c": "Main Voicepack"}, {"p": "Better Skyrim Parties.esp", "n": "Better Skyrim Parties - Weddings - Funerals - Crowd Events Overhaul", "l": "Nexus Mods (#102594)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/102594", "s": "Verified", "c": "Main Voicepack"}, {"p": "BeyondSkyrimMerchant.esp", "n": "Beyond Skyrim - Wares of Tamriel SE", "l": "Nexus Mods (#31519)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/31519", "s": "Verified", "c": "Main Voicepack"}, {"p": "Bittercup - Tweaks and Enhancements.esp", "n": "CC Bittercup - Tweaks and Enhancements (BitTE)", "l": "Nexus Mods (#81665)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/81665", "s": "Verified", "c": "Main Voicepack"}, {"p": "Bittercup - Voiced.esp", "n": "Voiced Narrative - Bittercup (Creation Club)", "l": "Nexus Mods (#159925)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/159925", "s": "Verified", "c": "Main Voicepack"}, {"p": "Bloodchill Manor - Voiced.esp", "n": "Voiced Narrative - Bloodchill Manor (Creation Club)", "l": "Nexus Mods (#107987)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/107987", "s": "Verified", "c": "Main Voicepack"}, {"p": "BoethiahCalling_AlternativeQuest.esp", "n": "Boethiah's Calling - Alternate Questline", "l": "Nexus Mods (#121499)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/121499", "s": "Verified", "c": "Main Voicepack"}, {"p": "BountiesRedone_Missives_Bruma.esp", "n": "Headhunter - Bounties Redone (Missives Bruma Patch)", "l": "Nexus Mods (#51847)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/51847", "s": "Verified", "c": "Main Voicepack"}, {"p": "BountiesRedone_MissivesExtension.esp", "n": "Headhunter - Bounties Redone (Missives Extension)", "l": "Nexus Mods (#51847)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/51847", "s": "Verified", "c": "Main Voicepack"}, {"p": "BPUFXelzazFollower.esp", "n": "Xelzaz - Custom Fully Voiced Argonian Telvanni Follower", "l": "Nexus Mods (#62893)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/62893", "s": "Verified", "c": "Main Voicepack"}, {"p": "BPUFXelzazFollowerAE.esp", "n": "Xelzaz (Anniversary Edition / Creation Club Patch)", "l": "Nexus Mods (#62893)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/62893", "s": "Verified", "c": "Main Voicepack"}, {"p": "BPUFXelzazFollowerMiasma.esp", "n": "Xelzaz (Miasma Patch)", "l": "Nexus Mods (#62893)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/62893", "s": "Verified", "c": "Main Voicepack"}, {"p": "BPUFXelzazFollowerSirenroot.esp", "n": "Xelzaz (Sirenroot Patch)", "l": "Nexus Mods (#62893)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/62893", "s": "Verified", "c": "Main Voicepack"}, {"p": "BreathingAbyssRemake.esp", "n": "The Breathing Abyss - Lovecraft Inspired Mod", "l": "Nexus Mods (#141216)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/141216", "s": "Verified", "c": "Main Voicepack"}, {"p": "Bring Meeko to Lod.esp", "n": "Bring Meeko To Lod", "l": "Nexus Mods (#25246)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/25246", "s": "Verified", "c": "Main Voicepack"}, {"p": "BSHeartland - Unofficial Fixes.esp", "n": "Beyond Skyrim - Bruma - Unofficial Fixes (UBF)", "l": "Nexus Mods (#103156)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/103156", "s": "Verified", "c": "Main Voicepack"}, {"p": "BSHeartland.esm", "n": "Beyond Skyrim - Bruma SE", "l": "Nexus Mods (#10917)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/10917", "s": "Verified", "c": "Main Voicepack"}, {"p": "BWB - Kaidan 2 Extra Dialogue.esp", "n": "Kaidan 2 Extended Edition (Extra Dialogue)", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Main Voicepack"}, {"p": "BWB - Kaidan 2 Skyrim's Got Talent Patch.esp", "n": "Kaidan 2 - Skyrim's Got Talent Patch", "l": "Nexus Mods (#63348)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/63348", "s": "Verified", "c": "Main Voicepack"}, {"p": "CamillaGetsMarried.esp", "n": "Camilla Gets Married", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Candlehearth.esp", "n": "Candlehearth - An Inn Overhaul", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CaranthirTowerReborn.esp", "n": "Caranthir Tower Reborn SE", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CarriageAndStableDialogues.esp", "n": "Carriage and Stable Dialogue Overhaul", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Caught Red Handed - Quest Expansion.esp", "n": "Caught Red Handed - Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CC Farming - Tweaks and Enhancements.esp", "n": "CC Farming - Tweaks Enhancements and Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CC Gallows Hall - Tweaks and Enhancements.esp", "n": "CC Gallows Hall - Tweaks and Enhancements", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CC_Menagerie.esp", "n": "Creation Club - Menagerie Add-on / Patch", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "ccBGSSSE001-Fish.esm", "n": "Fishing (Official Creation Club / AE)", "l": "UESP Wiki (Official CC)", "u": "https://en.uesp.net/wiki/Skyrim:Fishing", "s": "Verified", "c": "Main Voicepack"}, {"p": "ccBGSSSE025-AdvDSGS.esm", "n": "Saints & Seducers (Official Creation Club / AE)", "l": "UESP Wiki (Official CC)", "u": "https://en.uesp.net/wiki/Skyrim:Saints_%26_Seducers", "s": "Verified", "c": "Main Voicepack"}, {"p": "CFTQ.esp", "n": "CFTQ (Quest Mod)", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "City Bag Checks.esp", "n": "City Bag Checks", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Civil War Champions - Reduced Cut.esp", "n": "Civil War Champions - Reduced Cut", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Civil War Couriers Framework.esp", "n": "Civil War Couriers Framework", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Civil War Overhaul.esp", "n": "Civil War Overhaul - Redux", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CivilWarQuestlineFixedAF - CWO JBD Extended Patch.esp", "n": "Civil War Questline Fixed AF - CWO & JBD Extended Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CivilWarQuestlineFixedAF - JBD Patch.esp", "n": "Civil War Questline Fixed AF - JBD Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CivilWarQuestlineFixedAF.esp", "n": "Civil War Questline Fixed AF", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Clockwork.esp", "n": "Clockwork (SSE)", "l": "Nexus Mods (#4155)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/4155", "s": "Verified", "c": "Main Voicepack"}, {"p": "College Of Winterhold - Quest Expansion.esp", "n": "College of Winterhold - Quest Expansion", "l": "Nexus Mods (#66666)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/66666", "s": "Verified", "c": "Main Voicepack"}, {"p": "CollegeEntry.esp", "n": "College of Winterhold Entry Requirements", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Companions Dialogue Bundle.esp", "n": "Companions Dialogue Bundle", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CrossbowIntegration.esp", "n": "Crossbow Integration (Creation Club)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CWE Taluri fix.esp", "n": "Capital Whiterun Expansion (CWE) - Taluri Fix", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "CWE_DialogueAddon.esp", "n": "Capital Whiterun Expansion (CWE) - Dialogue Addon", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "DAC0da.esm", "n": "DAC0DA (by Vicn)", "l": "Nexus Mods (#134405)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/134405", "s": "Verified", "c": "Main Voicepack"}, {"p": "Damsels in Distress.esp", "n": "Damsels in Distress (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Damsels The Caged Rose.esp", "n": "Damsels in Distress - The Caged Rose (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Dawnguard - TnE - Serana Necro Dialogue.esp", "n": "Dawnguard - Tweaks and Enhancements (Serana Necro Dialogue Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Dawnguard.esm", "n": "The Elder Scrolls V: Skyrim - Dawnguard (Official DLC)", "l": "UESP Wiki (Official DLC)", "u": "https://en.uesp.net/wiki/Skyrim:Dawnguard", "s": "Verified", "c": "Main Voicepack"}, {"p": "DD_Helpers.esp", "n": "Devious Devices Helpers (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Defeat the Dragon Cult.esp", "n": "Defeat the Dragon Cult", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Delay Bleak Falls Barrow.esp", "n": "Delay Bleak Falls Barrow", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Denizens of Morthal_Lollia.esp", "n": "Denizens of Morthal - Dialogue and Character Expander", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Destroy the Dark Brotherhood - Quest Expansion.esp", "n": "Destroy the Dark Brotherhood - Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Devious Devices - Integration.esm", "n": "Devious Devices SE - Integration (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Devious Lore.esp", "n": "Devious Lore (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "dg04bjornfollower.esp", "n": "Bjorn - Fully Voiced Follower", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "dkHousecarlDialogueExpansionArgis.esp", "n": "Housecarl Dialogue Expansion - Argis the Bulwark", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "DominionUsesSanca.esp", "n": "Dominion Uses Sanca (Mod / Patch)", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "Dragonborn.esm", "n": "The Elder Scrolls V: Skyrim - Dragonborn (Official DLC)", "l": "UESP Wiki (Official DLC)", "u": "https://en.uesp.net/wiki/Skyrim:Dragonborn", "s": "Verified", "c": "Main Voicepack"}, {"p": "DragonWar.esp", "n": "Dragon War - A Dragon Overhaul", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "DSQuestPack.esp", "n": "The DoubtSuspended Quest Pack", "l": "Nexus Mods (#4929)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/4929", "s": "Verified", "c": "Main Voicepack"}, {"p": "Dwarfsphere.esp", "n": "Project AHO", "l": "Nexus Mods (#15996)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/15996", "s": "Verified", "c": "Main Voicepack"}, {"p": "Dynamic NPC Hairstyles DnB Patch.esp", "n": "Dynamic NPC Hairstyles - DnB Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Dynamic NPC Hairstyles.esp", "n": "Dynamic NPC Hairstyles", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "DynamicMercenaryFees.esp", "n": "Dynamic Mercenary Fees", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "DZ08_Melana.esp", "n": "Melana the War Maiden - Custom Voiced Follower", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Easter Egg 2.esp", "n": "Easter Egg 2", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "ECSS - Merlin Patch.esp", "n": "Extended Cut: Saints and Seducers (ECSS) - Merlin Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ECSS - Ruin's Edge Patch.esp", "n": "Extended Cut: Saints and Seducers (ECSS) - Ruin's Edge Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ECSS - Shadowrend Patch.esp", "n": "Extended Cut: Saints and Seducers (ECSS) - Shadowrend Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "EmberMiners.esp", "n": "Ember Miners", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Environs - Abandoned Abodes.esp", "n": "Environs - Abandoned Abodes", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Environs - Hroggars House - Denizens of Morthal Patch.esp", "n": "Environs - Hroggar's House (Denizens of Morthal Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Environs - Hroggars House.esp", "n": "Environs - Hroggar's House", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Environs - Riften Warehouse.esp", "n": "Environs - Riften Warehouse", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Environs - Shrines of Talos.esp", "n": "Environs - Shrines of Talos", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "evangeline.esp", "n": "Evangeline - Custom Voiced Breton Spellsword Follower", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "EVGATMielbarr.esp", "n": "EVG Animated Traversal - Mielbarr", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "evgSIRENROOT.esm", "n": "SIRENROOT - Deluge of Deceit", "l": "Nexus Mods (#70917)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/70917", "s": "Verified", "c": "Main Voicepack"}, {"p": "Extended Hireling Dialogue Belrand.esp", "n": "Extended Hireling Dialogue - Belrand", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FaceSculptorExpanded.esp", "n": "Face Sculptor Expanded", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Faction - Pit Fighter - Revamped.esp", "n": "Faction - Pit Fighter Revamped", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FalkreathShades.esp", "n": "Shades of Falkreath", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FamilyManSinding.esp", "n": "Family Man Sinding", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Fare Thee Well_Lollia.esp", "n": "Fare Thee Well - Spouses and Children Give Blessings", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Farming - Voiced.esp", "n": "Voiced Narrative - Farming (Creation Club)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FavorOrc.esp", "n": "Favor Orc (Orc Stronghold Favor Mod)", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "FDE Aela Part 2.esp", "n": "Follower Dialogue Expansion - Aela the Huntress (Part 2)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Aela.esp", "n": "Follower Dialogue Expansion - Aela the Huntress", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Eola.esp", "n": "Follower Dialogue Expansion - Eola", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Erik.esp", "n": "Follower Dialogue Expansion - Erik the Slayer", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Faendal.esp", "n": "Follower Dialogue Expansion - Faendal", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Jenassa Part 2.esp", "n": "Follower Dialogue Expansion - Jenassa (Part 2)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Jenassa.esp", "n": "Follower Dialogue Expansion - Jenassa", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Lydia.esp", "n": "Follower Dialogue Expansion - Lydia", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Marcurio.esp", "n": "Follower Dialogue Expansion - Marcurio", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Mjoll.esp", "n": "Follower Dialogue Expansion - Mjoll the Lioness", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Rayya.esp", "n": "Follower Dialogue Expansion - Rayya", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FDE Uthgerd.esp", "n": "Follower Dialogue Expansion - Uthgerd the Unbroken", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "feris.esp", "n": "Feris - Custom Voiced Follower", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Finding_Derkeethus.esp", "n": "Finding Derkeethus", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Finding_Helgi_and_Laelette.esp", "n": "Finding Helgi and Laelette - A Laid to Rest Overhaul", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Fists of Fury - Skyrim.esp", "n": "Fists of Fury - Skyrim", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Flow-TGDestroy.esp", "n": "Destroy the Thieves Guild (Flow)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Follower Slavery Mod.esp", "n": "Follower Slavery Mod (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "FollowerDeathChance.esp", "n": "Follower Death and Injury Chance", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ForgottenCity - Good Ending Tweaks.esp", "n": "The Forgotten City - Good Ending Tweaks", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ForgottenCity.esp", "n": "The Forgotten City", "l": "Nexus Mods (#1179)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/1179", "s": "Verified", "c": "Main Voicepack"}, {"p": "Fortune's Trade House.esp", "n": "Fortune's Trade House", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Frea Lightweight Dialogue Expansion.esp", "n": "Frea - Lightweight Dialogue Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Ghosts of the Tribunal - Voiced.esp", "n": "Voiced Narrative - Ghosts of the Tribunal (Creation Club)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Gladys.esp", "n": "Gladys the Corgi - A Custom Dog Follower Mod", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Gore - SaSEC.esp", "n": "Gore - A Companion Mod (Saints & Seducers Extended Cut Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Gore - Vigilant.esp", "n": "Gore - A Companion Mod (VIGILANT Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "GORE.esp", "n": "Gore - A Companion Mod", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Gourmet - Skyrim on Skooma Patch.esp", "n": "Gourmet - A Cooking Overhaul (Skyrim on Skooma Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Gray Fox Cowl.esm", "n": "The Gray Cowl of Nocturnal SE", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "GTS - Boat Patch.esp", "n": "Gate to Sovngarde - Boat Patch", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - City Cleanup Service.esp", "n": "Gate to Sovngarde - City Cleanup Service", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - Civil War Fun Times.esp", "n": "Gate to Sovngarde - Civil War Fun Times", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - College New Path.esp", "n": "Gate to Sovngarde - College New Path", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - Dac0da.esp", "n": "Gate to Sovngarde - DAC0DA Patch", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - Dungeons Relocation.esp", "n": "Gate to Sovngarde - Dungeons Relocation", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - FDE.esp", "n": "Gate to Sovngarde - Follower Dialogue Expansion Patch", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - Frozen Heart Patch.esp", "n": "Gate to Sovngarde - Frozen Heart Patch", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - Miasma.esp", "n": "Gate to Sovngarde - Miasma Patch", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - New Armors.esp", "n": "Gate to Sovngarde - New Armors", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - New Characters.esp", "n": "Gate to Sovngarde - New Characters", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS - Vigilant.esp", "n": "Gate to Sovngarde - VIGILANT Patch", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - CC Stuff Part 2.esp", "n": "Gate to Sovngarde Patches - Creation Club Stuff (Part 2)", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - CC Stuff.esp", "n": "Gate to Sovngarde Patches - Creation Club Stuff", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - Children.esp", "n": "Gate to Sovngarde Patches - Children", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - Followers.esp", "n": "Gate to Sovngarde Patches - Followers", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - Food.esp", "n": "Gate to Sovngarde Patches - Food", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - Landscapes Part 2.esp", "n": "Gate to Sovngarde Patches - Landscapes (Part 2)", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - OWL.esp", "n": "Gate to Sovngarde Patches - Open World Loot (OWL)", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - Quests.esp", "n": "Gate to Sovngarde Patches - Quests", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - Remove Rubble Hotfix.esp", "n": "Gate to Sovngarde Patches - Remove Rubble Hotfix", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - Scion.esp", "n": "Gate to Sovngarde Patches - Scion", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS Patches - Trees and Landscapes.esp", "n": "Gate to Sovngarde Patches - Trees and Landscapes", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "GTS_Traits.esp", "n": "Gate to Sovngarde - Traits", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "Guard Dialogue Overhaul.esp", "n": "Guard Dialogue Overhaul SE", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "guardencounters.esp", "n": "Guard Encounters", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "H2HBooksandTrainers.esp", "n": "Hand to Hand - An Adamant Addon (Books and Trainers)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Haem Projects Goblands.esp", "n": "Carved Brink (by Haem Projects)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "HammetDungeon03.esm", "n": "Hammet's Dungeon Pack", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "HarvestYourBlood.esp", "n": "Harvest Your Blood", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Headhunter - Bounties Redone.esp", "n": "Headhunter - Bounties Redone", "l": "Nexus Mods (#51847)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/51847", "s": "Verified", "c": "Main Voicepack"}, {"p": "HearthFires - 3DNPC.esp", "n": "HearthFires - Interesting NPCs Adoption Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "HearthFires - AretinoHome Adoption.esp", "n": "HearthFires - Aretino Home Adoption Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "HearthFires - Bluesky Hall Adoption.esp", "n": "HearthFires - Bluesky Hall Adoption Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "HearthFires - Wyrmstooth Adoption.esp", "n": "HearthFires - Wyrmstooth Adoption Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "HearthFires.esm", "n": "The Elder Scrolls V: Skyrim - Hearthfire (Official DLC)", "l": "UESP Wiki (Official DLC)", "u": "https://en.uesp.net/wiki/Skyrim:Hearthfire", "s": "Verified", "c": "Main Voicepack"}, {"p": "HeartOfTheReach.esp", "n": "Heart of the Reach", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Hendraheim - Tweaks and Enhancements.esp", "n": "CC Hendraheim - Tweaks and Enhancements", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "HLIORemi.esp", "n": "Remiel - Custom Voiced Dwemer Specialist and Companion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Holidays.esp", "n": "Holidays", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Honed Metal Revoiced.esp", "n": "Honed Metal - Voiced (Revoiced)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "HonedMetal.esp", "n": "Honed Metal - NPC Crafting and Enchanting Services", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Horses for Followers.esp", "n": "Horses for Followers", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "HouseOfHorrorsQuestExpansion.esp", "n": "House of Horrors - Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "IDE Companions.esp", "n": "Immersive Dialogue Expansion - Companions", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "IDE Jorrvaskr.esp", "n": "Immersive Dialogue Expansion - Jorrvaskr", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "IDE Thalmor.esp", "n": "Immersive Dialogue Expansion - Thalmor", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "IDE Volkihar.esp", "n": "Immersive Dialogue Expansion - Volkihar", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Immersive Encounters.esp", "n": "Immersive World Encounters SE", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Immersive Rejections.esp", "n": "Immersive Rejections", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Immersive Speechcraft.esp", "n": "Immersive Speechcraft SE", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ImmersiveInteractions.esp", "n": "Immersive Interactions - Animated Actions", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Infiltration - Quest Expansion.esp", "n": "Infiltration - Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Inigo.esp", "n": "INIGO", "l": "Nexus Mods (#1461)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/1461", "s": "Verified", "c": "Main Voicepack"}, {"p": "Innocence Lost - Quest Expansion.esp", "n": "Innocence Lost - Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Jarl Balgruuf Dilemma Extended.esp", "n": "Jarl Balgruuf Dilemma Extended", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "JELWyrmstoothCausePatch.esp", "n": "Wyrmstooth - The Cause Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "JK's Castle Dour.esp", "n": "JK's Castle Dour", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Kaidan - Immersive Features.esp", "n": "Kaidan - Immersive Features", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Main Voicepack"}, {"p": "Kaidan - Survival - iNeed.esp", "n": "Kaidan Survival - iNeed Patch", "l": "Kaidanmod.com AIO Installer", "u": "https://kaidanmod.com/all-in-one-installer/", "s": "Verified", "c": "Main Voicepack"}, {"p": "Khash The Argonian.esp", "n": "Khash The Argonian (Custom Fully Voiced Follower)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ksws07_quest.esm", "n": "The Frozen Heart - Quest Mod", "l": "Nexus Mods (#159911)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/159911", "s": "Verified", "c": "Main Voicepack"}, {"p": "kvdFollowerStats.esl", "n": "Lore friendly - Follower Stats in a nutshell", "l": "Nexus Mods (#66826)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/66826", "s": "Verified", "c": "Main Voicepack"}, {"p": "KW-Kaidan.esp", "n": "Kaidan Revoiced - Community Expansion (KRCE) / Kaidan Workshop", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Kynareth Replaces Talos - Civil War Consequence.esp", "n": "Kynareth Replaces Talos - Civil War Consequence", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "KyneConsequences.esp", "n": "Kyne's Consequences", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Landscape and Water Fixes.esp", "n": "Landscape and Water Fixes", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Laura's Bondage Shop.esp", "n": "Laura's Bondage Shop (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "LCO_Icemoth.esp", "n": "Lawbringer / LCO - Icemoth", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Listen.esp", "n": "Listen - Dark Brotherhood Radiant Quests", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "LostGrimoire.esp", "n": "Lost Grimoire of Skyrim", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "LovelyLetter.esp", "n": "Lovely Letter Alternate Routes", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Lucien-BeyondSkyrimWOT-Patch.esp", "n": "Lucien - Beyond Skyrim: Wares of Tamriel Patch", "l": "Nexus Mods (#20035)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/20035", "s": "Verified", "c": "Main Voicepack"}, {"p": "Lucien-Bruma-Patch.esp", "n": "Lucien - Beyond Skyrim: Bruma Patch", "l": "Nexus Mods (#20035)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/20035", "s": "Verified", "c": "Main Voicepack"}, {"p": "Lucien-Camping-Patch.esp", "n": "Lucien - Creation Club Camping Patch", "l": "Nexus Mods (#20035)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/20035", "s": "Verified", "c": "Main Voicepack"}, {"p": "Lucien-ForgottenSeasons-Patch.esp", "n": "Lucien - Creation Club Forgotten Seasons Patch", "l": "Nexus Mods (#20035)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/20035", "s": "Verified", "c": "Main Voicepack"}, {"p": "Lucien-StaffOfSheogorath-Patch.esp", "n": "Lucien - Creation Club Staff of Sheogorath Patch", "l": "Nexus Mods (#20035)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/20035", "s": "Verified", "c": "Main Voicepack"}, {"p": "Lucien-StendarrsHammer-Patch.esp", "n": "Lucien - Creation Club Stendarr's Hammer Patch", "l": "Nexus Mods (#20035)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/20035", "s": "Verified", "c": "Main Voicepack"}, {"p": "Lucien-Umbra-Patch.esp", "n": "Lucien - Creation Club Umbra Patch", "l": "Nexus Mods (#20035)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/20035", "s": "Verified", "c": "Main Voicepack"}, {"p": "Lucien.esp", "n": "Lucien - Immersive Fully Voiced Male Follower", "l": "Nexus Mods (#20035)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/20035", "s": "Verified", "c": "Main Voicepack"}, {"p": "Maelstrom.esp", "n": "Maelstrom - Fully Voiced Follower and Quest Mod", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "MCWT_InescapableInsights_QaIS.esp", "n": "Misc. College of Winterhold Tweaks (Inescapable Insights - Quests Are In Skyrim Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Melea Entius Tweaks.esp", "n": "Melea Entius Tweaks", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Meridia.esp", "n": "Meridia's Order", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "MeridiaRevoiced.esp", "n": "Meridia Revoiced SE", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Merlin.esp", "n": "Merlin the Corgi - A Magical Dog Follower Mod", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Miasma.esp", "n": "Miasma", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Miri_Follower.esp", "n": "Miri - Custom Voiced Follower", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Misc Dialogue Edits - Alternate Perspective Patch.esp", "n": "Misc Dialogue Edits (Alternate Perspective Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Misc Dialogue Edits - Bring Meeko to Lod Patch.esp", "n": "Misc Dialogue Edits (Bring Meeko to Lod Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Misc Dialogue Edits.esp", "n": "Misc Dialogue Edits", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Miscellaneous Quests Are Favors.esp", "n": "Miscellaneous Quests Are Favors", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "missing follower dialogue fix - ussep patch.esp", "n": "Missing Follower Dialogue Fix (USSEP Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Missing Follower Dialogue Fix.esp", "n": "Missing Follower Dialogue Fix", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "missives - gray cowl patch.esp", "n": "Missives - The Gray Cowl of Nocturnal Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Missives - Heartland.esp", "n": "Missives - Beyond Skyrim: Bruma (Heartland) Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "missives - solstheim.esp", "n": "Missives - Solstheim Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Missives.esp", "n": "Missives", "l": "Nexus Mods (#17576)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/17576", "s": "Verified", "c": "Main Voicepack"}, {"p": "MissivesExpansion.esp", "n": "Missives Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "More Dialogue Options - Riverwood Trader Mess Patch.esp", "n": "More Dialogue Options (Riverwood Trader Mess Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "More Dialogue Options.esp", "n": "More Dialogue Options", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretodo.esp", "n": "More to Do", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "MoreToDoSoulCairn.esp", "n": "More to Do in the Soul Cairn", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosaycityguards.esp", "n": "More to Say (City Guards Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosayfalkreath.esp", "n": "More to Say (Falkreath Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosaygeneric.esp", "n": "More to Say (Generic Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosaykarthwasten.esp", "n": "More to Say (Karthwasten Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosayriften.esp", "n": "More to Say (Riften Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosayriverwood.esp", "n": "More to Say (Riverwood Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosayrorikstead.esp", "n": "More to Say (Rorikstead Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosayshorsstone.esp", "n": "More to Say (Shor's Stone Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosaywhiterun.esp", "n": "More to Say (Whiterun Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "moretosaywinterhold.esp", "n": "More to Say (Winterhold Module)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "MorrowindUsesDrams.esp", "n": "Morrowind Uses Drams", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "MorthalBarrow.esp", "n": "Morthal Barrow", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "mpThievesNightOnTheTown.esp", "n": "Thieves' Night on the Town", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "MS AYOP Patch.esp", "n": "At Your Own Pace (AYOP) Patch", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "Myrwatch - Tweaks and Enhancements.esp", "n": "CC Myrwatch - Tweaks and Enhancements", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Mysteries of the Dwemer - Quest Mod.esp", "n": "Mysteries of the Dwemer - Quest Mod", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Mythos - Gate To Sovngarde Edition.esp", "n": "Mythos - Gate to Sovngarde Edition", "l": "Gate to Sovngarde Collection", "u": "https://next.nexusmods.com/skyrimspecialedition/collections/qdurkx", "s": "Verified", "c": "Main Voicepack"}, {"p": "Mythos.esp", "n": "Mythos", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Nessa.esp", "n": "Nessa - Custom Voiced Follower", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Neutral Whiterun Guards.esp", "n": "Neutral Whiterun Guards", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "NightmarePlane.esp", "n": "Sleepwalking Into A Nightmare", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Nilheim_MiscQuestExpansion.esp", "n": "Nilheim - Misc Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "NPCs React To Invisibility.esp", "n": "NPCs React To Invisibility", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "NPCs React To Necromancy.esp", "n": "NPCs React To Necromancy", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "NPCs_Wear_Amulets_Of_Mara.esp", "n": "NPCs Wear Amulets of Mara PLUS", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "nwsFollowerFramework.esp", "n": "Nether's Follower Framework", "l": "Nexus Mods (#55653)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/55653", "s": "Verified", "c": "Main Voicepack"}, {"p": "OCW_Obscure's_CollegeofWinterhold.esp", "n": "Obscure's College of Winterhold", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "OldBlood.esp", "n": "Old Blood", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Once We Were Here - Quest Mod.esp", "n": "Once We Were Here - Quest Mod", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "OPPathOfTheTelvanni.esp", "n": "Path of the Telvanni", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Orpheus.esp", "n": "Orpheus - Custom Voiced Follower", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "PaarthurnaxQuestExpansion.esp", "n": "Paarthurnax - Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "PayTheCollegeEntryFee.esp", "n": "Pay the College Entry Fee", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Penitus_Oculatus.esp", "n": "Penitus Oculatus", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Pets of Skyrim - Voiced.esp", "n": "Voiced Narrative - Pets of Skyrim (Creation Club)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Pilgrim.esp", "n": "Pilgrim - A Religion Overhaul", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Pinepeak Crypt.esp", "n": "Pinepeak Crypt", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "priestsgrantblessings.esp", "n": "Priests Grant Blessings", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "PrisonerMod.esp", "n": "Before the End - Quest Mod", "l": "Nexus Mods (#142238)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/142238", "s": "Verified", "c": "Main Voicepack"}, {"p": "ProjectAHO - StartWhenYouWant.esp", "n": "Project AHO - Start When You Want", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Public Whore.esp", "n": "Public Whore (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "PWPatch.esp", "n": "Public Whore Patch (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Quest Fixes.esp", "n": "Quest Fixes", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "quest_pitfighter.esp", "n": "Faction - Pit Fighter", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "quest_pitfighter_dlc01.esp", "n": "Faction - Pit Fighter - Travels Add-On", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Recorder Follower Base.esp", "n": "Recorder - Standalone Fully Voiced Follower", "l": "Nexus Mods (#4718)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/4718", "s": "Verified", "c": "Main Voicepack"}, {"p": "Recorder Follower Patch.esp", "n": "Recorder - Standalone Fully Voiced Follower (Patch)", "l": "Nexus Mods (#4718)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/4718", "s": "Verified", "c": "Main Voicepack"}, {"p": "Redeeming Fultheim - Blades Quest Addon.esp", "n": "Redeeming Fultheim - A Blades Quest Addon", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Redguard Elite Armaments - Voiced Narrative.esp", "n": "Voiced Narrative - Redguard Elite Armaments (Creation Club)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Relationship Dialogue Overhaul.esp", "n": "Relationship Dialogue Overhaul - RDO SE", "l": "Nexus Mods (#1187)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/1187", "s": "Verified", "c": "Main Voicepack"}, {"p": "Remote Interactions.esp", "n": "Remote Interactions", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Respectful Ravyn.esp", "n": "Respectful Ravyn", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ReturnAegisbane.esp", "n": "Return Aegisbane", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Revealing Rune.esp", "n": "Revealing Rune", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "RiversideShack.esp", "n": "Riverside Shack", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Riverwood Trader Is A Mess.esp", "n": "Riverwood Trader Is A Mess", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "RiverwoodBandits.esp", "n": "Riverwood Bandits", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Sanctified Stolen Goods.esp", "n": "Sanctified Stolen Goods", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SaveTheIcerunner.esp", "n": "Save the Icerunner - Lights Out Alternate Routes", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Scorched.esp", "n": "Scorched", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "ScrappiesMatchmaker.esp", "n": "Scrappie's Matchmaker", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Scriptures-of-the-Dragon-Cult.esp", "n": "Scriptures of the Dragon Cult", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "secretofrorikstead.esp", "n": "Secret of Rorikstead", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Serana Dialogue Edit.esp", "n": "Serana Dialogue Edit - Skyrim Special Edition", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SeranaDialogAddon.esp", "n": "Serana Dialogue Add-On", "l": "Nexus Mods (#32161)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/32161", "s": "Verified", "c": "Main Voicepack"}, {"p": "Serious Civil War Fort Personnel.esp", "n": "Serious Civil War Fort Personnel", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Severin Manor Has A Price.esp", "n": "Severin Manor Has A Price", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SexLab Aroused Creatures.esp", "n": "SexLab Aroused Creatures (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SexLab Eager NPCs.esp", "n": "SexLab Eager NPCs (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SexLab-AmorousAdventures.esp", "n": "SexLab Amorous Adventures (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SexLab-Parasites.esp", "n": "SexLab Parasites (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SexLab_Solutions.esp", "n": "SexLab Solutions (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SexLabSkoomaWhore.esp", "n": "SexLab Skooma Whore (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ShiveringIslesUsesGibbers.esp", "n": "Shivering Isles Uses Gibbers", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Sidequests of Skyrim.esp", "n": "Sidequests of Skyrim", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SilusJournal_Dialogue.esp", "n": "Silus's Journal - Dialogue", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SilusJournal_ReforgeRazor.esp", "n": "Silus's Journal - Reforge Razor", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SILVMalrynFollower.esp", "n": "Malryn - Custom Voiced Follower", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Simple Fishing Overhaul.esp", "n": "Simple Fishing Overhaul - Animations and Improved Quest Dialogue", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Simple Hunting Overhaul.esp", "n": "Simple Hunting Overhaul", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Simple Outfit System.esp", "n": "Simple Outfit System", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SimpleSlavery.esp", "n": "Simple Slavery Plus Plus (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SimpleStart.esp", "n": "Kvite's Simple Start", "l": "Nexus Mods (#60316)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/60316", "s": "Verified", "c": "Main Voicepack"}, {"p": "SimplyKnock.esp", "n": "Simply Knock SE", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SindingPrisonAnims.esp", "n": "Sinding Prison Animations", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SkillsOfTheWild.esp", "n": "Skills of the Wild - New Campfire Survival Skill Trees", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SkyforgeImmersionAddon.esp", "n": "Skyforge Immersion Addon", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Skyrim Extended Cut - Saints and Seducers.esp", "n": "Skyrim Extended Cut - Saints and Seducers", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Skyrim On Skooma.esp", "n": "Skyrim on Skooma", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Skyrim Reputation - Heart of Dibella.esp", "n": "Skyrim Reputation - Heart of Dibella Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Skyrim.esm", "n": "The Elder Scrolls V: Skyrim (Official Base Game)", "l": "UESP Wiki (Base Game)", "u": "https://en.uesp.net/wiki/Skyrim:Skyrim", "s": "Verified", "c": "Main Voicepack"}, {"p": "SkyrimReputation_SSE.esp", "n": "Skyrim Reputation", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SkyrimsGotTalent-Bards.esp", "n": "Skyrim's Got Talent - Improve As a Bard", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SL Dirty Deeds Missives.esp", "n": "SexLab Dirty Deeds Missives (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Slays-Many-Beasts Quest Mod.esp", "n": "Slays-Many-Beasts Quest Mod", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "soldier_of_stendarr - Voiced.esp", "n": "Soldier of Stendarr (Voiced Add-On)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "soldier_of_stendarr.esp", "n": "Soldier of Stendarr", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Solstheim Without Miraak.esp", "n": "Solstheim Without Miraak", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Soothing of Shopkeepers.esp", "n": "Soothing of Shopkeepers", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Speech Exploit Fix.esp", "n": "Speech Exploit Fix", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SRC - All In One.esp", "n": "Skyrim Realistic Conquering - All In One", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Stay In Shape - A Pumping Iron Addon.esp", "n": "Stay In Shape - A Pumping Iron Addon", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Stormcrown - Wyrmstooth OG Patch.esp", "n": "Stormcrown - A Shout Overhaul (Wyrmstooth Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Stormcrown.esp", "n": "Stormcrown - A Shout Overhaul", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "submissivelola_est.esp", "n": "Submissive Lola - The Resubmission (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SunHelmOCWPatch.esp", "n": "SunHelm Survival - Obscure's College of Winterhold Patch", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "supermartialbros.esp", "n": "Jarl Balgruuf Dilemma SSE (by simtam)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "SurWR.esp", "n": "Capital Whiterun Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Tales of Skyrim - Berserkyr.esp", "n": "Tales of Skyrim - Berserkyr", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TasteOfDeath_Addon_Dialogue.esp", "n": "The Taste of Death - Addon Dialogue", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TavernGames.esp", "n": "Tavern Games - Mini Games in Skyrim", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TEEN WOLF.esp", "n": "Teen Wolf", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "Temples and Talismans - Imperial Cult Expansion.esp", "n": "Temples and Talismans - Imperial Cult Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TG Alternative Endings.esp", "n": "Thieves Guild Alternative Endings", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Ancient Profession.esp", "n": "The Ancient Profession (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Book of Origins.esp", "n": "The Book of Origins", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Gildergreen Grows.esp", "n": "The Gildergreen Grows", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Gray Cowl Returns - Voiced.esp", "n": "Voiced Narrative - The Gray Cowl Returns (Creation Club)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Great City of Solitude.esp", "n": "The Great City of Solitude SSE", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Great City of Winterhold v4.esp", "n": "The Great City of Winterhold SSE Edition (v4)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Great Village of Kynesgrove.esp", "n": "The Great Village of Kynesgrove", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Heart Of Dibella - Quest Expansion.esp", "n": "The Heart of Dibella - Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Tale of Tsatampra Xiros.esp", "n": "The Tale of Tsatampra Xiros", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "The Whispering Door - Quest Expansion.esp", "n": "The Whispering Door - Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TheBawbsWardenOfTheCoast.esp", "n": "Warden of the Coast", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TheChoiceIsYours - Lod Dialogue Tweak.esp", "n": "The Choice Is Yours - Lod Dialogue Tweak", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TheChoiceIsYours.esp", "n": "The Choice Is Yours", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TheGiftOfSaturalia.esp", "n": "The Gift of Saturalia", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TheKalpicAnomaly.esp", "n": "The Kalpic Anomaly / Sigvar Iron-Stride", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TheOnlyCureQuestExpansion.esp", "n": "The Only Cure - Quest Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TheTrappingsOfFate.esp", "n": "The Trappings of Fate", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "thieves guild requirements.esp", "n": "Thieves Guild Requirements SE", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ThugsNotAssassins.esp", "n": "Thugs Not Assassins", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "TreasuryExchange.esp", "n": "Treasury Exchange", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Tree Contract Mod.esp", "n": "Tree Contract Mod", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}, {"p": "TSR_MarryTeldrynSero.esp", "n": "A Serious Wedding - Teldryn Sero Marriage Mod", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Turn In Contraband.esp", "n": "Turn In Contraband", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Undeath.esp", "n": "Undeath Remastered", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "UndeathFixes - Guest Of Volkihar.esp", "n": "Undeath - Classical Lichdom (Guest of Volkihar Patch)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "UndeathFixes.esp", "n": "Undeath - Classical Lichdom", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "UnforgivingDevices.esp", "n": "Unforgiving Devices (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Unmasking Sybille.esp", "n": "Unmasking Sybille", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "unofficial skyrim special edition patch.esp", "n": "Unofficial Skyrim Special Edition Patch (USSEP)", "l": "Nexus Mods (#266)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/266", "s": "Verified", "c": "Main Voicepack"}, {"p": "unofficial wild horses patch.esl", "n": "Unofficial Skyrim Creation Club Content Patches (Wild Horses)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Update.esm", "n": "The Elder Scrolls V: Skyrim - Official Update", "l": "UESP Wiki (Official Update)", "u": "https://en.uesp.net/wiki/Skyrim:Skyrim", "s": "Verified", "c": "Main Voicepack"}, {"p": "UsefulDogs.esp", "n": "Useful Dogs", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "VFEBrelyna.esp", "n": "Vanilla Follower Expansion - Brelyna", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "VFEIllia.esp", "n": "Vanilla Follower Expansion - Illia", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Vigilant Subtitle Fix.esp", "n": "VIGILANT - Subtitle Fix", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Vigilant Voiced.esp", "n": "VIGILANT Voiced - English Addon", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Vigilant.esm", "n": "VIGILANT SE", "l": "Nexus Mods (#11849)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/11849", "s": "Verified", "c": "Main Voicepack"}, {"p": "Vittorias Alternate Wedding.esp", "n": "Vittoria's Alternate Wedding", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Vominheim.esm", "n": "Vominheim", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "WaitCarriageInns.esp", "n": "Wait Carriage in Towns / Inns", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Wild Horses - Dialogues.esp", "n": "Wild Horses - Dialogues", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "WindhelmDialogueExpansion.esp", "n": "Windhelm Dialogue Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "WindhelmRacism.esp", "n": "Windhelm Racism", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "WindhelmSSE.esp", "n": "Capital Windhelm Expansion", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "WormpleHagravens.esp", "n": "Wormple Hagravens", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Wounds-Addon.esp", "n": "Wounds Add-On", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Wyrmstooth.esp", "n": "Wyrmstooth", "l": "Nexus Mods (#45565)", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/45565", "s": "Verified", "c": "Main Voicepack"}, {"p": "YameteKudasai.esp", "n": "Yamete Kudasai (NSFW / LoversLab)", "l": "LoversLab File Page", "u": "https://www.loverslab.com/files/file/23123-yamete-kudasai/", "s": "Verified", "c": "Main Voicepack"}, {"p": "Yazakh.esp", "n": "Yazakh - Custom Voiced Orc Follower", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "ZaZAnimationPack.esm", "n": "ZaZ Animation Pack (NSFW / LoversLab)", "l": "", "u": "", "s": "No Link", "c": "Main Voicepack"}, {"p": "Zora_WeAreHere.esp", "n": "Zora - We Are Here", "l": "", "u": "", "s": "Unsure - Can't Find Mod", "c": "Main Voicepack"}];
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const catPills = document.getElementById("catPills");
+    const linksOnlyToggle = document.getElementById("linksOnlyToggle");
+    const alphaBar = document.getElementById("alphaBar");
+    const tableBody = document.getElementById("tableBody");
+    const emptyState = document.getElementById("emptyState");
+    const shownCount = document.getElementById("shownCount");
+    const totalCount = document.getElementById("totalCount");
+    const activeFilterNote = document.getElementById("activeFilterNote");
+
+    let currentCat = "all";
+    let currentLetter = "ALL";
+
+    // Populate stats
+    document.getElementById("statTotal").textContent = MODS.length;
+    document.getElementById("statMain").textContent = MODS.filter(m => m.c === "Main Voicepack").length;
+    document.getElementById("statKaidan").textContent = MODS.filter(m => m.c === "Kaidan & Add-ons").length;
+    document.getElementById("statLinks").textContent = MODS.filter(m => m.u).length;
+    totalCount.textContent = MODS.length;
+
+    // Build alphabet bar
+    const letters = ["ALL", "0-9", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
+    letters.forEach(l => {
+      const btn = document.createElement("button");
+      btn.className = "alpha-btn" + (l === "ALL" ? " active" : "");
+      btn.textContent = l;
+      btn.addEventListener("click", () => {
+        currentLetter = l;
+        document.querySelectorAll(".alpha-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+      alphaBar.appendChild(btn);
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function highlight(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(`(${escapedQ})`, "gi"), "<mark>$1</mark>");
+    }
+
+    function render() {
+      const q = searchInput.value.trim();
+      const qLower = q.toLowerCase();
+      const linksOnly = linksOnlyToggle.checked;
+
+      clearBtn.style.display = q ? "block" : "none";
+
+      const filtered = MODS.filter(m => {
+        if (currentCat !== "all" && m.c !== currentCat) return false;
+        if (linksOnly && !m.u) return false;
+        if (currentLetter !== "ALL") {
+          const first = m.p.charAt(0).toUpperCase();
+          if (currentLetter === "0-9") {
+            if (!/[0-9]/.test(first)) return false;
+          } else if (first !== currentLetter) {
+            return false;
+          }
+        }
+        if (qLower) {
+          return m.p.toLowerCase().includes(qLower) ||
+                 m.n.toLowerCase().includes(qLower) ||
+                 m.l.toLowerCase().includes(qLower);
+        }
+        return true;
+      });
+
+      shownCount.textContent = filtered.length;
+      activeFilterNote.textContent = q ? `Filtering by "${q}"` : (currentLetter !== "ALL" ? `Starting with ${currentLetter}` : "");
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+      emptyState.style.display = "none";
+
+      const rowsHtml = filtered.map(m => {
+        const badgeClass = m.c === "Kaidan & Add-ons" ? "badge-kaidan" : "badge-main";
+        const linkHtml = m.u
+          ? `<a class="mod-link" href="${escapeHtml(m.u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.l)} &#8599;</a>`
+          : `<span class="no-link">&mdash;</span>`;
+        return `
+          <tr>
+            <td>
+              <div class="plugin-cell">
+                <span>${highlight(m.p, q)}</span>
+                <button class="copy-btn" data-copy="${escapeHtml(m.p)}" title="Copy plugin name">Copy</button>
+              </div>
+            </td>
+            <td class="mod-name">${highlight(m.n, q)}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(m.c)}</span></td>
+            <td>${linkHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tableBody.innerHTML = rowsHtml;
+    }
+
+    // Events
+    searchInput.addEventListener("input", render);
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      render();
+    });
+    linksOnlyToggle.addEventListener("change", render);
+
+    catPills.addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      currentCat = btn.dataset.cat;
+      catPills.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    });
+
+    tableBody.addEventListener("click", e => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = orig, 1200);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
