@@ -1,0 +1,46 @@
+name: Update ElevenLabs Credits
+
+on:
+  schedule:
+    - cron: '0 */4 * * *' # Runs every 4 hours
+  workflow_dispatch:      # Lets you trigger it manually anytime
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch ElevenLabs balance
+        env:
+          API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 -c '
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+
+          req = urllib.request.Request(
+              "https://api.elevenlabs.io/v1/user/subscription",
+              headers={"xi-api-key": os.environ["API_KEY"]}
+          )
+          with urllib.request.urlopen(req) as resp:
+              data = json.loads(resp.read().decode())
+
+          limit = int(data.get("character_limit", 0))
+          used = int(data.get("character_count", 0))
+          out = {
+              "remaining": max(0, limit - used),
+              "limit": limit,
+              "updated": datetime.now(timezone.utc).strftime("%b %d, %Y %H:%M UTC")
+          }
+          with open("credits.json", "w") as f:
+              json.dump(out, f, indent=2)
+          '
+
+      - name: Commit credits.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add credits.json
+          git diff --staged --quiet || git commit -m "Update ElevenLabs credit balance"
+          git push
