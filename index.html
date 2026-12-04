@@ -753,6 +753,282 @@
     .donate-btn { justify-content: center; }
   }
 
+
+  /* Credit Reset Countdown Pill */
+  .credit-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 5px;
+  }
+
+  .credit-meta {
+    margin-top: 0;
+  }
+
+  .reset-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--gold-bright);
+    background: rgba(201, 162, 82, 0.12);
+    border: 1px solid rgba(201, 162, 82, 0.34);
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .reset-timer-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--aurora-teal);
+    box-shadow: 0 0 8px var(--aurora-teal);
+  }
+
+  /* Mod Requests & Voting Section */
+  .requests-section {
+    margin-top: 28px;
+    background: var(--stone-panel-strong);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--gold-border);
+    border-radius: 16px;
+    padding: 24px 24px 22px;
+    box-shadow:
+      0 22px 54px rgba(0, 0, 0, 0.58),
+      inset 0 1px 0 rgba(244, 214, 140, 0.12);
+  }
+
+  .requests-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(201, 162, 82, 0.22);
+  }
+
+  .requests-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--gold-bright);
+    margin-bottom: 4px;
+  }
+
+  .requests-sub {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .sync-badge {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    color: var(--aurora-teal);
+    background: rgba(61, 230, 198, 0.10);
+    border: 1px solid rgba(61, 230, 198, 0.32);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .request-form {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr auto;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 14px;
+  }
+
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-wrap label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  .field-wrap input {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(201, 162, 82, 0.36);
+    background: rgba(6, 10, 21, 0.85);
+    color: var(--text-main);
+    font-size: 0.90rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .field-wrap input::placeholder { color: var(--text-dim); }
+
+  .field-wrap input:focus {
+    border-color: var(--aurora-teal);
+    box-shadow: 0 0 0 3px rgba(61, 230, 198, 0.15);
+  }
+
+  .submit-req-btn {
+    margin-top: 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.80rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #09101f;
+    background: linear-gradient(135deg, #6cf5dc 0%, #3de6c6 55%, #2bb8a0 100%);
+    border: 1px solid #a6fff0;
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(61, 230, 198, 0.25);
+    transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+    white-space: nowrap;
+  }
+
+  .submit-req-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 24px rgba(61, 230, 198, 0.40);
+  }
+
+  .form-feedback {
+    font-size: 0.82rem;
+    min-height: 20px;
+    margin-bottom: 14px;
+    color: var(--text-muted);
+  }
+  .form-feedback.error { color: #ff8e9e; }
+  .form-feedback.success { color: var(--aurora-teal); }
+
+  .requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .request-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: rgba(15, 23, 44, 0.72);
+    border: 1px solid rgba(201, 162, 82, 0.22);
+    transition: border-color 0.16s, background 0.16s;
+  }
+
+  .request-card:hover {
+    border-color: rgba(61, 230, 198, 0.42);
+    background: rgba(20, 32, 58, 0.78);
+  }
+
+  .req-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .vote-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(201, 162, 82, 0.38);
+    background: rgba(7, 11, 22, 0.82);
+    color: var(--gold-bright);
+    cursor: pointer;
+    transition: all 0.16s;
+    flex-shrink: 0;
+  }
+
+  .vote-btn:hover {
+    border-color: var(--aurora-teal);
+    color: var(--aurora-teal);
+    background: rgba(61, 230, 198, 0.10);
+  }
+
+  .vote-btn.voted {
+    border-color: var(--aurora-teal);
+    background: rgba(61, 230, 198, 0.18);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(61, 230, 198, 0.28);
+  }
+
+  .vote-arrow {
+    font-size: 0.72rem;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .vote-count {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .req-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .req-title {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+    word-break: break-word;
+  }
+
+  .req-url {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    display: block;
+  }
+
+  .req-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 780px) {
+    .request-form { grid-template-columns: 1fr; }
+    .submit-req-btn { margin-top: 0; width: 100%; }
+    .request-card { flex-direction: column; align-items: stretch; }
+    .req-actions { justify-content: flex-end; }
+  }
+
 </style>
 </head>
 <body id="top">
@@ -777,7 +1053,13 @@
           <div class="credit-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="creditBarTrack">
             <div class="credit-bar-fill" id="creditBarFill"></div>
           </div>
-          <div class="credit-meta" id="creditMeta">Helps fund new voiced mod lines for Elowen</div>
+          <div class="credit-meta-row">
+            <div class="credit-meta" id="creditMeta">Helps fund new voiced mod lines for Elowen</div>
+            <div class="reset-timer" id="resetTimer" title="Monthly credit reset on the 1st of each month (00:00 UTC)">
+              <span class="reset-timer-dot" aria-hidden="true"></span>
+              <span id="resetTimerText">Resets in --d --h --m --s</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -861,7 +1143,35 @@
       </div>
     </main>
 
-    <footer>
+    
+    <div class="nordic-divider" aria-hidden="true"><div class="nordic-diamond"></div></div>
+
+    <section class="requests-section" id="modRequests" aria-label="Mod Requests and Voting">
+      <div class="requests-header">
+        <div>
+          <h2>Mod Requests &amp; Community Voting</h2>
+          <p class="requests-sub">Request a Skyrim mod to be voiced next or upvote existing requests. Both a <strong>Mod Name</strong> and a valid <strong>Mod Page Link</strong> are required.</p>
+        </div>
+        <span class="sync-badge" id="requestModeBadge">Community Queue</span>
+      </div>
+
+      <form class="request-form" id="modRequestForm" novalidate>
+        <div class="field-wrap">
+          <label for="reqModName">Mod Name *</label>
+          <input type="text" id="reqModName" name="modName" placeholder="e.g. Vigilant SE" maxlength="120" required />
+        </div>
+        <div class="field-wrap">
+          <label for="reqModUrl">Mod Page Link (URL) *</label>
+          <input type="url" id="reqModUrl" name="modUrl" placeholder="https://www.nexusmods.com/skyrimspecialedition/mods/..." required />
+        </div>
+        <button type="submit" class="submit-req-btn">Submit Request</button>
+      </form>
+      <div class="form-feedback" id="requestFeedback" role="status" aria-live="polite"></div>
+
+      <div class="requests-list" id="requestsList"></div>
+    </section>
+
+<footer>
       <a class="top-btn" href="#top">↑ Back to Top</a>
       <div>Elowen Dragonborn Voicepack · Mod Coverage Directory</div>
     </footer>
@@ -1013,7 +1323,7 @@ linksOnlyBtn.addEventListener('click', () => {
 // ELEVENLABS CREDIT TRACKER & PAYPAL CONFIG
 // ============================================================
 // 1. Replace with your real PayPal Donate or PayPal.me URL:
-const PAYPAL_DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=B4MXQ6BTLYYMU";
+const PAYPAL_DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=YOUR_BUTTON_ID";
 
 // 2. Fallback values if credits.json is not yet set up via GitHub Actions:
 const FALLBACK_CREDITS = {
@@ -1044,6 +1354,242 @@ fetch('./credits.json', { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error('No credits.json'); return r.json(); })
   .then(data => updateCreditUI(data))
   .catch(() => updateCreditUI(FALLBACK_CREDITS));
+
+
+// ============================================================
+// MONTHLY CREDIT RESET COUNTDOWN (1st of every month, 00:00 UTC)
+// ============================================================
+function updateResetTimer() {
+  const now = new Date();
+  const nextReset = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1, 0, 0, 0));
+  const diff = Math.max(0, nextReset.getTime() - now.getTime());
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+
+  const pad = n => String(n).padStart(2, '0');
+  const el = document.getElementById('resetTimerText');
+  if (el) {
+    el.textContent = `Resets in ${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+  }
+}
+updateResetTimer();
+setInterval(updateResetTimer, 1000);
+
+// ============================================================
+// MOD REQUEST FORM & VOTING SYSTEM
+// ============================================================
+// Set this to "your-username/your-repo" to sync requests & votes via GitHub Issues (zero-cost).
+// Leave empty ("") to run in local browser preview mode.
+const GITHUB_REPO = "";
+
+const LOCAL_STORAGE_KEY = "elowen_mod_requests_v1";
+const LOCAL_VOTES_KEY = "elowen_mod_votes_v1";
+
+const DEFAULT_DEMO_REQUESTS = [
+  {
+    id: "demo-1",
+    name: "Vigilant SE",
+    url: "https://www.nexusmods.com/skyrimspecialedition/mods/11849",
+    votes: 14
+  },
+  {
+    id: "demo-2",
+    name: "Beyond Reach",
+    url: "https://www.nexusmods.com/skyrimspecialedition/mods/3008",
+    votes: 9
+  }
+];
+
+let modRequests = [];
+let userVotes = new Set();
+try {
+  const savedVotes = JSON.parse(localStorage.getItem(LOCAL_VOTES_KEY) || "[]");
+  if (Array.isArray(savedVotes)) userVotes = new Set(savedVotes);
+} catch (e) {}
+
+function isValidModUrl(raw) {
+  try {
+    const parsed = new URL(raw.trim());
+    return (parsed.protocol === "https:" || parsed.protocol === "http:") && parsed.hostname.includes(".");
+  } catch (e) {
+    return false;
+  }
+}
+
+function escapeHtmlSafe(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function saveLocalRequests() {
+  try {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(modRequests));
+    localStorage.setItem(LOCAL_VOTES_KEY, JSON.stringify([...userVotes]));
+  } catch (e) {}
+}
+
+function renderRequests() {
+  const listEl = document.getElementById("requestsList");
+  const sorted = [...modRequests].sort((a, b) => b.votes - a.votes || a.name.localeCompare(b.name));
+
+  if (!sorted.length) {
+    listEl.innerHTML = `<div class="empty-state" style="padding:28px 12px;"><h3>No mod requests yet</h3><p>Submit the first mod with its name and mod page link above.</p></div>`;
+    return;
+  }
+
+  listEl.innerHTML = sorted.map(req => {
+    const voted = userVotes.has(req.id);
+    const voteTitle = GITHUB_REPO
+      ? "Open on GitHub to add a 👍 reaction vote"
+      : (voted ? "Remove your vote" : "Upvote this mod");
+
+    return `
+      <div class="request-card">
+        <div class="req-left">
+          <button type="button" class="vote-btn ${voted ? 'voted' : ''}" data-vote-id="${escapeHtmlSafe(req.id)}" data-issue-url="${escapeHtmlSafe(req.issueUrl || '')}" title="${voteTitle}">
+            <span class="vote-arrow">▲</span>
+            <span class="vote-count">${req.votes}</span>
+          </button>
+          <div class="req-info">
+            <div class="req-title">${escapeHtmlSafe(req.name)}</div>
+            <span class="req-url">${escapeHtmlSafe(req.url)}</span>
+          </div>
+        </div>
+        <div class="req-actions">
+          <a class="mod-link" href="${escapeHtmlSafe(req.url)}" target="_blank" rel="noopener noreferrer">Mod Page ↗</a>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function loadRequests() {
+  const badge = document.getElementById("requestModeBadge");
+
+  if (GITHUB_REPO && GITHUB_REPO.includes("/")) {
+    badge.textContent = "GitHub Synced";
+    try {
+      const resp = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/issues?labels=mod-request&state=open&per_page=100`);
+      if (!resp.ok) throw new Error("GitHub API error");
+      const issues = await resp.json();
+      modRequests = issues
+        .map(issue => {
+          const urlMatch = (issue.body || "").match(/https?:\/\/[^\s)<>"]+/i);
+          if (!urlMatch || !isValidModUrl(urlMatch[0])) return null;
+          return {
+            id: "gh-" + issue.number,
+            name: issue.title.replace(/^\[Mod Request\]\s*/i, "").trim(),
+            url: urlMatch[0],
+            votes: (issue.reactions && typeof issue.reactions["+1"] === "number") ? issue.reactions["+1"] + 1 : 1,
+            issueUrl: issue.html_url
+          };
+        })
+        .filter(Boolean);
+      renderRequests();
+      return;
+    } catch (err) {
+      badge.textContent = "GitHub Offline (Fallback)";
+    }
+  } else {
+    badge.textContent = "Local Preview Mode";
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "null");
+    modRequests = Array.isArray(saved) ? saved : DEFAULT_DEMO_REQUESTS;
+  } catch (e) {
+    modRequests = DEFAULT_DEMO_REQUESTS;
+  }
+  renderRequests();
+}
+
+document.getElementById("requestsList").addEventListener("click", (e) => {
+  const btn = e.target.closest(".vote-btn");
+  if (!btn) return;
+  const id = btn.dataset.voteId;
+  const issueUrl = btn.dataset.issueUrl;
+
+  if (GITHUB_REPO && issueUrl) {
+    window.open(issueUrl, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  const item = modRequests.find(r => r.id === id);
+  if (!item) return;
+
+  if (userVotes.has(id)) {
+    userVotes.delete(id);
+    item.votes = Math.max(0, item.votes - 1);
+  } else {
+    userVotes.add(id);
+    item.votes += 1;
+  }
+  saveLocalRequests();
+  renderRequests();
+});
+
+document.getElementById("modRequestForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nameInput = document.getElementById("reqModName");
+  const urlInput = document.getElementById("reqModUrl");
+  const feedback = document.getElementById("requestFeedback");
+
+  const name = nameInput.value.trim();
+  const url = urlInput.value.trim();
+
+  if (!name || name.length < 2) {
+    feedback.className = "form-feedback error";
+    feedback.textContent = "Please enter a valid Mod Name.";
+    nameInput.focus();
+    return;
+  }
+
+  if (!url || !isValidModUrl(url)) {
+    feedback.className = "form-feedback error";
+    feedback.textContent = "A valid mod page link (starting with https:// or http://) is required.";
+    urlInput.focus();
+    return;
+  }
+
+  const normalizedUrl = url.replace(/\/+$/, "").toLowerCase();
+  const duplicate = modRequests.find(
+    r => r.name.toLowerCase() === name.toLowerCase() || r.url.replace(/\/+$/, "").toLowerCase() === normalizedUrl
+  );
+  if (duplicate) {
+    feedback.className = "form-feedback error";
+    feedback.textContent = `"${duplicate.name}" is already in the list — upvote it below instead!`;
+    return;
+  }
+
+  if (GITHUB_REPO && GITHUB_REPO.includes("/")) {
+    const title = encodeURIComponent(`[Mod Request] ${name}`);
+    const body = encodeURIComponent(`**Mod Name:** ${name}\n**Mod Page:** ${url}\n\n*(React with 👍 on this issue to vote for this mod!)*`);
+    const newIssueUrl = `https://github.com/${GITHUB_REPO}/issues/new?labels=mod-request&title=${title}&body=${body}`;
+    window.open(newIssueUrl, "_blank", "noopener,noreferrer");
+    feedback.className = "form-feedback success";
+    feedback.textContent = "Opened pre-filled GitHub request! Once submitted, it will appear here automatically.";
+  } else {
+    const newId = "local-" + Date.now();
+    modRequests.unshift({ id: newId, name, url, votes: 1 });
+    userVotes.add(newId);
+    saveLocalRequests();
+    renderRequests();
+    feedback.className = "form-feedback success";
+    feedback.textContent = `Added "${name}" to the voting queue!`;
+  }
+
+  nameInput.value = "";
+  urlInput.value = "";
+});
+
+loadRequests();
 
 render();
 </script>
