@@ -2150,7 +2150,7 @@ document.getElementById("pluginUploadForm").addEventListener("submit", async (e)
     }
 
     feedback.className = "form-feedback success";
-    feedback.textContent = `Uploaded "${record.fileName}" with name "${name}". It will not be displayed on the site.`;
+    feedback.textContent = `Uploaded "${record.fileName}" with name "${name}". Your AIO with your chosen name will be in the next update!`;
     nameInput.value = "";
     fileInput.value = "";
     if (typeof window.syncPluginsFileDisplay === "function") {
