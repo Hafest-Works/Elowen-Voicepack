@@ -510,14 +510,62 @@ document.getElementById("modRequestForm").addEventListener("submit", async (e) =
   isMutatingRequest = false;
 });
 
+function renderChangelog(recentMods) {
+  const listEl = document.getElementById("changelogList");
+  const badge = document.getElementById("changelogBadge");
+  if (!listEl) return;
+
+  if (!Array.isArray(recentMods) || recentMods.length === 0) {
+    if (badge) badge.textContent = "Live Sync";
+    listEl.innerHTML = `<div class="empty-state" style="padding:24px 12px;"><h3>No recent additions yet</h3><p>Newly dated mods in the spreadsheet will appear here automatically.</p></div>`;
+    return;
+  }
+
+  if (badge) badge.textContent = `Last ${recentMods.length} Added`;
+
+  listEl.innerHTML = recentMods.map(m => {
+    const title = escapeHtmlSafe(m.n || m.p);
+    const plugin = escapeHtmlSafe(m.p || "");
+    const date = escapeHtmlSafe(m.d || "");
+    const linkHtml = m.u
+      ? `<a class="mod-link" href="${escapeHtmlSafe(m.u)}" target="_blank" rel="noopener noreferrer">${getLinkLabel(m.u)}</a>`
+      : `<span class="no-link">—</span>`;
+
+    return `
+      <div class="changelog-card">
+        <div class="changelog-left">
+          <span class="changelog-date">${date}</span>
+          <div class="changelog-info">
+            <div class="changelog-title">${title}</div>
+            <code class="plugin-code changelog-plugin">${plugin}</code>
+          </div>
+        </div>
+        <div class="req-actions">
+          ${linkHtml}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
 async function loadLiveMods() {
-  if (!VOTES_API_URL) return;
+  if (!VOTES_API_URL) {
+    renderChangelog([]);
+    return;
+  }
   try {
     const sep = VOTES_API_URL.includes("?") ? "&" : "?";
     const resp = await fetch(`${VOTES_API_URL}${sep}action=mods`, { cache: "no-store" });
-    if (!resp.ok) return;
+    if (!resp.ok) throw new Error("Mods API error");
     const data = await resp.json();
     const list = Array.isArray(data) ? data : (data && Array.isArray(data.mods) ? data.mods : null);
+
+    if (data && Array.isArray(data.recent)) {
+      renderChangelog(data.recent);
+    } else {
+      renderChangelog([]);
+    }
+
     if (!list || list.length === 0) return;
 
     const normalized = list
@@ -536,6 +584,7 @@ async function loadLiveMods() {
     }
   } catch (err) {
     // Keep embedded MODS fallback if live fetch fails
+    renderChangelog([]);
   }
 }
 
