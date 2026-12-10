@@ -1303,3 +1303,23 @@
       padding: 6px;
     }
   }
+
+  /* Pinned bottom-left Elowen — stays outside main container while scrolling */
+  .pinned-elowen {
+    position: fixed;
+    left: 12px;
+    bottom: 0;
+    z-index: 10;
+    width: clamp(140px, calc((100vw - 1180px) / 2 - 24px), 260px);
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Hide when the screen is too narrow for the side margin */
+  @media (max-width: 1480px) {
+    .pinned-elowen {
+      display: none;
+    }
+  }
