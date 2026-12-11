@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elowen Updates — News, Previews &amp; Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <div class="container">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Mod Coverage</a>
+      <a class="nav-link active" href="updates.html">Elowen Updates</a>
+      <button type="button" class="nav-admin-btn" id="toggleComposerBtn" title="Creator Post Mode">✎ Post</button>
+    </nav>
+
+    <header class="updates-hero">
+      <div class="updates-hero-left">
+        <div class="updates-avatar-wrap">
+          <img src="images/art/elowen-portrait.jpg" alt="Elowen" />
+        </div>
+        <div>
+          <div class="eyebrow">Devlog · Previews · Releases</div>
+          <h1>Elowen Updates</h1>
+          <p class="hero-sub">Latest voicepack news, work-in-progress clips, screenshots, and announcements.</p>
+        </div>
+      </div>
+      <div class="updates-hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num" id="postCount">0</span>
+          <span class="stat-label">Updates</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hidden Creator Composer (unlocked via ✎ Post button or ?post=1) -->
+    <section class="composer-section" id="composerSection" aria-label="Post a new update" hidden>
+      <div class="requests-header">
+        <div>
+          <h2>Post New Update</h2>
+          <p class="requests-sub">Publishes live to your Google Sheet &amp; uploads pictures directly to Google Drive.</p>
+        </div>
+        <button type="button" class="filter-chip" id="closeComposerBtn">Close ✕</button>
+      </div>
+
+      <form class="composer-form" id="updateComposerForm" novalidate>
+        <div class="composer-row-2">
+          <div class="field-wrap">
+            <label for="composerPasscode">Creator Passphrase *</label>
+            <input type="password" id="composerPasscode" placeholder="Enter your secret passphrase" autocomplete="current-password" required />
+          </div>
+          <div class="field-wrap">
+            <label for="composerTag">Category</label>
+            <select id="composerTag" class="composer-select">
+              <option value="announcement">Announcement</option>
+              <option value="release">Release</option>
+              <option value="devlog">Devlog</option>
+              <option value="preview">Preview</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-wrap">
+          <label for="composerText">Update Message *</label>
+          <textarea id="composerText" class="composer-textarea" rows="4" placeholder="What's new with Elowen? Links automatically become clickable..." required></textarea>
+        </div>
+
+        <div class="composer-row-2">
+          <div class="field-wrap">
+            <label for="composerImages">Pictures (up to 4, optional)</label>
+            <label class="file-drop-card" for="composerImages" id="composerImageDrop">
+              <span class="file-drop-icon" aria-hidden="true">🖼</span>
+              <span class="file-drop-text">
+                <span class="file-drop-title" id="composerImageLabel">Choose or drag images</span>
+                <span class="file-drop-hint" id="composerImageMeta">Auto-optimized · uploaded to Drive</span>
+              </span>
+            </label>
+            <input type="file" id="composerImages" class="file-input-hidden" accept="image/*" multiple />
+          </div>
+
+          <div class="field-wrap">
+            <label for="composerVideo">Video Link (optional)</label>
+            <input type="url" id="composerVideo" placeholder="YouTube URL or direct .mp4 link" />
+          </div>
+        </div>
+
+        <div class="composer-previews" id="composerPreviews"></div>
+
+        <div class="composer-footer">
+          <div class="composer-checks">
+            <label class="composer-check">
+              <input type="checkbox" id="composerPinned" />
+              <span>Pin to top</span>
+            </label>
+            <label class="composer-check">
+              <input type="checkbox" id="composerRemember" checked />
+              <span>Remember passphrase on this device</span>
+            </label>
+          </div>
+          <button type="submit" class="submit-req-btn composer-submit-btn" id="composerSubmitBtn">Publish Update</button>
+        </div>
+
+        <div class="form-feedback" id="composerFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <div class="updates-filter-bar" id="updatesFilterBar" aria-label="Filter updates">
+      <button type="button" class="filter-chip active" data-filter="all">All</button>
+      <button type="button" class="filter-chip" data-filter="release">Releases</button>
+      <button type="button" class="filter-chip" data-filter="video">Videos</button>
+      <button type="button" class="filter-chip" data-filter="image">Pictures</button>
+      <button type="button" class="filter-chip" data-filter="devlog">Devlog</button>
+    </div>
+
+    <main class="updates-feed" id="updatesFeed" aria-live="polite">
+      <div class="post-card empty-state" style="padding:32px 20px;">
+        <p>Loading updates...</p>
+      </div>
+    </main>
+
+    <footer>
+      <a class="top-btn" href="#top">↑ Back to Top</a>
+      <div>Elowen Dragonborn Voicepack · Updates Feed</div>
+    </footer>
+  </div>
+
+  <!-- Lightbox modal for full-size images -->
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+  </div>
+
+  <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
+
+<script src="js/updates-data.js"></script>
+<script src="js/updates.js"></script>
+</body>
+</html>
