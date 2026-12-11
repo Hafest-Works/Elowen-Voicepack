@@ -59,6 +59,7 @@ function getLinkLabel(url) {
   if (url.includes('nexusmods.com')) return 'Nexus Mods ↗';
   if (url.includes('kaidanmod.com')) return 'Kaidanmod.com ↗';
   if (url.includes('loverslab.com')) return 'LoversLab ↗';
+  if (url.includes('subscribestar.')) return 'SubscribeStar ↗';
   if (url.includes('uesp.net')) return 'UESP Wiki ↗';
   return 'Mod Page ↗';
 }
