@@ -777,3 +777,21 @@ document.getElementById("pluginUploadForm").addEventListener("submit", async (e)
   }
 });
 render();
+
+// ============================================================
+// HIDDEN SESSION VISIT TRACKER
+// ============================================================
+(function trackVisit() {
+  if (!VOTES_API_URL) return;
+  const page = location.pathname || '/';
+  const key = 'elowen_visited_' + page;
+  if (sessionStorage.getItem(key)) return;
+  sessionStorage.setItem(key, '1');
+
+  fetch(VOTES_API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'visit', page }),
+    keepalive: true
+  }).catch(() => {});
+})();
