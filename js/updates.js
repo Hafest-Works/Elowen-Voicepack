@@ -52,8 +52,15 @@ function extractYouTubeId(url) {
   return m ? m[1] : null;
 }
 
+function extractDriveFileId(url) {
+  if (!url) return null;
+  const m = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
+  return m ? m[1] : null;
+}
+
 function renderVideo(videoUrl) {
   if (!videoUrl) return '';
+
   const ytId = extractYouTubeId(videoUrl);
   if (ytId) {
     return `
@@ -67,6 +74,21 @@ function renderVideo(videoUrl) {
       </div>
     `;
   }
+
+  const driveId = extractDriveFileId(videoUrl);
+  if (driveId) {
+    return `
+      <div class="post-video-embed">
+        <iframe
+          src="https://drive.google.com/file/d/${driveId}/preview"
+          title="Elowen update video"
+          allow="autoplay; fullscreen"
+          allowfullscreen
+          loading="lazy"></iframe>
+      </div>
+    `;
+  }
+
   return `
     <div class="post-video-native">
       <video controls preload="metadata" playsinline>
