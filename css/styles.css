@@ -1919,3 +1919,143 @@
       gap: 8px;
     }
   }
+
+  /* Community Project Page */
+  .community-manifesto {
+    background: var(--stone-panel-strong);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--gold-border);
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow:
+      0 22px 54px rgba(0, 0, 0, 0.58),
+      0 0 32px rgba(61, 230, 198, 0.10),
+      inset 0 1px 0 rgba(244, 214, 140, 0.16);
+  }
+
+  .manifesto-quote {
+    border-left: 3px solid var(--aurora-teal);
+    padding: 6px 0 6px 18px;
+    margin-bottom: 16px;
+  }
+
+  .manifesto-slogan {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+  }
+
+  .manifesto-lead {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--text-main);
+  }
+
+  .manifesto-note {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    background: rgba(6, 10, 21, 0.65);
+    border: 1px solid rgba(201, 162, 82, 0.24);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .manifesto-note strong {
+    color: var(--gold-bright);
+  }
+
+  .community-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .toolkit-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--stone-panel-strong);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--gold-border);
+    border-radius: 16px;
+    padding: 22px 22px 20px;
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.50),
+      inset 0 1px 0 rgba(244, 214, 140, 0.12);
+    transition: border-color 0.18s, transform 0.18s;
+  }
+
+  .toolkit-card:hover {
+    border-color: rgba(61, 230, 198, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .toolkit-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--aurora-teal);
+    background: rgba(61, 230, 198, 0.10);
+    border: 1px solid rgba(61, 230, 198, 0.32);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .toolkit-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+  }
+
+  .toolkit-card p {
+    font-size: 0.90rem;
+    line-height: 1.58;
+    color: var(--text-muted);
+  }
+
+  .toolkit-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(201, 162, 82, 0.18);
+  }
+
+  .perm-badge-open {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--aurora-teal);
+    background: rgba(61, 230, 198, 0.12);
+    border: 1px solid rgba(61, 230, 198, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .perm-badge-credit {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--gold-bright);
+    background: rgba(201, 162, 82, 0.14);
+    border: 1px solid rgba(201, 162, 82, 0.38);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .community-grid {
+      grid-template-columns: 1fr;
+    }
+  }

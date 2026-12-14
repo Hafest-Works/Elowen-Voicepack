@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elowen Community Project — Open Source &amp; Creator Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <div class="container">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Mod Coverage</a>
+      <a class="nav-link" href="updates.html">Elowen Updates</a>
+      <a class="nav-link active" href="community.html">Community Project</a>
+    </nav>
+
+    <header class="updates-hero">
+      <div class="updates-hero-left">
+        <div class="updates-avatar-wrap">
+          <img src="images/art/elowen-portrait.jpg" alt="Elowen" />
+        </div>
+        <div>
+          <div class="eyebrow">Open Permissions · Modder Resources · Shared Vision</div>
+          <h1>Community Project</h1>
+          <p class="hero-sub">Dissect it, remix it, patch it, or build something entirely new on top of it—no permission gates.</p>
+        </div>
+      </div>
+      <div class="updates-hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num">Open</span>
+          <span class="stat-label">Permissions</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- Open-Source Manifesto -->
+    <section class="community-manifesto" aria-label="Open Source Philosophy">
+      <div class="manifesto-quote">
+        <div class="manifesto-slogan">OPEN SOURCE: Take what you need, build something greater.</div>
+        <p class="manifesto-lead">
+          Everything I created for this project—all voice files, custom scripts, patches, and configurations—is completely open for anyone to dissect, remix, patch, or use in their own mods without asking first.
+        </p>
+      </div>
+      <div class="manifesto-note">
+        <strong>Voice &amp; Credits Note:</strong> Elowen is voiced using the <strong>"Elowen"</strong> voice model on ElevenLabs—named intentionally so fellow creators can easily find it and generate matching lines for their own projects. Huge thanks to the <strong>DBReV Pack Maker</strong> and framework authors who made this possible in the first place. Any third-party assets or frameworks referenced/bundled remain subject to their original authors' permissions.
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- Creator Toolkit Cards -->
+    <section aria-label="Creator Toolkit and Resources">
+      <div class="requests-header">
+        <div>
+          <h2>Creator Toolkit &amp; Starting Points</h2>
+          <p class="requests-sub">Everything you need to generate matching dialogue, inspect the archives, or ship your own patches.</p>
+        </div>
+        <span class="sync-badge">No DM Required</span>
+      </div>
+
+      <div class="community-grid">
+        <article class="toolkit-card">
+          <div>
+            <span class="toolkit-tag">Voice Synthesis</span>
+            <h3>ElevenLabs "Elowen" Voice</h3>
+            <p>
+              The character shares her exact name with the public <strong>Elowen</strong> voice model on ElevenLabs. Look it up directly to generate seamless new quest lines, follower commentary, or custom patches without voice-mismatch.
+            </p>
+          </div>
+          <div class="toolkit-meta">
+            <span class="plugin-code">Voice: Elowen</span>
+            <button type="button" class="copy-btn" style="opacity:1;" data-copy="Elowen">Copy Name</button>
+          </div>
+        </article>
+
+        <article class="toolkit-card">
+          <div>
+            <span class="toolkit-tag">Framework &amp; Pipeline</span>
+            <h3>DBReV &amp; SPVS Architecture</h3>
+            <p>
+              Built on top of the <strong>Dragonborn Voice Over / DBReV</strong> and <strong>Smart Player Voice System (SPVS)</strong> ecosystems. Unpack the <code>.bsa</code> archives to inspect folder structures, Lip-Sync <code>.fuz</code> pairs, and xEdit patch records.
+            </p>
+          </div>
+          <div class="toolkit-meta">
+            <span class="plugin-code">.fuz / .bsa</span>
+            <a class="mod-link" href="index.html">Browse 440+ Plugins</a>
+          </div>
+        </article>
+
+        <article class="toolkit-card">
+          <div>
+            <span class="toolkit-tag">GitHub &amp; Nexus</span>
+            <h3>Open Patches &amp; Derivatives</h3>
+            <p>
+              Want to port Elowen to another follower framework, create a standalone quest expansion, or host your own patch collection on Nexus? Upload freely and link back if you'd like to share what you built.
+            </p>
+          </div>
+          <div class="toolkit-meta">
+            <span class="plugin-code">Hafest-Works</span>
+            <a class="mod-link" href="https://github.com/Hafest-Works/Elowen-Voicepack" target="_blank" rel="noopener noreferrer">View Repo ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- Asset Permissions Breakdown -->
+    <section class="requests-section" style="margin-top:0;" aria-label="Asset Permissions Breakdown">
+      <div class="requests-header">
+        <div>
+          <h2>What You Can Reuse</h2>
+          <p class="requests-sub">A quick breakdown of open project files versus upstream frameworks.</p>
+        </div>
+        <span class="sync-badge">Community Friendly</span>
+      </div>
+
+      <div class="table-card" style="max-height:none;">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-plugin">Asset / Component</th>
+              <th class="col-name">What's Included</th>
+              <th class="col-link">Usage Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="plugin-code">Voiced .fuz / .wav Files</span></td>
+              <td class="mod-name">120,000+ generated dialogue &amp; lip-sync files across vanilla and modded plugins</td>
+              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
+            </tr>
+            <tr>
+              <td><span class="plugin-code">Custom Scripts &amp; Configs</span></td>
+              <td class="mod-name">Papyrus controllers, FOMOD XML installers, and custom voice-type registrations</td>
+              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
+            </tr>
+            <tr>
+              <td><span class="plugin-code">Patches &amp; ESP/ESL Files</span></td>
+              <td class="mod-name">Dialogue routing patches and follower integrations created for Elowen</td>
+              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
+            </tr>
+            <tr>
+              <td><span class="plugin-code">Third-Party Frameworks</span></td>
+              <td class="mod-name">DBReV Pack Maker, SPVS, High Poly Head, HDT-SMP, and upstream mod assets</td>
+              <td class="col-link"><span class="perm-badge-credit">Original Author Rules</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <a class="top-btn" href="#top">↑ Back to Top</a>
+      <div>Elowen Dragonborn Voicepack · Open Source Community Project</div>
+    </footer>
+  </div>
+
+  <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.getAttribute('data-copy');
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
