@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Elowen Follower v1.4 — Standalone Skyrim SE Follower</title>
-<meta name="description" content="Download Elowen Follower v1.4 (FOMOD) for Skyrim Special Edition — custom-voiced standalone follower with Quest Awareness, Affinity System, Utility Commands, and optional modded location addons." />
+<title>Elowen the Lilmothiit — Standalone Skyrim SE Follower</title>
+<meta name="description" content="Download Elowen the Lilmothiit v1.4 Public Beta (FOMOD) for Skyrim Special Edition — custom-voiced standalone follower with 22-quest awareness, interactive Talk Hub, Affinity System, and optional modded location patches." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -34,11 +34,11 @@
         </div>
         <div class="credit-info">
           <div class="credit-header">
-            <span class="credit-title">Elowen Standalone Follower</span>
-            <span class="credit-numbers">Version 1.4 · FOMOD</span>
+            <span class="credit-title">Elowen the Lilmothiit</span>
+            <span class="credit-numbers">v1.4 Public Beta · FOMOD</span>
           </div>
           <div class="credit-meta-row">
-            <div class="credit-meta">Standalone custom-voiced Skyrim SE follower by hafes</div>
+            <div class="credit-meta">Standalone custom-voiced Skyrim SE follower by hafes · Hosted on Google Drive</div>
           </div>
         </div>
       </div>
@@ -59,18 +59,19 @@
       </div>
     </div>
 
-    <section class="ef-card ef-page-hero" aria-label="Elowen Follower Hero">
+    <!-- HERO SECTION -->
+    <section class="ef-card ef-page-hero" aria-label="Elowen the Lilmothiit Hero">
       <div class="ef-banner">
-        <img src="images/art/elowen-follower-header.jpg" alt="Elowen — Custom-Voiced Follower" />
-        <span class="ef-badge">Version 1.4 · FOMOD</span>
+        <img src="images/art/elowen-follower-header.jpg" alt="Elowen the Lilmothiit — Custom-Voiced Follower" />
+        <span class="ef-badge">v1.4 Public Beta · FOMOD</span>
       </div>
 
       <div class="ef-body">
         <div class="ef-header-row">
           <div>
             <div class="eyebrow ef-eyebrow">The Elder Scrolls V: Skyrim Special Edition</div>
-            <h1>Elowen Follower</h1>
-            <p class="ef-subtitle">Standalone custom-voiced follower with High Poly Head, HDT-SMP fox-tail physics, Quest Awareness, Affinity System, and optional modded location addons.</p>
+            <h1>Elowen the Lilmothiit</h1>
+            <p class="ef-subtitle">Standalone custom-voiced follower with High Poly Head, HDT-SMP fox-tail physics, 22-quest awareness, an Affinity System, utility commands, and optional modded location patches.</p>
           </div>
           <div class="ef-actions">
             <a
@@ -79,28 +80,29 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>Download v1.4 FOMOD</span>
+              <span>Download via Google Drive</span>
               <span class="ef-meta">ElowenFollower_v1.4_FOMOD.zip · ~220 MB</span>
             </a>
+            <a class="ef-secondary-btn" href="#installGuide">Install from File (MO2 / Vortex) ↓</a>
           </div>
         </div>
 
         <div class="ef-stats-row">
           <div class="ef-stat">
-            <span class="ef-stat-val">v1.4</span>
-            <span class="ef-stat-lbl">Current Release</span>
-          </div>
-          <div class="ef-stat">
             <span class="ef-stat-val">2,200+</span>
             <span class="ef-stat-lbl">Voiced Follower Lines</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">22</span>
+            <span class="ef-stat-lbl">Covered Quests</span>
           </div>
           <div class="ef-stat">
             <span class="ef-stat-val">3</span>
             <span class="ef-stat-lbl">Optional Location Patches</span>
           </div>
           <div class="ef-stat">
-            <span class="ef-stat-val">FOMOD</span>
-            <span class="ef-stat-lbl">MO2 &amp; Vortex Ready</span>
+            <span class="ef-stat-val">HDT-SMP</span>
+            <span class="ef-stat-lbl">High Poly Head &amp; Tail</span>
           </div>
         </div>
       </div>
@@ -108,53 +110,382 @@
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <section class="ef-section-grid" aria-label="Features and Addons">
+    <!-- INTERACTIVE TALK HUB PREVIEW -->
+    <section class="ef-panel-card ef-talk-hub" id="talkHub" aria-label="Interactive Talk Hub Preview">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Interactive Dialogue Preview</div>
+          <h2>Elowen's Talk Hub</h2>
+          <p class="ef-copy">Click any dialogue prompt below to preview how Elowen responds in-game through her custom Talk Hub and Affinity System.</p>
+        </div>
+        <span class="sync-badge">Custom VoiceType · Lip-Synced</span>
+      </div>
+
+      <div class="ef-talk-layout">
+        <div class="ef-talk-topics" role="tablist" aria-label="Dialogue topics">
+          <button type="button" class="ef-topic-btn active" role="tab" aria-selected="true" data-topic="quest">
+            <span class="ef-topic-tag">New in v1.4</span>
+            "Any thoughts on what we're dealing with right now?"
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="backstory">
+            <span class="ef-topic-tag">Backstory</span>
+            "Tell me a bit about where you come from."
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="tail">
+            <span class="ef-topic-tag">Lilmothiit</span>
+            "So... about that fox tail of yours."
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="checkin">
+            <span class="ef-topic-tag">Affinity</span>
+            "Just checking in — how are you holding up?"
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="skyrim">
+            <span class="ef-topic-tag">Skyrim</span>
+            "What do you make of Skyrim so far?"
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="banter">
+            <span class="ef-topic-tag">Banter</span>
+            "Got a moment? I could use a distraction."
+          </button>
+        </div>
+
+        <div class="ef-talk-stage" aria-live="polite">
+          <div class="ef-speaker-row">
+            <span class="ef-speaker-name">Elowen</span>
+            <span class="ef-speaker-meta" id="talkMeta">Quest Awareness · Dynamic Context</span>
+          </div>
+          <blockquote class="ef-dialogue-quote" id="talkQuote">
+            "Honestly? Half the time I can't tell if we're saving Skyrim or poking an ancient hornets' nest with a very shiny stick. Still—whatever's waiting at the end of this quest, I've got your back."
+          </blockquote>
+          <p class="ef-dialogue-note" id="talkNote">
+            Checks your active &amp; recently completed quests across all 22 covered Main Quest and College of Winterhold stages, delivering context-aware reactions plus fallback lines when you're between major quests.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- FILTERABLE QUEST COVERAGE (22 QUESTS) -->
+    <section class="ef-panel-card ef-quests-section" id="questCoverage" aria-label="Filterable Quest Coverage">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Reactive Commentary</div>
+          <h2>Quest Coverage <span class="ef-count-pill" id="questVisibleCount">22 Quests</span></h2>
+          <p class="ef-copy">Elowen comments dynamically while each quest is active and after you complete it—both through radiant idle lines and her Talk Hub.</p>
+        </div>
+
+        <div class="ef-filter-bar" role="group" aria-label="Filter quests by questline">
+          <button type="button" class="ef-filter-btn active" data-filter="all">All (22)</button>
+          <button type="button" class="ef-filter-btn" data-filter="mq">Main Quest (14)</button>
+          <button type="button" class="ef-filter-btn" data-filter="mg">College of Winterhold (8)</button>
+        </div>
+      </div>
+
+      <div class="ef-quest-grid" id="questGrid">
+        <!-- Main Quest (14) -->
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ103</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">Bleak Falls Barrow</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ104</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">Dragon Rising</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ105</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">The Way of the Voice</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ105Ustengrav</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">The Horn of Jurgen Windcaller</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ106</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">A Blade in the Dark</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ201</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">Diplomatic Immunity</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ202</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">A Cornered Rat</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ203</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">Alduin's Wall</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ204</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">The Throat of the World</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ205</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">Elder Knowledge</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ206</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">Alduin's Bane</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ301</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">The Fallen</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQ305</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">Dragonslayer</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mq">
+          <div class="ef-quest-top"><span class="ef-quest-code">MQPaarthurnax</span><span class="ef-quest-cat">Main Quest</span></div>
+          <div class="ef-quest-title">Paarthurnax</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+
+        <!-- College of Winterhold (8) -->
+        <div class="ef-quest-item" data-cat="mg">
+          <div class="ef-quest-top"><span class="ef-quest-code">MG01</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
+          <div class="ef-quest-title">First Lessons</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mg">
+          <div class="ef-quest-top"><span class="ef-quest-code">MG02</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
+          <div class="ef-quest-title">Under Saarthal</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mg">
+          <div class="ef-quest-top"><span class="ef-quest-code">MG03</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
+          <div class="ef-quest-title">Hitting the Books</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mg">
+          <div class="ef-quest-top"><span class="ef-quest-code">MG04</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
+          <div class="ef-quest-title">Good Intentions</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mg">
+          <div class="ef-quest-top"><span class="ef-quest-code">MG05</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
+          <div class="ef-quest-title">Revealing the Unseen</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mg">
+          <div class="ef-quest-top"><span class="ef-quest-code">MG06</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
+          <div class="ef-quest-title">Containment</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mg">
+          <div class="ef-quest-top"><span class="ef-quest-code">MG07</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
+          <div class="ef-quest-title">The Staff of Magnus</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+        <div class="ef-quest-item" data-cat="mg">
+          <div class="ef-quest-top"><span class="ef-quest-code">MG08</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
+          <div class="ef-quest-title">The Eye of Magnus</div>
+          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- 3-STAGE ROADMAP -->
+    <section class="ef-panel-card ef-roadmap-section" id="roadmap" aria-label="Development Roadmap">
+      <div class="eyebrow ef-eyebrow">Development Plan</div>
+      <h2>3-Stage Roadmap</h2>
+      <p class="ef-copy">Where Elowen stands today and what's coming next as her standalone follower framework grows.</p>
+
+      <div class="ef-roadmap-grid">
+        <article class="ef-stage-card ef-stage-live">
+          <div class="ef-stage-header">
+            <span class="ef-stage-num">Stage 01</span>
+            <span class="ef-status-pill ef-status-live">Live Now</span>
+          </div>
+          <h3>v1.4 Public Beta</h3>
+          <p>Standalone custom-voiced follower with High Poly Head, HDT-SMP fox-tail physics, Affinity System, Utility Commands, 22-quest awareness (Main Quest &amp; College of Winterhold), and 3 optional modded location patches in a unified FOMOD installer.</p>
+        </article>
+
+        <article class="ef-stage-card ef-stage-next">
+          <div class="ef-stage-header">
+            <span class="ef-stage-num">Stage 02</span>
+            <span class="ef-status-pill ef-status-dev">In Development</span>
+          </div>
+          <h3>Next Up — Romance &amp; Marriage System</h3>
+          <p>Expanding the Affinity System into a full romance arc with courtship milestones, affectionate dialogue branches, custom vows, and full Skyrim marriage integration.</p>
+        </article>
+
+        <article class="ef-stage-card ef-stage-future">
+          <div class="ef-stage-header">
+            <span class="ef-stage-num">Stage 03</span>
+            <span class="ef-status-pill ef-status-plan">Planned</span>
+          </div>
+          <h3>Future Updates — More Quest Coverage</h3>
+          <p>Broadening Elowen's reactive quest awareness across Dawnguard, Dragonborn, Companions, Thieves Guild, Dark Brotherhood, Civil War, and popular quest mods.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- FEATURES + OPTIONAL FOMOD ADDONS -->
+    <section class="ef-section-grid" aria-label="Core Features and Optional Addons">
       <article class="ef-panel-card">
-        <div class="eyebrow ef-eyebrow">What's Included</div>
-        <h2>Core Features</h2>
+        <div class="eyebrow ef-eyebrow">Included in Core</div>
+        <h2>Follower Systems &amp; Utilities</h2>
         <ul class="ef-list">
-          <li><strong>Custom-Voiced Standalone Follower:</strong> Built on her own custom <code>ElowenVoiceType</code> with lip-synced <code>.fuz</code> audio and a pre-generated <code>.seq</code> file.</li>
-          <li><strong>Quest Awareness (New in v1.4):</strong> Reactive idle commentary and follow-up dialogue tracking your progress through the <strong>Main Quest</strong> and the <strong>College of Winterhold</strong>.</li>
-          <li><strong>Affinity System:</strong> Dynamic relationship tracking powered by <code>ElowenAffinityScript</code> with personal conversations about her backstory, Skyrim, her tail, and banter.</li>
-          <li><strong>Utility Commands:</strong> Built-in follower utilities including <em>Summon Elowen</em>, <em>Relax / Sandbox</em> mode toggle, and <em>Set Home / Reset Home</em>.</li>
-          <li><strong>Custom Visuals &amp; Physics:</strong> Includes High Poly Head assets, custom eyes, and HDT-SMP fox-tail physics.</li>
+          <li><strong>Custom Voice &amp; Lip-Sync:</strong> Powered by <code>ElowenVoiceType</code> with over 2,200 lip-synced <code>.fuz</code> lines and a pre-generated <code>.seq</code> file.</li>
+          <li><strong>Affinity Tracking:</strong> Built on <code>ElowenAffinityScript</code> to unlock deeper personal conversations as you travel together.</li>
+          <li><strong>Utility Commands:</strong> Includes <em>Summon Elowen</em>, <em>Relax / Sandbox</em> toggle, and <em>Set Home / Reset Home</em>.</li>
+          <li><strong>Visuals &amp; Physics:</strong> High Poly Head mesh, custom eyes, and HDT-SMP fox-tail physics included out of the box.</li>
         </ul>
       </article>
 
       <article class="ef-panel-card">
-        <div class="eyebrow ef-eyebrow">FOMOD Options</div>
-        <h2>Optional Location Addons</h2>
-        <p class="ef-copy">All three radiant dialogue patches are bundled inside the v1.4 FOMOD installer. Select only the ones matching mods you already have installed:</p>
+        <div class="eyebrow ef-eyebrow">Optional FOMOD Patches</div>
+        <h2>Modded Location Addons</h2>
+        <p class="ef-copy">Select any of these optional dialogue patches inside the FOMOD installer if you run the matching dungeon/land mods:</p>
         <ul class="ef-list">
-          <li><strong>Hammet's Dungeon Pack 1</strong> — Adds custom voiced radiant commentary for dungeon locations in Hammet's Dungeon Pack 1.</li>
-          <li><strong>Maelstrom</strong> — Adds custom voiced radiant commentary for locations in Maelstrom.</li>
-          <li><strong>Vominheim</strong> — Adds custom voiced radiant commentary for locations in Vominheim.</li>
+          <li><strong>Hammet's Dungeon Pack 1</strong> — Custom voiced radiant commentary for dungeon locations.</li>
+          <li><strong>Maelstrom</strong> — Custom voiced radiant commentary for Maelstrom locations.</li>
+          <li><strong>Vominheim</strong> — Custom voiced radiant commentary for Vominheim locations.</li>
         </ul>
-        <p class="ef-note">Core files install automatically; addon patches are optional checkboxes inside the installer.</p>
+        <p class="ef-note">Core files install automatically; addon patches are optional checkboxes in the FOMOD wizard.</p>
       </article>
     </section>
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <section class="ef-panel-card ef-install-card" aria-label="Installation Guide">
-      <div class="eyebrow ef-eyebrow">Setup</div>
-      <h2>Installation (MO2 &amp; Vortex)</h2>
+    <!-- GOOGLE DRIVE INSTALLATION GUIDE -->
+    <section class="ef-panel-card ef-install-card" id="installGuide" aria-label="Installation Guide">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Google Drive Hosting</div>
+          <h2>Installation (Install from File)</h2>
+        </div>
+        <a
+          class="ef-download-btn ef-download-sm"
+          href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Download v1.4 FOMOD</span>
+        </a>
+      </div>
+
       <ol class="ef-steps">
-        <li>Download <code>ElowenFollower_v1.4_FOMOD.zip</code> using the button above.</li>
-        <li>Install the archive through <strong>Mod Organizer 2</strong> or <strong>Vortex</strong> (ensure the FOMOD Installer plugin is enabled).</li>
-        <li>In the FOMOD wizard, check any optional modded location dialogue patches that match your load order, then click <strong>Install</strong>.</li>
-        <li>Enable <code>ElowenFollower.esp</code> (and any selected patch plugins) in your load order.</li>
+        <li>Download <code>ElowenFollower_v1.4_FOMOD.zip</code> directly from <a class="ef-inline-link" href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" target="_blank" rel="noopener noreferrer">Google Drive</a>.</li>
+        <li>Open <strong>Mod Organizer 2</strong> (<em>Install a new mod from an archive</em>) or <strong>Vortex</strong> (<em>Install From File</em>) and select the downloaded ZIP.</li>
+        <li>In the FOMOD installer wizard, check any optional modded location dialogue patches that match your load order, then click <strong>Install</strong>.</li>
+        <li>Enable <code>ElowenFollower.esp</code> (and any selected patch plugins) in your load order and launch Skyrim SE.</li>
       </ol>
-      <p class="ef-note"><strong>Open Source:</strong> Released under the motto <em>"opensource, take what you need, build something greater!"</em> — feel free to inspect, patch, or build upon the assets and scripts.</p>
+      <p class="ef-note"><strong>Open Source:</strong> Released under <em>"opensource, take what you need, build something greater!"</em> — feel free to inspect, patch, or build upon the assets and scripts.</p>
     </section>
 
     <footer>
       <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
       <a class="top-btn" href="#top">↑ Back to Top</a>
-      <div>Elowen Standalone Follower · Hafest-Works</div>
+      <div>
+        Elowen the Lilmothiit · Hafest-Works ·
+        <a class="ef-inline-link" href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" target="_blank" rel="noopener noreferrer">Google Drive Download</a>
+      </div>
     </footer>
   </div>
 
   <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
+
+<script>
+(function () {
+  // 1. Interactive Talk Hub Preview
+  const talkData = {
+    quest: {
+      meta: "Quest Awareness · Dynamic Context",
+      quote: "\"Honestly? Half the time I can't tell if we're saving Skyrim or poking an ancient hornets' nest with a very shiny stick. Still—whatever's waiting at the end of this quest, I've got your back.\"",
+      note: "Checks your active & recently completed quests across all 22 covered Main Quest and College of Winterhold stages, delivering context-aware reactions plus fallback lines between quests."
+    },
+    backstory: {
+      meta: "Backstory · Personal Lore",
+      quote: "\"I didn't exactly take the scenic route to Skyrim. Let's just say when you're a Lilmothiit wandering north of Black Marsh, you learn to travel light, trust your instincts, and keep good company.\"",
+      note: "Unlocks multi-part personal lore conversations about Elowen's origins and journey across Tamriel."
+    },
+    tail: {
+      meta: "Lilmothiit · Fox-Tail Banter",
+      quote: "\"Yes, it's real. Yes, it's ridiculously fluffy. And no, you don't get to brush it unless we've survived at least one dragon attack together first.\"",
+      note: "Playful custom lines referencing her HDT-SMP fox tail and Lilmothiit heritage."
+    },
+    checkin: {
+      meta: "Affinity System · Companion Check-In",
+      quote: "\"Better now that we're actually moving. Sitting around taverns makes my ears twitch—though I wouldn't say no to a warm fire once we're done clearing out whatever ruins you've picked next.\"",
+      note: "Reflects Elowen's evolving Affinity level as you adventure, fight, and talk together."
+    },
+    skyrim: {
+      meta: "Skyrim · World Commentary",
+      quote: "\"Freezing winds, ancient stone ruins every hundred paces, and Nords who treat frostbite like a mild inconvenience. Honestly? It's starting to grow on me.\"",
+      note: "Elowen shares her thoughts on Skyrim's holds, weather, politics, and local quirks."
+    },
+    banter: {
+      meta: "Banter · Lighthearted Dialogue",
+      quote: "\"Wait—let me guess. You saw a suspiciously quiet cave on the horizon and thought, 'Surely there's nothing trying to eat us in there.' Lead the way, fearless leader.\"",
+      note: "Randomized companion banter lines to keep long stretches on the road lively."
+    }
+  };
+
+  const topicBtns = document.querySelectorAll(".ef-topic-btn");
+  const talkMeta = document.getElementById("talkMeta");
+  const talkQuote = document.getElementById("talkQuote");
+  const talkNote = document.getElementById("talkNote");
+
+  topicBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-topic");
+      const entry = talkData[key];
+      if (!entry) return;
+      topicBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      talkMeta.textContent = entry.meta;
+      talkQuote.textContent = entry.quote;
+      talkNote.textContent = entry.note;
+    });
+  });
+
+  // 2. Filterable Quest Coverage (22 Quests)
+  const filterBtns = document.querySelectorAll(".ef-filter-btn");
+  const questItems = document.querySelectorAll(".ef-quest-item");
+  const countPill = document.getElementById("questVisibleCount");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      let visible = 0;
+      questItems.forEach((item) => {
+        const match = filter === "all" || item.getAttribute("data-cat") === filter;
+        item.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      if (countPill) {
+        countPill.textContent = visible + (visible === 1 ? " Quest" : " Quests");
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
