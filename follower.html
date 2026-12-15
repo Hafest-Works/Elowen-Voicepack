@@ -76,7 +76,7 @@
           <div class="ef-actions">
             <a
               class="ef-download-btn"
-              href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing"
+              href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" data-track-download
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -103,6 +103,10 @@
           <div class="ef-stat">
             <span class="ef-stat-val">HDT-SMP</span>
             <span class="ef-stat-lbl">High Poly Head &amp; Tail</span>
+          </div>
+          <div class="ef-stat ef-stat-highlight">
+            <span class="ef-stat-val" data-download-count>--</span>
+            <span class="ef-stat-lbl">v1.4 Downloads</span>
           </div>
         </div>
       </div>
@@ -376,7 +380,7 @@
         </div>
         <a
           class="ef-download-btn ef-download-sm"
-          href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing"
+          href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" data-track-download
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -385,7 +389,7 @@
       </div>
 
       <ol class="ef-steps">
-        <li>Download <code>ElowenFollower_v1.4_FOMOD.zip</code> directly from <a class="ef-inline-link" href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" target="_blank" rel="noopener noreferrer">Google Drive</a>.</li>
+        <li>Download <code>ElowenFollower_v1.4_FOMOD.zip</code> directly from <a class="ef-inline-link" href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" data-track-download target="_blank" rel="noopener noreferrer">Google Drive</a>.</li>
         <li>Open <strong>Mod Organizer 2</strong> (<em>Install a new mod from an archive</em>) or <strong>Vortex</strong> (<em>Install From File</em>) and select the downloaded ZIP.</li>
         <li>In the FOMOD installer wizard, check any optional modded location dialogue patches that match your load order, then click <strong>Install</strong>.</li>
         <li>Enable <code>ElowenFollower.esp</code> (and any selected patch plugins) in your load order and launch Skyrim SE.</li>
@@ -393,99 +397,70 @@
       <p class="ef-note"><strong>Open Source:</strong> Released under <em>"opensource, take what you need, build something greater!"</em> — feel free to inspect, patch, or build upon the assets and scripts.</p>
     </section>
 
-    <footer>
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- COMMUNITY COMMENTS SECTION -->
+    <section class="ef-panel-card ef-comments-section" id="followerComments" aria-label="Community Comments">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Community Feedback</div>
+          <h2>Comments &amp; Bug Reports <span class="ef-count-pill" id="efCommentsCount">Loading...</span></h2>
+          <p class="ef-copy">Share your experience with Elowen v1.4, report a bug, or suggest quest lines for future updates. No login required.</p>
+        </div>
+        <span class="sync-badge">Google Sheets Sync</span>
+      </div>
+
+      <form class="ef-comment-form" id="efCommentForm" novalidate>
+        <div class="ef-comment-form-row">
+          <div class="ef-field">
+            <label for="efCommentName">Your Name *</label>
+            <input type="text" id="efCommentName" name="name" placeholder="e.g. Dragonborn" maxlength="60" required />
+          </div>
+          <div class="ef-field">
+            <label for="efCommentTag">Category</label>
+            <select id="efCommentTag" name="tag">
+              <option value="v1.4 Public Beta">v1.4 Public Beta</option>
+              <option value="Feedback / Suggestion">Feedback / Suggestion</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Addon Patch">Addon Patch</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Hidden honeypot field for spam bots -->
+        <div class="ef-hp" aria-hidden="true">
+          <label for="efCommentWebsite">Website</label>
+          <input type="text" id="efCommentWebsite" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="ef-field">
+          <label for="efCommentText">Comment *</label>
+          <textarea id="efCommentText" name="comment" rows="4" maxlength="1500" placeholder="Leave a comment, share a favorite line, or report an issue..." required></textarea>
+        </div>
+
+        <div class="ef-comment-actions">
+          <button type="submit" class="ef-download-btn ef-download-sm" id="efCommentSubmit">Post Comment</button>
+          <div class="ef-feedback" id="efCommentFeedback" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <div class="ef-comments-list" id="efCommentsList">
+        <div class="ef-comments-empty">Loading comments...</div>
+      </div>
+    </section>
+
+        <footer>
       <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
       <a class="top-btn" href="#top">↑ Back to Top</a>
       <div>
         Elowen the Lilmothiit · Hafest-Works ·
-        <a class="ef-inline-link" href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" target="_blank" rel="noopener noreferrer">Google Drive Download</a>
+        <a class="ef-inline-link" href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" data-track-download target="_blank" rel="noopener noreferrer">Google Drive Download</a>
       </div>
     </footer>
   </div>
 
   <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
 
-<script>
-(function () {
-  // 1. Interactive Talk Hub Preview
-  const talkData = {
-    quest: {
-      meta: "Quest Awareness · Dynamic Context",
-      quote: "\"Honestly? Half the time I can't tell if we're saving Skyrim or poking an ancient hornets' nest with a very shiny stick. Still—whatever's waiting at the end of this quest, I've got your back.\"",
-      note: "Checks your active & recently completed quests across all 22 covered Main Quest and College of Winterhold stages, delivering context-aware reactions plus fallback lines between quests."
-    },
-    backstory: {
-      meta: "Backstory · Personal Lore",
-      quote: "\"I didn't exactly take the scenic route to Skyrim. Let's just say when you're a Lilmothiit wandering north of Black Marsh, you learn to travel light, trust your instincts, and keep good company.\"",
-      note: "Unlocks multi-part personal lore conversations about Elowen's origins and journey across Tamriel."
-    },
-    tail: {
-      meta: "Lilmothiit · Fox-Tail Banter",
-      quote: "\"Yes, it's real. Yes, it's ridiculously fluffy. And no, you don't get to brush it unless we've survived at least one dragon attack together first.\"",
-      note: "Playful custom lines referencing her HDT-SMP fox tail and Lilmothiit heritage."
-    },
-    checkin: {
-      meta: "Affinity System · Companion Check-In",
-      quote: "\"Better now that we're actually moving. Sitting around taverns makes my ears twitch—though I wouldn't say no to a warm fire once we're done clearing out whatever ruins you've picked next.\"",
-      note: "Reflects Elowen's evolving Affinity level as you adventure, fight, and talk together."
-    },
-    skyrim: {
-      meta: "Skyrim · World Commentary",
-      quote: "\"Freezing winds, ancient stone ruins every hundred paces, and Nords who treat frostbite like a mild inconvenience. Honestly? It's starting to grow on me.\"",
-      note: "Elowen shares her thoughts on Skyrim's holds, weather, politics, and local quirks."
-    },
-    banter: {
-      meta: "Banter · Lighthearted Dialogue",
-      quote: "\"Wait—let me guess. You saw a suspiciously quiet cave on the horizon and thought, 'Surely there's nothing trying to eat us in there.' Lead the way, fearless leader.\"",
-      note: "Randomized companion banter lines to keep long stretches on the road lively."
-    }
-  };
-
-  const topicBtns = document.querySelectorAll(".ef-topic-btn");
-  const talkMeta = document.getElementById("talkMeta");
-  const talkQuote = document.getElementById("talkQuote");
-  const talkNote = document.getElementById("talkNote");
-
-  topicBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-topic");
-      const entry = talkData[key];
-      if (!entry) return;
-      topicBtns.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      talkMeta.textContent = entry.meta;
-      talkQuote.textContent = entry.quote;
-      talkNote.textContent = entry.note;
-    });
-  });
-
-  // 2. Filterable Quest Coverage (22 Quests)
-  const filterBtns = document.querySelectorAll(".ef-filter-btn");
-  const questItems = document.querySelectorAll(".ef-quest-item");
-  const countPill = document.getElementById("questVisibleCount");
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.getAttribute("data-filter");
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      let visible = 0;
-      questItems.forEach((item) => {
-        const match = filter === "all" || item.getAttribute("data-cat") === filter;
-        item.style.display = match ? "" : "none";
-        if (match) visible++;
-      });
-      if (countPill) {
-        countPill.textContent = visible + (visible === 1 ? " Quest" : " Quests");
-      }
-    });
-  });
-})();
-</script>
+<script src="js/follower.js"></script>
 </body>
 </html>
