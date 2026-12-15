@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elowen Follower v1.4 — Standalone Skyrim SE Follower</title>
+<meta name="description" content="Download Elowen Follower v1.4 (FOMOD) for Skyrim Special Edition — custom-voiced standalone follower with Quest Awareness, Affinity System, Utility Commands, and optional modded location addons." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/follower.css" />
+</head>
+<body id="top">
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <div class="container">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Mod Coverage</a>
+      <a class="nav-link" href="updates.html">Elowen Updates</a>
+      <a class="nav-link" href="community.html">Community Project</a>
+      <a class="nav-link active" href="follower.html">Elowen Follower</a>
+    </nav>
+
+    <div class="top-bar" aria-label="Support Elowen">
+      <div class="credit-tracker">
+        <div class="credit-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+        </div>
+        <div class="credit-info">
+          <div class="credit-header">
+            <span class="credit-title">Elowen Standalone Follower</span>
+            <span class="credit-numbers">Version 1.4 · FOMOD</span>
+          </div>
+          <div class="credit-meta-row">
+            <div class="credit-meta">Standalone custom-voiced Skyrim SE follower by hafes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="donate-actions">
+        <a class="donate-btn" href="https://www.paypal.com/donate/?hosted_button_id=B4MXQ6BTLYYMU" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+          </svg>
+          Donate via PayPal
+        </a>
+        <a class="donate-btn kofi-btn" href="https://ko-fi.com/hafestworks" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
+          </svg>
+          Support on Ko-fi
+        </a>
+      </div>
+    </div>
+
+    <section class="ef-card ef-page-hero" aria-label="Elowen Follower Hero">
+      <div class="ef-banner">
+        <img src="images/art/elowen-follower-header.jpg" alt="Elowen — Custom-Voiced Follower" />
+        <span class="ef-badge">Version 1.4 · FOMOD</span>
+      </div>
+
+      <div class="ef-body">
+        <div class="ef-header-row">
+          <div>
+            <div class="eyebrow ef-eyebrow">The Elder Scrolls V: Skyrim Special Edition</div>
+            <h1>Elowen Follower</h1>
+            <p class="ef-subtitle">Standalone custom-voiced follower with High Poly Head, HDT-SMP fox-tail physics, Quest Awareness, Affinity System, and optional modded location addons.</p>
+          </div>
+          <div class="ef-actions">
+            <a
+              class="ef-download-btn"
+              href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Download v1.4 FOMOD</span>
+              <span class="ef-meta">ElowenFollower_v1.4_FOMOD.zip · ~220 MB</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ef-stats-row">
+          <div class="ef-stat">
+            <span class="ef-stat-val">v1.4</span>
+            <span class="ef-stat-lbl">Current Release</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">2,200+</span>
+            <span class="ef-stat-lbl">Voiced Follower Lines</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">3</span>
+            <span class="ef-stat-lbl">Optional Location Patches</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">FOMOD</span>
+            <span class="ef-stat-lbl">MO2 &amp; Vortex Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <section class="ef-section-grid" aria-label="Features and Addons">
+      <article class="ef-panel-card">
+        <div class="eyebrow ef-eyebrow">What's Included</div>
+        <h2>Core Features</h2>
+        <ul class="ef-list">
+          <li><strong>Custom-Voiced Standalone Follower:</strong> Built on her own custom <code>ElowenVoiceType</code> with lip-synced <code>.fuz</code> audio and a pre-generated <code>.seq</code> file.</li>
+          <li><strong>Quest Awareness (New in v1.4):</strong> Reactive idle commentary and follow-up dialogue tracking your progress through the <strong>Main Quest</strong> and the <strong>College of Winterhold</strong>.</li>
+          <li><strong>Affinity System:</strong> Dynamic relationship tracking powered by <code>ElowenAffinityScript</code> with personal conversations about her backstory, Skyrim, her tail, and banter.</li>
+          <li><strong>Utility Commands:</strong> Built-in follower utilities including <em>Summon Elowen</em>, <em>Relax / Sandbox</em> mode toggle, and <em>Set Home / Reset Home</em>.</li>
+          <li><strong>Custom Visuals &amp; Physics:</strong> Includes High Poly Head assets, custom eyes, and HDT-SMP fox-tail physics.</li>
+        </ul>
+      </article>
+
+      <article class="ef-panel-card">
+        <div class="eyebrow ef-eyebrow">FOMOD Options</div>
+        <h2>Optional Location Addons</h2>
+        <p class="ef-copy">All three radiant dialogue patches are bundled inside the v1.4 FOMOD installer. Select only the ones matching mods you already have installed:</p>
+        <ul class="ef-list">
+          <li><strong>Hammet's Dungeon Pack 1</strong> — Adds custom voiced radiant commentary for dungeon locations in Hammet's Dungeon Pack 1.</li>
+          <li><strong>Maelstrom</strong> — Adds custom voiced radiant commentary for locations in Maelstrom.</li>
+          <li><strong>Vominheim</strong> — Adds custom voiced radiant commentary for locations in Vominheim.</li>
+        </ul>
+        <p class="ef-note">Core files install automatically; addon patches are optional checkboxes inside the installer.</p>
+      </article>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <section class="ef-panel-card ef-install-card" aria-label="Installation Guide">
+      <div class="eyebrow ef-eyebrow">Setup</div>
+      <h2>Installation (MO2 &amp; Vortex)</h2>
+      <ol class="ef-steps">
+        <li>Download <code>ElowenFollower_v1.4_FOMOD.zip</code> using the button above.</li>
+        <li>Install the archive through <strong>Mod Organizer 2</strong> or <strong>Vortex</strong> (ensure the FOMOD Installer plugin is enabled).</li>
+        <li>In the FOMOD wizard, check any optional modded location dialogue patches that match your load order, then click <strong>Install</strong>.</li>
+        <li>Enable <code>ElowenFollower.esp</code> (and any selected patch plugins) in your load order.</li>
+      </ol>
+      <p class="ef-note"><strong>Open Source:</strong> Released under the motto <em>"opensource, take what you need, build something greater!"</em> — feel free to inspect, patch, or build upon the assets and scripts.</p>
+    </section>
+
+    <footer>
+      <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
+      <a class="top-btn" href="#top">↑ Back to Top</a>
+      <div>Elowen Standalone Follower · Hafest-Works</div>
+    </footer>
+  </div>
+
+  <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
+</body>
+</html>

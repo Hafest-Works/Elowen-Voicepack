@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Elowen Follower v1.4 — Scoped Section & Page Styles
+   Layers cleanly on top of css/styles.css without overriding existing rules.
+   ========================================================================== */
+
+.ef-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(19, 23, 31, 0.94) 0%, rgba(12, 15, 21, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  margin: 0 auto 1.5rem;
+}
+
+.ef-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b0d12;
+  border-bottom: 1px solid rgba(212, 175, 106, 0.22);
+}
+
+.ef-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ef-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(11, 14, 20, 0.86);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(212, 175, 106, 0.55);
+  color: #ebd096;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ef-body {
+  padding: 1.6rem 1.85rem 1.85rem;
+}
+
+.ef-eyebrow {
+  margin-bottom: 0.35rem;
+  color: #d4af6a;
+  font-family: 'Cinzel', serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ef-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ef-header-row h1,
+.ef-header-row h2 {
+  margin: 0;
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  color: #f6efe2;
+  line-height: 1.18;
+}
+
+.ef-header-row h1 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+}
+
+.ef-header-row h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+}
+
+.ef-subtitle {
+  margin: 0.4rem 0 0;
+  color: #a9b3c1;
+  font-size: 0.95rem;
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+.ef-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+  min-width: 240px;
+}
+
+.ef-download-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, #d7ae62 0%, #a5772d 100%);
+  color: #101217;
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+  padding: 0.78rem 1.4rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 232, 182, 0.45);
+  box-shadow: 0 6px 20px rgba(201, 155, 75, 0.25);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ef-download-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px rgba(201, 155, 75, 0.35);
+}
+
+.ef-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.88;
+  margin-top: 3px;
+}
+
+.ef-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #e6c98a;
+  background: rgba(212, 175, 106, 0.08);
+  border: 1px solid rgba(212, 175, 106, 0.3);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ef-secondary-btn:hover {
+  background: rgba(212, 175, 106, 0.16);
+  border-color: rgba(212, 175, 106, 0.55);
+}
+
+.ef-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.35rem;
+}
+
+.ef-panel h3 {
+  margin: 0 0 0.65rem;
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: #e6c98a;
+  letter-spacing: 0.03em;
+}
+
+.ef-panel ul,
+.ef-list,
+.ef-steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #cfd6e0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.ef-panel li,
+.ef-list li,
+.ef-steps li {
+  margin-bottom: 0.45rem;
+}
+
+.ef-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.84rem;
+  color: #939fae;
+  line-height: 1.5;
+}
+
+.ef-copy {
+  margin: 0 0 0.85rem;
+  color: #b7c0ce;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.ef-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+}
+
+.ef-stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 106, 0.18);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  text-align: center;
+}
+
+.ef-stat-val {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f0d7a2;
+}
+
+.ef-stat-lbl {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  color: #98a3b3;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ef-section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.4rem;
+}
+
+.ef-panel-card {
+  background: linear-gradient(180deg, rgba(19, 23, 31, 0.92) 0%, rgba(12, 15, 21, 0.95) 100%);
+  border: 1px solid rgba(212, 175, 106, 0.22);
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+.ef-panel-card h2 {
+  margin: 0 0 0.85rem;
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  color: #f6efe2;
+}
+
+.ef-panel-card code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84em;
+  background: rgba(212, 175, 106, 0.12);
+  color: #ebd096;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.ef-install-card {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 680px) {
+  .ef-body,
+  .ef-panel-card {
+    padding: 1.2rem 1.25rem;
+  }
+  .ef-actions {
+    width: 100%;
+  }
+}
