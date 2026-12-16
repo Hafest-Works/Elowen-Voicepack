@@ -4,12 +4,184 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Elowen the Lilmothiit — Standalone Skyrim SE Follower</title>
-<meta name="description" content="Download Elowen the Lilmothiit v1.4 Public Beta (FOMOD) for Skyrim Special Edition — custom-voiced standalone follower with 22-quest awareness, interactive Talk Hub, Affinity System, and optional modded location patches." />
+<meta name="description" content="Download Elowen the Lilmothiit v1.5 Public Beta (FOMOD) for Skyrim Special Edition — custom-voiced standalone follower with a 4-stage Romance & Marriage questline, 22-quest awareness, interactive Talk Hub, Affinity System, and optional modded location patches." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
 <link rel="stylesheet" href="css/follower.css" />
+<style>
+  /* Scoped styles for v1.5 Beta Testing Console Commands Dropdown */
+  .ef-beta-dropdown {
+    margin-top: 1rem;
+    border: 1px solid rgba(212, 175, 106, 0.35);
+    border-radius: 12px;
+    background: rgba(11, 14, 19, 0.55);
+    overflow: hidden;
+  }
+  .ef-beta-dropdown > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: linear-gradient(90deg, rgba(212, 175, 106, 0.14), rgba(20, 26, 36, 0.45));
+    user-select: none;
+    transition: background 0.2s ease;
+  }
+  .ef-beta-dropdown > summary::-webkit-details-marker {
+    display: none;
+  }
+  .ef-beta-dropdown > summary:hover {
+    background: linear-gradient(90deg, rgba(212, 175, 106, 0.22), rgba(28, 36, 50, 0.6));
+  }
+  .ef-beta-summary-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .ef-beta-summary-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #f0d290;
+  }
+  .ef-beta-summary-sub {
+    font-size: 0.86rem;
+    color: rgba(232, 236, 242, 0.72);
+  }
+  .ef-beta-chevron {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 106, 0.45);
+    background: rgba(212, 175, 106, 0.12);
+    color: #f0d290;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .ef-beta-dropdown[open] .ef-beta-chevron {
+    transform: rotate(180deg);
+  }
+  .ef-beta-body {
+    padding: 1.25rem 1.3rem 1.35rem;
+    border-top: 1px solid rgba(212, 175, 106, 0.2);
+  }
+  .ef-beta-callout {
+    background: rgba(124, 179, 217, 0.08);
+    border: 1px solid rgba(124, 179, 217, 0.28);
+    border-left: 3px solid #7cb3d9;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    color: rgba(232, 236, 242, 0.88);
+    margin-bottom: 1.2rem;
+  }
+  .ef-cmd-group {
+    margin-bottom: 1.25rem;
+  }
+  .ef-cmd-group:last-of-type {
+    margin-bottom: 0;
+  }
+  .ef-cmd-group-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #d4af6a;
+    margin-bottom: 0.55rem;
+  }
+  .ef-cmd-list {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .ef-cmd-row {
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) 1.45fr auto;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.8rem 0.95rem;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 106, 0.16);
+  }
+  .ef-cmd-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: #f5dfae;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(212, 175, 106, 0.22);
+    padding: 0.42rem 0.65rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .ef-cmd-desc {
+    font-size: 0.86rem;
+    color: rgba(232, 236, 242, 0.8);
+    line-height: 1.5;
+  }
+  .ef-cmd-desc strong {
+    color: #ffffff;
+  }
+  .ef-copy-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid rgba(212, 175, 106, 0.4);
+    background: rgba(212, 175, 106, 0.12);
+    color: #f0d290;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .ef-copy-btn:hover {
+    background: rgba(212, 175, 106, 0.24);
+  }
+  .ef-copy-btn.copied {
+    background: rgba(92, 201, 138, 0.18);
+    border-color: rgba(92, 201, 138, 0.6);
+    color: #6ee09e;
+  }
+  .ef-walkthrough-sub {
+    margin-top: 1.15rem;
+    border: 1px solid rgba(212, 175, 106, 0.2);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .ef-walkthrough-sub > summary {
+    cursor: pointer;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #f0d290;
+    user-select: none;
+  }
+  .ef-walkthrough-sub ol {
+    padding: 0 1.2rem 1rem 2.1rem;
+    font-size: 0.86rem;
+    color: rgba(232, 236, 242, 0.8);
+  }
+  .ef-walkthrough-sub li {
+    margin-bottom: 0.45rem;
+  }
+  @media (max-width: 780px) {
+    .ef-cmd-row {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+    .ef-copy-btn {
+      justify-self: start;
+    }
+  }
+</style>
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -35,7 +207,7 @@
         <div class="credit-info">
           <div class="credit-header">
             <span class="credit-title">Elowen the Lilmothiit</span>
-            <span class="credit-numbers">v1.4 Public Beta · FOMOD</span>
+            <span class="credit-numbers">v1.5 Public Beta · FOMOD</span>
           </div>
           <div class="credit-meta-row">
             <div class="credit-meta">Standalone custom-voiced Skyrim SE follower by hafes · Hosted on Google Drive</div>
@@ -63,7 +235,7 @@
     <section class="ef-card ef-page-hero" aria-label="Elowen the Lilmothiit Hero">
       <div class="ef-banner">
         <img src="images/art/elowen-follower-header.jpg" alt="Elowen the Lilmothiit — Custom-Voiced Follower" />
-        <span class="ef-badge">v1.4 Public Beta · FOMOD</span>
+        <span class="ef-badge">v1.5 Public Beta · FOMOD</span>
       </div>
 
       <div class="ef-body">
@@ -71,34 +243,34 @@
           <div>
             <div class="eyebrow ef-eyebrow">The Elder Scrolls V: Skyrim Special Edition</div>
             <h1>Elowen the Lilmothiit</h1>
-            <p class="ef-subtitle">Standalone custom-voiced follower with High Poly Head, HDT-SMP fox-tail physics, 22-quest awareness, an Affinity System, utility commands, and optional modded location patches.</p>
+            <p class="ef-subtitle">Standalone custom-voiced follower with High Poly Head, HDT-SMP fox-tail physics, a full 4-stage Romance &amp; Marriage questline, 22-quest awareness, an Affinity System, utility commands, and optional modded location patches.</p>
           </div>
           <div class="ef-actions">
             <a
               class="ef-download-btn"
-              href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" data-track-download
+              href="https://drive.google.com/file/d/1k0BdON7-wZNs3W6Wl5s2gSz_g7GRF46a/view?usp=sharing" data-track-download
               target="_blank"
               rel="noopener noreferrer"
             >
               <span>Download via Google Drive</span>
-              <span class="ef-meta">ElowenFollower_v1.4_FOMOD.zip · ~220 MB</span>
+              <span class="ef-meta">ElowenFollower_v1.5_FOMOD.zip</span>
             </a>
-            <a class="ef-secondary-btn" href="#installGuide">Install from File (MO2 / Vortex) ↓</a>
+            <a class="ef-secondary-btn" href="#betaConsole">Beta Test Console Commands ↓</a>
           </div>
         </div>
 
         <div class="ef-stats-row">
           <div class="ef-stat">
-            <span class="ef-stat-val">2,200+</span>
+            <span class="ef-stat-val">2,400+</span>
             <span class="ef-stat-lbl">Voiced Follower Lines</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">4-Stage</span>
+            <span class="ef-stat-lbl">Romance &amp; Marriage</span>
           </div>
           <div class="ef-stat">
             <span class="ef-stat-val">22</span>
             <span class="ef-stat-lbl">Covered Quests</span>
-          </div>
-          <div class="ef-stat">
-            <span class="ef-stat-val">3</span>
-            <span class="ef-stat-lbl">Optional Location Patches</span>
           </div>
           <div class="ef-stat">
             <span class="ef-stat-val">HDT-SMP</span>
@@ -106,10 +278,130 @@
           </div>
           <div class="ef-stat ef-stat-highlight">
             <span class="ef-stat-val" data-download-count>--</span>
-            <span class="ef-stat-lbl">v1.4 Downloads</span>
+            <span class="ef-stat-lbl">v1.5 Downloads</span>
           </div>
         </div>
       </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- BETA TESTING CONSOLE COMMANDS DROPDOWN -->
+    <section class="ef-panel-card" id="betaConsole" aria-label="Beta Testing Console Commands">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">v1.5 Phase 2 Romance Testing</div>
+          <h2>Beta Testing &amp; Console Commands</h2>
+          <p class="ef-copy">Want to jump straight into testing Elowen's new 4-stage Romance &amp; Marriage questline without grinding affinity? Expand the dropdown below for every console command and what it does.</p>
+        </div>
+        <span class="sync-badge">v1.5 Beta Helper</span>
+      </div>
+
+      <details class="ef-beta-dropdown">
+        <summary>
+          <div class="ef-beta-summary-text">
+            <span class="ef-beta-summary-title">Console Commands for Beta Testers (Click to Expand)</span>
+            <span class="ef-beta-summary-sub">Adjust affinity, jump between romance stages, refresh upgraded v1.4 saves, and verify marriage factions.</span>
+          </div>
+          <span class="ef-beta-chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+
+        <div class="ef-beta-body">
+          <div class="ef-beta-callout">
+            <strong>Tip before testing:</strong> Open the Skyrim console with <code>~</code> (US) or <code>^</code> (German).
+            Skyrim only refreshes dialogue conditions when you open a conversation—so after changing a stage or picking a transition line (like <em>Acceptance</em> or <em>Proposal</em>), <strong>exit Elowen's dialogue menu and talk to her again</strong> so the new stage's topics appear.
+          </div>
+
+          <div class="ef-cmd-group">
+            <div class="ef-cmd-group-title">1. Affinity &amp; Automatic Stage 0 &rarr; 1 Unlock</div>
+            <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set ElowenAffinity to 40</div>
+                <div class="ef-cmd-desc">Sets Elowen's affinity to <strong>40</strong> (above the 35 Spark threshold). Press <code>T</code> and wait <strong>1 in-game hour</strong> to trigger the automatic Stage 0 &rarr; 1 notification naturally.</div>
+                <button type="button" class="ef-copy-btn" data-copy="set ElowenAffinity to 40">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">getglobalvalue ElowenAffinity</div>
+                <div class="ef-cmd-desc">Displays Elowen's current affinity score so you can verify passive affinity gain or confirm your manual change.</div>
+                <button type="button" class="ef-copy-btn" data-copy="getglobalvalue ElowenAffinity">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ef-cmd-group">
+            <div class="ef-cmd-group-title">2. Romance Stage Inspection &amp; Manual Jumps</div>
+            <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">getglobalvalue ElowenRomanceStage</div>
+                <div class="ef-cmd-desc">Checks the active romance stage: <strong>0</strong> = Init, <strong>1</strong> = Spark, <strong>2</strong> = Courting, <strong>3</strong> = Engaged, <strong>4</strong> = Married.</div>
+                <button type="button" class="ef-copy-btn" data-copy="getglobalvalue ElowenRomanceStage">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set ElowenRomanceStage to 1</div>
+                <div class="ef-cmd-desc">Immediately unlocks <strong>Stage 1 (Spark)</strong> so <em>"Can we talk about us?"</em> appears in her main dialogue list. Change <code>1</code> to <code>2</code>, <code>3</code>, or <code>4</code> to jump directly to later stages.</div>
+                <button type="button" class="ef-copy-btn" data-copy="set ElowenRomanceStage to 1">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">getglobalvalue ElowenRomanceLockedOut</div>
+                <div class="ef-cmd-desc">Checks if the friends-only lockout is active (<strong>0.00</strong> = romance available, <strong>1.00</strong> = locked out).</div>
+                <button type="button" class="ef-copy-btn" data-copy="getglobalvalue ElowenRomanceLockedOut">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set ElowenRomanceLockedOut to 0</div>
+                <div class="ef-cmd-desc">Resets the friends-only lockout if you previously rejected Elowen and want to re-test the romance arc on the same save.</div>
+                <button type="button" class="ef-copy-btn" data-copy="set ElowenRomanceLockedOut to 0">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ef-cmd-group">
+            <div class="ef-cmd-group-title">3. Quest Refresh &amp; Diagnostics (Upgrading an Existing v1.4 Save)</div>
+            <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">sqv ElowenRomance</div>
+                <div class="ef-cmd-desc">Confirms <code>ElowenRomance</code> is running, <code>ElowenRomanceController</code> is attached, and all properties (<code>ElowenActor</code>, globals, factions) are properly bound.</div>
+                <button type="button" class="ef-copy-btn" data-copy="sqv ElowenRomance">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">stopquest ElowenRomance</div>
+                <div class="ef-cmd-desc">Stops the romance controller quest. Run this first (followed by <code>startquest ElowenRomance</code>) when updating an <strong>existing save</strong> so the hourly affinity check starts.</div>
+                <button type="button" class="ef-copy-btn" data-copy="stopquest ElowenRomance">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">startquest ElowenRomance</div>
+                <div class="ef-cmd-desc">Restarts the romance controller quest and runs an immediate affinity check. If affinity is already 35+, Stage 1 unlocks immediately.</div>
+                <button type="button" class="ef-copy-btn" data-copy="startquest ElowenRomance">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ef-cmd-group">
+            <div class="ef-cmd-group-title">4. Marriage &amp; Relationship Verification (Click Elowen in Console First)</div>
+            <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">getinfaction 000C6472</div>
+                <div class="ef-cmd-desc">With Elowen selected in console, checks if <code>PlayerMarriedFaction</code> applied. Returns <strong>1.00</strong> after exchanging vows in Stage 3 &rarr; 4.</div>
+                <button type="button" class="ef-copy-btn" data-copy="getinfaction 000C6472">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">getrelationshiprank player</div>
+                <div class="ef-cmd-desc">With Elowen selected in console, checks her relationship rank (<strong>3</strong> = Ally/Confidant when Courting, <strong>4</strong> = Lover/Spouse when Married).</div>
+                <button type="button" class="ef-copy-btn" data-copy="getrelationshiprank player">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="ef-walkthrough-sub">
+            <summary>Quick 2-Minute End-to-End Beta Test Walkthrough</summary>
+            <ol>
+              <li><strong>Stage 0 &rarr; 1 (Spark):</strong> Run <code>set ElowenAffinity to 40</code>, then wait 1 in-game hour (on an existing v1.4 save, run <code>stopquest ElowenRomance</code> then <code>startquest ElowenRomance</code> first). Confirm <em>"Elowen seems to be looking at you differently lately."</em> pops up.</li>
+              <li><strong>Stage 1 &rarr; 2 (Courting):</strong> Talk to Elowen &rarr; <em>"Can we talk about us?"</em> &rarr; <em>"Elowen... how do you really feel about me?"</em> &rarr; <em>"I feel the exact same way about you."</em> Confirm <em>"You and Elowen are now courting."</em> pops up, then exit and reopen her dialogue menu.</li>
+              <li><strong>Stage 2 &rarr; 3 (Engaged):</strong> Reopen <em>"Can we talk about us?"</em> &rarr; pick <em>"Will you marry me, Elowen?"</em> Confirm <em>"Elowen has accepted your proposal."</em> pops up, then exit and reopen her dialogue menu.</li>
+              <li><strong>Stage 3 &rarr; 4 (Married):</strong> Reopen <em>"Can we talk about us?"</em>, test Stage 3 topics, then pick <em>"Let's exchange our vows, Elowen."</em> Confirm voice + lip-sync play, <em>"You and Elowen are now married."</em> appears, and <code>getinfaction 000C6472</code> returns <strong>1.00</strong>.</li>
+            </ol>
+          </details>
+        </div>
+      </details>
     </section>
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
@@ -128,7 +420,7 @@
       <div class="ef-talk-layout">
         <div class="ef-talk-topics" role="tablist" aria-label="Dialogue topics">
           <button type="button" class="ef-topic-btn active" role="tab" aria-selected="true" data-topic="quest">
-            <span class="ef-topic-tag">New in v1.4</span>
+            <span class="ef-topic-tag">Quest Awareness</span>
             "Any thoughts on what we're dealing with right now?"
           </button>
           <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="backstory">
@@ -312,22 +604,22 @@
       <p class="ef-copy">Where Elowen stands today and what's coming next as her standalone follower framework grows.</p>
 
       <div class="ef-roadmap-grid">
-        <article class="ef-stage-card ef-stage-live">
+        <article class="ef-stage-card">
           <div class="ef-stage-header">
             <span class="ef-stage-num">Stage 01</span>
-            <span class="ef-status-pill ef-status-live">Live Now</span>
+            <span class="ef-status-pill ef-status-live">Completed</span>
           </div>
-          <h3>v1.4 Public Beta</h3>
+          <h3>v1.4 — Core, Affinity &amp; Quest Awareness</h3>
           <p>Standalone custom-voiced follower with High Poly Head, HDT-SMP fox-tail physics, Affinity System, Utility Commands, 22-quest awareness (Main Quest &amp; College of Winterhold), and 3 optional modded location patches in a unified FOMOD installer.</p>
         </article>
 
-        <article class="ef-stage-card ef-stage-next">
+        <article class="ef-stage-card ef-stage-live">
           <div class="ef-stage-header">
             <span class="ef-stage-num">Stage 02</span>
-            <span class="ef-status-pill ef-status-dev">In Development</span>
+            <span class="ef-status-pill ef-status-live">Live Now</span>
           </div>
-          <h3>Next Up — Romance &amp; Marriage System</h3>
-          <p>Expanding the Affinity System into a full romance arc with courtship milestones, affectionate dialogue branches, custom vows, and full Skyrim marriage integration.</p>
+          <h3>v1.5 Public Beta — Romance &amp; Marriage System</h3>
+          <p>Full 4-stage romance arc (Spark &rarr; Courting &rarr; Engaged &rarr; Married) with automatic Affinity &ge; 35 unlock, 136 newly voiced &amp; lip-synced lines across 18 topics, custom voiced vows, and full <code>PlayerMarriedFaction</code> integration.</p>
         </article>
 
         <article class="ef-stage-card ef-stage-future">
@@ -349,8 +641,8 @@
         <div class="eyebrow ef-eyebrow">Included in Core</div>
         <h2>Follower Systems &amp; Utilities</h2>
         <ul class="ef-list">
-          <li><strong>Custom Voice &amp; Lip-Sync:</strong> Powered by <code>ElowenVoiceType</code> with over 2,200 lip-synced <code>.fuz</code> lines and a pre-generated <code>.seq</code> file.</li>
-          <li><strong>Affinity Tracking:</strong> Built on <code>ElowenAffinityScript</code> to unlock deeper personal conversations as you travel together.</li>
+          <li><strong>Custom Voice &amp; Lip-Sync:</strong> Powered by <code>ElowenVoiceType</code> with over 2,400 lip-synced <code>.fuz</code> lines and a pre-generated <code>.seq</code> file.</li>
+          <li><strong>4-Stage Romance &amp; Marriage (v1.5):</strong> Built on <code>ElowenRomanceController</code> with automatic Spark unlock at 35+ Affinity, Courting, Proposal, and voiced Vows with <code>PlayerMarriedFaction</code> support.</li>
           <li><strong>Utility Commands:</strong> Includes <em>Summon Elowen</em>, <em>Relax / Sandbox</em> toggle, and <em>Set Home / Reset Home</em>.</li>
           <li><strong>Visuals &amp; Physics:</strong> High Poly Head mesh, custom eyes, and HDT-SMP fox-tail physics included out of the box.</li>
         </ul>
@@ -380,19 +672,20 @@
         </div>
         <a
           class="ef-download-btn ef-download-sm"
-          href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" data-track-download
+          href="https://drive.google.com/file/d/1k0BdON7-wZNs3W6Wl5s2gSz_g7GRF46a/view?usp=sharing" data-track-download
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span>Download v1.4 FOMOD</span>
+          <span>Download v1.5 FOMOD</span>
         </a>
       </div>
 
       <ol class="ef-steps">
-        <li>Download <code>ElowenFollower_v1.4_FOMOD.zip</code> directly from <a class="ef-inline-link" href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" data-track-download target="_blank" rel="noopener noreferrer">Google Drive</a>.</li>
+        <li>Download <code>ElowenFollower_v1.5_FOMOD.zip</code> directly from <a class="ef-inline-link" href="https://drive.google.com/file/d/1k0BdON7-wZNs3W6Wl5s2gSz_g7GRF46a/view?usp=sharing" data-track-download target="_blank" rel="noopener noreferrer">Google Drive</a>.</li>
         <li>Open <strong>Mod Organizer 2</strong> (<em>Install a new mod from an archive</em>) or <strong>Vortex</strong> (<em>Install From File</em>) and select the downloaded ZIP.</li>
         <li>In the FOMOD installer wizard, check any optional modded location dialogue patches that match your load order, then click <strong>Install</strong>.</li>
         <li>Enable <code>ElowenFollower.esp</code> (and any selected patch plugins) in your load order and launch Skyrim SE.</li>
+        <li><strong>Upgrading an existing v1.4 save?</strong> Open the console once in-game and run <code>stopquest ElowenRomance</code> followed by <code>startquest ElowenRomance</code> so the automatic hourly affinity tracker initializes.</li>
       </ol>
       <p class="ef-note"><strong>Open Source:</strong> Released under <em>"opensource, take what you need, build something greater!"</em> — feel free to inspect, patch, or build upon the assets and scripts.</p>
     </section>
@@ -405,7 +698,7 @@
         <div>
           <div class="eyebrow ef-eyebrow">Community Feedback</div>
           <h2>Comments &amp; Bug Reports <span class="ef-count-pill" id="efCommentsCount">Loading...</span></h2>
-          <p class="ef-copy">Share your experience with Elowen v1.4, report a bug, or suggest quest lines for future updates. No login required.</p>
+          <p class="ef-copy">Share your experience with Elowen v1.5, report a romance or dialogue bug, or suggest quest lines for future updates. No login required.</p>
         </div>
         <span class="sync-badge">Google Sheets Sync</span>
       </div>
@@ -419,7 +712,8 @@
           <div class="ef-field">
             <label for="efCommentTag">Category</label>
             <select id="efCommentTag" name="tag">
-              <option value="v1.4 Public Beta">v1.4 Public Beta</option>
+              <option value="v1.5 Public Beta">v1.5 Public Beta</option>
+              <option value="Romance / Marriage Feedback">Romance / Marriage Feedback</option>
               <option value="Feedback / Suggestion">Feedback / Suggestion</option>
               <option value="Bug Report">Bug Report</option>
               <option value="Addon Patch">Addon Patch</option>
@@ -449,12 +743,12 @@
       </div>
     </section>
 
-        <footer>
+    <footer>
       <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
       <a class="top-btn" href="#top">↑ Back to Top</a>
       <div>
         Elowen the Lilmothiit · Hafest-Works ·
-        <a class="ef-inline-link" href="https://drive.google.com/file/d/1YDw1tpvbw_syk_utdfwagN04pjwbvC9y/view?usp=sharing" data-track-download target="_blank" rel="noopener noreferrer">Google Drive Download</a>
+        <a class="ef-inline-link" href="https://drive.google.com/file/d/1k0BdON7-wZNs3W6Wl5s2gSz_g7GRF46a/view?usp=sharing" data-track-download target="_blank" rel="noopener noreferrer">Google Drive Download</a>
       </div>
     </footer>
   </div>
@@ -462,5 +756,42 @@
   <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
 
 <script src="js/follower.js"></script>
+<script>
+  // Copy-to-clipboard for Beta Testing console commands
+  document.querySelectorAll('.ef-copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cmd = btn.getAttribute('data-copy');
+      if (!cmd) return;
+      var markCopied = function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(markCopied).catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = cmd;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          markCopied();
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = cmd;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        markCopied();
+      }
+    });
+  });
+</script>
 </body>
 </html>
