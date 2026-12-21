@@ -3,13 +3,54 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Modder Resources &amp; Open Source — Elowen, Aruin &amp; Cousin Banter</title>
-<meta name="description" content="Open-source modder resources for ElowenFollower.esp, AruinFollower.esp, and AruinElowenBanter.esp — copy-pasteable globals, local FormIDs, quests, ModEvents, Papyrus APIs, audio specs, and downloadable reference docs." />
+<title>Community Project &amp; Modder Resources — Elowen, Aruin &amp; Cousin Banter</title>
+<meta name="description" content="Open-source Community Project &amp; Modder Resources for Elowen Voicepack, ElowenFollower.esp, AruinFollower.esp, and AruinElowenBanter.esp — open permissions, creator toolkit, globals, FormIDs, ModEvents, Papyrus APIs, audio specs, and downloadable reference docs." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
 <link rel="stylesheet" href="css/resources.css" />
+<style>
+  /* Lightweight scoped helpers for merged Community Project + Modder Resources layout */
+  .cp-jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0.9rem 0 0;
+  }
+  .cp-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 106, 0.35);
+    background: rgba(212, 175, 106, 0.08);
+    color: #f0d290;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+  .cp-jump-pill:hover {
+    background: rgba(212, 175, 106, 0.2);
+    border-color: rgba(212, 175, 106, 0.65);
+    transform: translateY(-1px);
+  }
+  .cp-voice-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    width: 100%;
+  }
+  .cp-voice-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+</style>
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -23,7 +64,7 @@
       <a class="nav-link" href="aruin.html">Aruin</a>
       <a class="nav-link" href="banter.html">Cousin Banter</a>
       <a class="nav-link" href="updates.html">Updates</a>
-      <a class="nav-link active" href="community.html">Modder Resources</a>
+      <a class="nav-link active" href="community.html">Community Project</a>
     </nav>
 
     <header class="updates-hero">
@@ -32,9 +73,16 @@
           <img src="images/art/elowen-portrait.jpg" alt="Elowen" />
         </div>
         <div>
-          <div class="eyebrow">Open Permissions · Globals · FormIDs · Downloadable Docs</div>
-          <h1>Modder Resources</h1>
+          <div class="eyebrow">Open Permissions · Creator Toolkit · Modder Reference</div>
+          <h1>Community Project</h1>
           <p class="hero-sub">Dissect it, remix it, patch it, or build something entirely new on top of Elowen, Aruin, and the Cousin Banter Patch—no permission gates.</p>
+          <div class="cp-jump-bar" aria-label="Page sections">
+            <a class="cp-jump-pill" href="#manifesto">Open-Source Philosophy</a>
+            <a class="cp-jump-pill" href="#toolkit">Creator Toolkit</a>
+            <a class="cp-jump-pill" href="#permissions">What You Can Reuse</a>
+            <a class="cp-jump-pill" href="#docs">Downloadable Docs</a>
+            <a class="cp-jump-pill" href="#modderReference">Globals, FormIDs &amp; APIs</a>
+          </div>
         </div>
       </div>
       <div class="updates-hero-stats">
@@ -47,27 +95,139 @@
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <!-- Open-Source Manifesto -->
-    <section class="community-manifesto" aria-label="Open Source Philosophy">
+    <!-- SECTION 1: Open-Source Manifesto -->
+    <section id="manifesto" class="community-manifesto" aria-label="Open Source Philosophy">
       <div class="manifesto-quote">
         <div class="manifesto-slogan">OPEN SOURCE: Take what you need, build something greater.</div>
         <p class="manifesto-lead">
-          Everything I created across Elowen Voicepack, Elowen Follower, Aruin Follower, and the Cousin Banter Patch—voice files, scripts, dialogue patches, and configs—is completely open to study, remix, translate, or build add-ons for without asking first.
+          Everything I created across the Elowen Voicepack, Elowen Follower, Aruin Follower, and the Cousin Banter Patch—all voice files, custom Papyrus scripts, dialogue patches, FOMODs, and MCM configs—is completely open for anyone to dissect, remix, translate, patch, or use in their own mods without asking first.
         </p>
       </div>
       <div class="manifesto-note">
-        <strong>Third-Party Assets Note:</strong> Any bundled or referenced third-party assets (KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV, SPVS) remain under their original authors' permissions—see the credit lists on <a href="follower.html#credits" style="color:#ebd096;">Elowen's page</a> and <a href="aruin.html#credits" style="color:#ebd096;">Aruin's page</a>.
+        <strong>Voice &amp; Credits Note:</strong> Elowen is voiced using the public <strong>"Elowen"</strong> voice model on ElevenLabs—named intentionally so fellow creators can easily find it and generate matching lines for their own projects. Huge thanks to the <strong>DBReV Pack Maker</strong> and framework authors who made this possible in the first place. Any bundled or referenced third-party assets (KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV, SPVS) remain under their original authors' permissions—see the full credit lists on <a href="follower.html#credits" style="color:#ebd096;">Elowen's page</a> and <a href="aruin.html#credits" style="color:#ebd096;">Aruin's page</a>.
       </div>
     </section>
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <!-- Downloadable Reference Docs Bar -->
-    <section aria-label="Downloadable Modder Reference Docs">
+    <!-- SECTION 2: Creator Toolkit Cards -->
+    <section id="toolkit" aria-label="Creator Toolkit and Starting Points">
       <div class="requests-header">
         <div>
-          <h2>Downloadable Modder Docs</h2>
-          <p class="requests-sub">Grab clean Markdown reference sheets for offline reading, xEdit patching, or MCM / Papyrus scripting.</p>
+          <h2>Creator Toolkit &amp; Starting Points</h2>
+          <p class="requests-sub">Everything you need to generate matching dialogue, inspect the archives, or ship your own patches and add-ons.</p>
+        </div>
+        <span class="sync-badge">No DM Required</span>
+      </div>
+
+      <div class="community-grid">
+        <article class="toolkit-card">
+          <div>
+            <span class="toolkit-tag">Voice Synthesis</span>
+            <h3>ElevenLabs Matching Voices</h3>
+            <p>
+              Elowen shares her exact name with the public <strong>Elowen</strong> voice model on ElevenLabs so anyone can generate seamless new quest lines, banter, or custom patches without voice-mismatch—paired alongside Aruin's voice ID below.
+            </p>
+          </div>
+          <div class="toolkit-meta">
+            <div class="cp-voice-rows">
+              <div class="cp-voice-row">
+                <span class="plugin-code">Elowen: 3bMMFnv44fDwVPsFtKwZ</span>
+                <button type="button" class="copy-btn" style="opacity:1;" data-copy="3bMMFnv44fDwVPsFtKwZ">Copy ID</button>
+              </div>
+              <div class="cp-voice-row">
+                <span class="plugin-code">Aruin: A48Y4xFQ2YpCgXhLXguK</span>
+                <button type="button" class="copy-btn" style="opacity:1;" data-copy="A48Y4xFQ2YpCgXhLXguK">Copy ID</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="toolkit-card">
+          <div>
+            <span class="toolkit-tag">Framework &amp; Pipeline</span>
+            <h3>DBReV, SPVS &amp; Standalone Modding</h3>
+            <p>
+              The voicepack builds on <strong>DBReV</strong> and <strong>SPVS</strong>, while Elowen, Aruin, and the Cousin Banter Patch run on clean standalone follower &amp; zero-master bridge architectures. Unpack the archives or grab the technical reference below to inspect <code>.fuz</code> pairs, scripts, and xEdit records.
+            </p>
+          </div>
+          <div class="toolkit-meta">
+            <span class="plugin-code">.fuz / .bsa / ESL</span>
+            <a class="mod-link" href="voicepack.html">Browse 440+ Plugins</a>
+          </div>
+        </article>
+
+        <article class="toolkit-card">
+          <div>
+            <span class="toolkit-tag">Nexus Mods</span>
+            <h3>Open Patches &amp; Derivatives</h3>
+            <p>
+              Want to write a translation, build a new follower banter add-on, create a quest expansion, or port a framework bridge on Nexus? Upload freely and link back if you'd like to share what you built!
+            </p>
+          </div>
+          <div class="toolkit-meta">
+            <span class="plugin-code">Nexus: hafest</span>
+            <a class="mod-link" href="https://www.nexusmods.com/profile/hafest/mods" target="_blank" rel="noopener noreferrer">View Mods ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- SECTION 3: Asset Permissions Breakdown -->
+    <section id="permissions" class="requests-section" style="margin-top:0;" aria-label="Asset Permissions Breakdown">
+      <div class="requests-header">
+        <div>
+          <h2>What You Can Reuse</h2>
+          <p class="requests-sub">A quick breakdown of open project files versus upstream third-party assets and frameworks.</p>
+        </div>
+        <span class="sync-badge">Community Friendly</span>
+      </div>
+
+      <div class="table-card" style="max-height:none;">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-plugin">Asset / Component</th>
+              <th class="col-name">What's Included</th>
+              <th class="col-link">Usage Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="plugin-code">Voiced .fuz / .wav Files</span></td>
+              <td class="mod-name">125,000+ generated dialogue &amp; lip-sync files across the Voicepack, Elowen Follower (2,654), Aruin Follower (483), and Cousin Banter (2,607)</td>
+              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
+            </tr>
+            <tr>
+              <td><span class="plugin-code">Custom Scripts &amp; Configs</span></td>
+              <td class="mod-name">Standalone Papyrus controllers, zero-master MCM Helper JSON/quest setups, FOMOD XML installers, and SexLab / OStim ESL bridges</td>
+              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
+            </tr>
+            <tr>
+              <td><span class="plugin-code">Patches &amp; ESP/ESL Files</span></td>
+              <td class="mod-name">Dialogue routing patches, follower plugins, modded dungeon add-ons, and the HEDR 1.71 ESL Cousin Banter patch</td>
+              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
+            </tr>
+            <tr>
+              <td><span class="plugin-code">Third-Party Assets</span></td>
+              <td class="mod-name">KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV, SPVS, SexLab &amp; OStim</td>
+              <td class="col-link"><span class="perm-badge-credit">Original Author Rules</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- SECTION 4: Downloadable Reference Docs Bar -->
+    <section id="docs" aria-label="Downloadable Modder Reference Docs">
+      <div class="requests-header">
+        <div>
+          <h2>Modder Resources &amp; Reference Docs</h2>
+          <p class="requests-sub">Grab clean Markdown reference sheets for offline reading, xEdit patching, or MCM / Papyrus scripting—or browse live below.</p>
         </div>
         <span class="sync-badge">.md Ready · Copy or Download</span>
       </div>
@@ -92,7 +252,7 @@
       </div>
     </section>
 
-    <!-- Tabbed Interactive Modder Reference -->
+    <!-- SECTION 5: Tabbed Interactive Modder Reference -->
     <section id="modderReference" aria-label="Interactive Modder Reference">
       <div class="mr-tabs" role="tablist" aria-label="Filter reference by mod">
         <button type="button" class="mr-tab-btn active" role="tab" aria-selected="true" data-tab="all">All Mods</button>
@@ -106,9 +266,9 @@
       <article class="mr-panel" id="res-elowen" data-mod="elowen">
         <div class="mr-panel-head">
           <div>
-            <div class="eyebrow">Standalone Follower · Standard ESP</div>
+            <div class="eyebrow">Standalone Follower · Standard ESP · 2,654 Core Lines</div>
             <h3>ElowenFollower.esp Reference</h3>
-            <p class="mr-panel-sub">Core identifiers, globals, quests, ModEvents, and voice settings for patching or extending Elowen.</p>
+            <p class="mr-panel-sub">Core identifiers, globals, quests, zero-master MCM &amp; SexLab/OStim ModEvents, and voice settings for extending Elowen.</p>
           </div>
           <div class="mr-panel-actions">
             <button type="button" class="mr-action-btn" data-copy-target="copyElowenMd">Copy Full Reference</button>
@@ -138,7 +298,7 @@
               <tr><td><code>ElowenHeatActive</code> / <code>NextDay</code></td><td><code>xx01F909</code> / <code>0A</code></td><td><code>0</code></td><td>Stage 3+ heat cycle active state &amp; next cycle day</td></tr>
               <tr><td><code>ElowenHeatEnabled</code></td><td><code>xx01F90B</code></td><td><code>1</code></td><td>Heat cycle toggle (<code>0</code>/<code>1</code>, MCM-wired)</td></tr>
               <tr><td><code>ElowenHeatCooldownDays</code> / <code>Duration</code></td><td><code>xx01F90C</code> / <code>0D</code></td><td><code>6</code> / <code>2</code></td><td>In-game days between cycles &amp; active duration (MCM-wired)</td></tr>
-              <tr><td><code>ElowenHeatForceFTB</code></td><td><code>xx01F90E</code></td><td><code>0</code></td><td><code>1</code> = Force Fade-to-Black even with <code>Elowen_SexLab.esp</code></td></tr>
+              <tr><td><code>ElowenHeatForceFTB</code></td><td><code>xx01F90E</code></td><td><code>0</code></td><td><code>1</code> = Force Fade-to-Black even with <code>Elowen_SexLab.esp</code> or <code>Elowen_OStim.esp</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -154,6 +314,7 @@
               <tr><td><code>ElowenCore</code></td><td><code>xx01002F</code></td><td>60</td><td><code>ElowenHello</code> &amp; <code>ElowenGoodbye</code></td></tr>
               <tr><td><code>ElowenTalkHub</code></td><td><code>xx01A63D</code></td><td>60</td><td>Backstory, Banter, Quest &amp; Exit dialogue hub</td></tr>
               <tr><td><code>ElowenRadiantQuest</code></td><td><code>xx00FB09</code></td><td>50</td><td><code>ElowenRadiantIdle</code> (2,201 location &amp; radiant lines)</td></tr>
+              <tr><td><code>ElowenMCMQuest</code></td><td><code>xx024A1A</code></td><td>—</td><td>Zero-master MCM Helper registration (<code>MCM_ConfigBase</code>, 6 live controls)</td></tr>
             </tbody>
           </table>
         </div>
@@ -170,10 +331,11 @@ You are free to dissect, patch, translate, or build add-ons on top of `ElowenFol
 - **Base Actor (`NPC_`):** `00ElowenFollower` (`xx005900`)
 - **Placed Actor Ref (`ACHR`):** `xx00FB03` (College of Winterhold — The Arcanaeum)
 - **VoiceType:** `ElowenVoiceType` (`xx00FB08`)
-- **Voice Folder:** `Sound\Voice\ElowenFollower.esp\ElowenVoiceType\`
+- **Voice Folder:** `Sound\Voice\ElowenFollower.esp\ElowenVoiceType\` (2,654 core `.fuz` lines)
 - **FaceGen Files:** `00005900.nif` / `00005900.dds` *(Tip: keep read-only so Creation Kit auto-FaceGen never overwrites her custom RaceMenu sculpt)*
-- **Optional ESL Patches:**
-  - `Elowen_SexLab.esp` (SexLab bridge; zero master dependency on `ElowenFollower.esp`)
+- **Optional ESL Bridges &amp; Dungeon Patches:**
+  - `Elowen_SexLab.esp` (SexLab ESL bridge; zero master dependency on `ElowenFollower.esp`)
+  - `Elowen_OStim.esp` (OStim Standalone 7.x ESL bridge; zero master dependency — `Skyrim.esm` only)
   - `ElowenFollower_Patch_HammetDungeon01.esp`
   - `ElowenFollower_Patch_Maelstrom.esp`
   - `ElowenFollower_Patch_Vominheim.esp`
@@ -187,6 +349,7 @@ You are free to dissect, patch, translate, or build add-ons on top of `ElowenFol
 | `ElowenCore` | `xx01002F` | 60 | `ElowenHello` &amp; `ElowenGoodbye` (gated on `ElowenFollowState == 1`, 1.0h cooldown) |
 | `ElowenTalkHub` | `xx01A63D` | 60 | `ElowenTalkBackstory`, `ElowenTalkBanter`, `ElowenTalkQuest`, `ElowenTalkExit` |
 | `ElowenRadiantQuest` | `xx00FB09` | 50 | `ElowenRadiantIdle` (2,201 vanilla location &amp; radiant lines) |
+| `ElowenMCMQuest` | `xx024A1A` | — | Zero-master MCM Helper quest (`MCM_ConfigBase` + `SKI_PlayerLoadGameAlias`, 6 controls) |
 
 ## 3. Global Variables (`ElowenFollower.esp`)
 Use `xx` as the active load-order prefix of `ElowenFollower.esp` (or `ElowenFollower.esp|0x......` in MCM Helper / SKSE `GetFormFromFile`).
@@ -205,15 +368,15 @@ Use `xx` as the active load-order prefix of `ElowenFollower.esp` (or `ElowenFoll
 | `ElowenHeatEnabled` | `xx01F90B` | `1` | Heat cycle master toggle (`0` = Off, `1` = On, MCM-wired) |
 | `ElowenHeatCooldownDays` | `xx01F90C` | `6` | Days between heat cycles (MCM-wired) |
 | `ElowenHeatDurationDays` | `xx01F90D` | `2` | Active duration of each heat cycle in days (MCM-wired) |
-| `ElowenHeatForceFTB` | `xx01F90E` | `0` | `1` = Force Fade-to-Black even when `Elowen_SexLab.esp` is installed |
+| `ElowenHeatForceFTB` | `xx01F90E` | `0` | `1` = Force Fade-to-Black even when `Elowen_SexLab.esp` or `Elowen_OStim.esp` is installed |
 
 ## 4. Romance, Vows &amp; SKSE ModEvent Hooks
 - **Self-Contained Marriage:** Stage 4 vows (`TIF_ElowenRom_Marry`) add Elowen to vanilla `PlayerMarriedFaction` (`000C6472`) and set Relationship Rank to `4` without editing `RelationshipMarriage` or Temple of Mara.
 - **Stage 3+ Heat Cycle Topics:** Linked under `ElowenRomRoot` -&gt; `ElowenRomHeat` (`xx024A0F`), `ElowenRomHeatAccept` (`xx024A10`, End Fragment `TIF_ElowenRom_HeatScene`), `ElowenRomHeatDecline` (`xx024A11`).
 - **ModEvents (Zero-Master Bridge Pattern):**
-  - Outbound from `ElowenHeatCycleScript`: `"Elowen_StartHeatScene"` (listen for this in any custom SexLab/OStim/animation bridge plugin).
-  - Return event to `ElowenHeatCycleScript`: `"Elowen_EndHeatScene"` (resets active flag and schedules next cooldown).
-  - *Tip:* Use an ESL-safe plugin check (`Game.GetModByName()` AND `Game.GetLightModByName()`) when detecting bridge plugins in FE slots.
+  - Outbound from `ElowenHeatCycleScript`: `"Elowen_StartHeatScene"` pushing `(ElowenRef, PlayerRef)` (listened to by `Elowen_SexLab.esp` / `Elowen_OStim.esp`).
+  - Return event to `ElowenHeatCycleScript`: 0-arg `"Elowen_EndHeatScene"` (`ModEvent.Create`/`Send` — resets active flag and schedules next cooldown).
+  - *Tip:* Use an ESL-safe plugin check (`Game.GetModByName()` AND `Game.GetLightModByName()`) when detecting bridge plugins or `OStim.esp` in FE slots.
 
 ## 5. Voice Generation Specs (Matching Elowen's Voice)
 - **ElevenLabs Public Voice:** `"Elowen"` (Voice ID: `3bMMFnv44fDwVPsFtKwZ`)
@@ -227,9 +390,9 @@ Use `xx` as the active load-order prefix of `ElowenFollower.esp` (or `ElowenFoll
       <article class="mr-panel" id="res-aruin" data-mod="aruin">
         <div class="mr-panel-head">
           <div>
-            <div class="eyebrow">Standalone Follower · Standard ESP</div>
+            <div class="eyebrow">Standalone Follower · Standard ESP · 483 Core Lines</div>
             <h3>AruinFollower.esp Reference</h3>
-            <p class="mr-panel-sub">Globals, FormIDs, 5-tier AI package stack, public Papyrus API, and bridge ModEvents for Aruin.</p>
+            <p class="mr-panel-sub">Globals, FormIDs, 5-tier AI package stack, public Papyrus API, live 7-control MCM, and SexLab/OStim bridge ModEvents for Aruin.</p>
           </div>
           <div class="mr-panel-actions">
             <button type="button" class="mr-action-btn" data-copy-target="copyAruinMd">Copy Full Reference</button>
@@ -239,7 +402,7 @@ Use `xx` as the active load-order prefix of `ElowenFollower.esp` (or `ElowenFoll
 
         <div class="mr-facts-grid">
           <div class="mr-fact"><span class="mr-fact-lbl">Base Actor (NPC_)</span><span class="mr-fact-val">00AruinFollower (xx000807) · QNAM (255,244,226)</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">VoiceType &amp; Mask</span><span class="mr-fact-val">AruinVoiceType · 483 .fuz · $00FFFFFF</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">VoiceType &amp; ID</span><span class="mr-fact-val">AruinVoiceType · A48Y4xFQ2YpCgXhLXguK</span></div>
           <div class="mr-fact"><span class="mr-fact-lbl">Default Home</span><span class="mr-fact-val">WindhelmCandlehearthHallLocation</span></div>
           <div class="mr-fact"><span class="mr-fact-lbl">SKSE ModEvents</span><span class="mr-fact-val">Aruin_StartHeatScene / Aruin_EndHeatScene</span></div>
         </div>
@@ -259,7 +422,7 @@ Use `xx` as the active load-order prefix of `ElowenFollower.esp` (or `ElowenFoll
               <tr><td><code>AruinRadChance</code></td><td><code>xx0269DD</code></td><td><code>100</code></td><td>Radiant &amp; combat chatter % (<code>0</code>–<code>100</code>, MCM-wired)</td></tr>
               <tr><td><code>AruinLocChance</code></td><td><code>xx0269DE</code></td><td><code>100</code></td><td>City &amp; interior commentary % (<code>0</code>–<code>100</code>, MCM-wired)</td></tr>
               <tr><td><code>AruinQAEnabled</code></td><td><code>xx0269DF</code></td><td><code>1</code></td><td>Quest awareness toggle (<code>0</code>/<code>1</code>, MCM-wired)</td></tr>
-              <tr><td><code>AruinHeatEnabled</code> / <code>Cooldown</code> / <code>Duration</code> / <code>ForceFTB</code></td><td><code>xx0269E0</code>–<code>E3</code></td><td><code>1/6/2/0</code></td><td>Heat cycle MCM config globals</td></tr>
+              <tr><td><code>AruinHeatEnabled</code> / <code>Cooldown</code> / <code>Duration</code> / <code>ForceFTB</code></td><td><code>xx0269E0</code>–<code>E3</code></td><td><code>1/6/2/0</code></td><td>Heat cycle MCM globals (read live via <code>Game.GetFormFromFile()</code> in <code>AruinRomanceScript.psc</code>)</td></tr>
             </tbody>
           </table>
         </div>
@@ -271,7 +434,7 @@ Use `xx` as the active load-order prefix of `ElowenFollower.esp` (or `ElowenFoll
             <tbody>
               <tr><td><code>AruinUtilityScript</code></td><td>Attached to <code>AruinFollowerController</code>. Public methods: <code>Recruit()</code>, <code>Dismiss()</code>, <code>SetWait(bool)</code>, <code>SetRelaxState(bool)</code>, <code>OpenTrade()</code>, <code>StartFavor()</code>, <code>GrantSummonPower()</code>, <code>SetHomeHere()</code>, <code>ResetHome()</code>.</td></tr>
               <tr><td>AI Package Stack</td><td>Top-to-bottom on <code>00AruinFollower</code>: <code>1. AruinCageHoldPackage</code> &rarr; <code>2. AruinRelaxPackage</code> &rarr; <code>3. AruinWaitPackage</code> &rarr; <code>4. AruinFollowPackage</code> &rarr; <code>5. AruinHomeSandboxPackage</code> (via <code>AruinAlias</code> / <code>AruinHomeLoc</code>).</td></tr>
-              <tr><td>Key Quests</td><td><code>AruinRescueQuest</code> (Stage 10 lead / Stage 40 recruited), <code>AruinTalkHub</code>, <code>AruinRadiantQuest</code> (+ <code>AruinRadCombatToNormal xx0269D6</code>), <code>AruinLocationQuest xx026913</code> (<code>AruinLocIdleTopic xx026914</code>), <code>AruinQuestAwareness</code> (22 quests), <code>AruinRomanceQuest</code>.</td></tr>
+              <tr><td>Key Quests</td><td><code>AruinRescueQuest</code> (Stage 10 lead / Stage 40 recruited), <code>AruinTalkHub</code>, <code>AruinRadiantQuest</code> (+ <code>AruinRadCombatToNormal xx0269D6</code>), <code>AruinLocationQuest xx026913</code> (<code>AruinLocIdleTopic xx026914</code>), <code>AruinQuestAwareness</code> (22 quests), <code>AruinRomanceQuest</code>, <code>AruinMCMQuest xx0269E4</code> (zero-master MCM Helper).</td></tr>
             </tbody>
           </table>
         </div>
@@ -286,12 +449,14 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 ## 1. Plugin &amp; Asset Identity
 - **Plugin:** `AruinFollower.esp` (standard ESP; non-ESL -&gt; `.fuz` FormID mask `$00FFFFFF`)
 - **Base Actor (`NPC_`):** `00AruinFollower` (`xx000807`)
-- **VoiceType:** `AruinVoiceType`
+- **VoiceType:** `AruinVoiceType` (ElevenLabs Voice ID: `A48Y4xFQ2YpCgXhLXguK`)
 - **Voice Folder:** `Sound\Voice\AruinFollower.esp\AruinVoiceType\` (483 `.fuz` lines)
 - **FaceGen &amp; Body Match:** `00000807.nif` / `00000807.dds` · `QNAM` Skin Lighting RGB `(255, 244, 226)` · Weight `100` · Head Part `00KLH_MaleHeadHighElf` (+ bundled `.tri` morphs). *Keep `00000807.nif` read-only and ensure all `BSDynamicTriShape` names match `PNAM` head parts 1:1 if resculpting.*
 - **Default Home:** `WindhelmCandlehearthHallLocation` (Candlehearth Hall, Windhelm)
 - **Summon Power:** `AruinSummonPower` (`xx00AC1F`, Voice slot) / `AruinSummonEffect` (`xx00AC1E`)
-- **Optional ESL Bridge:** `Aruin_SexLab.esp` (zero master dependency on `AruinFollower.esp`)
+- **Optional ESL Bridges:**
+  - `Aruin_SexLab.esp` (SexLab ESL bridge; zero master dependency on `AruinFollower.esp`)
+  - `Aruin_OStim.esp` (OStim Standalone 7.x ESL bridge; zero master dependency — `Skyrim.esm` only)
 
 ## 2. Core Quests &amp; AI Package Stack
 | Quest EditorID | Local FormID | Purpose &amp; Key Scripts |
@@ -303,6 +468,7 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 | `AruinLocationQuest` | `xx026913` | `AruinLocIdleTopic` (`xx026914`) — 120 standalone city &amp; interior lines across 27 priority tiers + caring variants |
 | `AruinQuestAwareness` | — | 22 quests (14 Main Quest + 8 Civil War; 176 paired lines; `TIF_AruinQA_Set` / `TIF_AruinQA_Reset`) |
 | `AruinRomanceQuest` | — | `AruinRomanceScript`, `AruinRomBranch` / `AruinRomRoot` (Stages 0–4 + Stage 3+ Heat Cycle) |
+| `AruinMCMQuest` | `xx0269E4` | Zero-master MCM Helper quest (`MCM_ConfigBase` + `SKI_PlayerLoadGameAlias`, 7 live controls) |
 
 **5-Tier Base Actor AI Package Stack (Top-to-Bottom Priority):**
 1. `AruinCageHoldPackage` (highest priority during rescue)
@@ -326,10 +492,10 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 | `AruinRadChance` | `xx0269DD` | `100` | Radiant &amp; combat chatter probability (`0`–`100`, MCM-wired) |
 | `AruinLocChance` | `xx0269DE` | `100` | City &amp; interior commentary probability (`0`–`100`, MCM-wired) |
 | `AruinQAEnabled` | `xx0269DF` | `1` | Quest commentary toggle (`0` = Off, `1` = On, MCM-wired) |
-| `AruinHeatEnabled` | `xx0269E0` | `1` | Heat cycle toggle (`0` = Off, `1` = On, MCM-ready) |
-| `AruinHeatCooldownDays` | `xx0269E1` | `6` | Days between heat cycles (MCM-ready) |
-| `AruinHeatDurationDays` | `xx0269E2` | `2` | Active duration of each heat cycle in days (MCM-ready) |
-| `AruinHeatForceFTB` | `xx0269E3` | `0` | `1` = Force Fade-to-Black over SexLab (MCM-ready) |
+| `AruinHeatEnabled` | `xx0269E0` | `1` | Heat cycle toggle (`0` = Off, `1` = On, live via `GetFormFromFile`) |
+| `AruinHeatCooldownDays` | `xx0269E1` | `6` | Days between heat cycles (live via `GetFormFromFile`) |
+| `AruinHeatDurationDays` | `xx0269E2` | `2` | Active duration of each heat cycle in days (live via `GetFormFromFile`) |
+| `AruinHeatForceFTB` | `xx0269E3` | `0` | `1` = Force Fade-to-Black over SexLab/OStim (live via `GetFormFromFile`) |
 
 ## 4. Public Papyrus API (`AruinUtilityScript` on `AruinFollowerController`)
 Cast `(AruinFollowerController as AruinUtilityScript)` from external quests or fragments:
@@ -344,11 +510,11 @@ Cast `(AruinFollowerController as AruinUtilityScript)` from external quests or f
 - **Self-Contained Marriage:** Stage 4 vows add Aruin to vanilla `PlayerMarriedFaction` (`000C6472`) + Relationship Rank `4`.
 - **PNAM-Layered Caring Variants:** 42 lines (Stages 1–4) prepended above Stage 0 across 7 topics (`AruinRadHello`, `AruinRadGoodbye`, `AruinRadBleedOut`, `AruinRadIdle`, `AruinLocIdleTopic`, `AruinTalkCheckIn`, `AruinRadCombatToNormal`) using explicit `PNAM = 00000000` on every logical topic head and per-tier `Random End = 1`.
 - **ModEvents (Zero-Master Bridge Pattern):**
-  - Outbound: `"Aruin_StartHeatScene"` (listened to by `Aruin_SexLab.esp` / `Aruin_SexLabBridge.pex`)
-  - Return: `"Aruin_EndHeatScene"`
+  - Outbound: `"Aruin_StartHeatScene"` pushing `(PlayerRef, AruinRef)` (listened to by `Aruin_SexLab.esp` / `Aruin_OStim.esp`)
+  - Return: 4-arg `"Aruin_EndHeatScene"` (`SendModEvent("Aruin_EndHeatScene")`)
 
 ## 6. Voice &amp; Audio Pipeline Specs
-- **Model &amp; Format:** ElevenLabs `eleven_v4_turbo`, `pcm_24000` (`stability: 0.50–0.52`, `similarity_boost: 0.75`, `style: 0.20–0.25`)
+- **Model &amp; Format:** ElevenLabs `eleven_v4_turbo`, `pcm_24000`, Voice ID `A48Y4xFQ2YpCgXhLXguK` (`stability: 0.50–0.52`, `similarity_boost: 0.75`, `style: 0.20–0.25`)
 - **Mastering &amp; Packing:** `-2.5 dB` high-shelf @ `5.5 kHz`, `-19.5 dBFS` active RMS, `-3.5 dBFS` soft-knee ceiling -&gt; `xwmaencode.exe -b 48000` + `LipGenerator.exe` (16 kHz mono WAV) -&gt; FUZE v1 `.fuz`.</pre>
         </details>
       </article>
@@ -357,7 +523,7 @@ Cast `(AruinFollowerController as AruinUtilityScript)` from external quests or f
       <article class="mr-panel" id="res-banter" data-mod="banter">
         <div class="mr-panel-head">
           <div>
-            <div class="eyebrow">Cross-Follower Patch · HEDR 1.71 ESL</div>
+            <div class="eyebrow">Cross-Follower Patch · HEDR 1.71 ESL · 2,607 Lines</div>
             <h3>AruinElowenBanter.esp Reference</h3>
             <p class="mr-panel-sub">Compacted ESL layout, globals, all 10 scenes &amp; 34 topics, and Papyrus trigger architecture.</p>
           </div>
@@ -369,7 +535,7 @@ Cast `(AruinFollowerController as AruinUtilityScript)` from external quests or f
 
         <div class="mr-facts-grid">
           <div class="mr-fact"><span class="mr-fact-lbl">Format &amp; FormIDs</span><span class="mr-fact-val">HEDR 1.71 ESL · 00000032–00000A5F</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">`.fuz` Mask &amp; Count</span><span class="mr-fact-val">$00000FFF · 2,607 lines (1,314 A / 1,293 E)</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">.fuz Mask &amp; Count</span><span class="mr-fact-val">$00000FFF · 2,607 lines (1,314 A / 1,293 E)</span></div>
           <div class="mr-fact"><span class="mr-fact-lbl">Globals</span><span class="mr-fact-val">AEBanter_ReunionState · AEBanter_IdleID</span></div>
           <div class="mr-fact"><span class="mr-fact-lbl">Skyrim 1.5.97 Note</span><span class="mr-fact-val">Requires BEES (extended 1.71 ESL range)</span></div>
         </div>
@@ -381,7 +547,7 @@ Cast `(AruinFollowerController as AruinUtilityScript)` from external quests or f
             <tbody>
               <tr><td><code>AruinElowenBanterQuest</code> (Pri 58)<br /><code>AEBanter_Scene_AruinLeads</code><br /><code>AEBanter_Scene_ElowenLeads</code></td><td><code>AEBanter_AL1/2/3</code><br /><code>AEBanter_EL1/2/3</code></td><td>2,299</td><td>Driven by <code>AEBanter_LocationTriggerScript.pex</code> (<code>OnCellLoad</code> + <code>OnLocationChange</code>). Gated on <code>AEBanter_ReunionState == 3</code>. 1,061 unique targets; Say Once enabled.</td></tr>
               <tr><td><code>AEBanter_Scene_Idle_AruinLeads</code><br /><code>AEBanter_Scene_Idle_ElowenLeads</code></td><td><code>AEBanter_Idle_AL1/2/3</code><br /><code>AEBanter_Idle_EL1/2/3</code></td><td>280</td><td>120 non-repeating exchanges driven by <code>AEBanter_IdleID</code> + swap-remove Papyrus array. Phase 1 gated by context (exterior/night/inn/dungeon).</td></tr>
-              <tr><td><code>AEBanter_ReunionQuest</code> (Pri 65)<br />6 Reunion Scenes + TalkHub</td><td><code>AEBanter_LeadEA_P1..4</code>, <code>CageSpot</code>, <code>RescueReu</code>, <code>LeadAE</code>, <code>CollegeReu</code>, <code>RoadReu</code>, <code>ReunionFollowup</code></td><td>28</td><td>Driven by <code>AEBanter_ReunionTriggerScript.pex</code>. PNAM-layered Romance &gt;= 2 variants on Rescue &amp; College reunions; Stage 20 objective points to <code>ElowenAlias</code>.</td></tr>
+              <tr><td><code>AEBanter_ReunionQuest</code> (Pri 65)<br />6 Reunion Scenes + TalkHub</td><td><code>AEBanter_LeadEA_P1..4</code>, <code>CageSpot</code>, <code>RescueReu</code>, <code>LeadAE</code>, <code>CollegeReu</code>, <code>RoadReu</code>, <code>ReunionFollowup</code></td><td>28</td><td>Driven by <code>AEBanter_ReunionTriggerScript.pex</code> (with lightweight polling + <code>Is3DLoaded()</code> / <code>Scene.IsPlaying()</code> verification for multi-cell hubs like the College). PNAM-layered Romance &gt;= 2 variants on Rescue &amp; College reunions; Stage 20 objective points to <code>ElowenAlias</code>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -406,7 +572,7 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 ## 2. Quests &amp; Papyrus Scripts
 | Quest EditorID | Priority | Attached Script (on `PlayerAlias`) | Purpose |
 | :--- | ---: | :--- | :--- |
-| `AEBanter_ReunionQuest` | 65 | `AEBanter_ReunionTriggerScript.pex` | Bidirectional reunion discovery (Elowen city rumor -&gt; `AruinRescueQuest` Stage 10; Aruin -&gt; College Stage 20 objective; mid-save road fallback) |
+| `AEBanter_ReunionQuest` | 65 | `AEBanter_ReunionTriggerScript.pex` | Bidirectional reunion discovery with polling + `Is3DLoaded()`/`IsPlaying()` verification (Elowen city rumor -&gt; `AruinRescueQuest` Stage 10; Aruin -&gt; College Stage 20 objective; mid-save road fallback) |
 | `AruinElowenBanterQuest` | 58 | `AEBanter_LocationTriggerScript.pex` | Hooks `OnCellLoad()` + `OnLocationChange()` for 1,061 location scenes; drives 120-exchange non-repeating swap-remove idle grab-bag |
 
 ## 3. Global Variables (`AruinElowenBanter.esp`)
@@ -449,7 +615,7 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
           <div>
             <div class="eyebrow">Pipeline &amp; Engine Standards</div>
             <h3>Shared Audio, .fuz &amp; xEdit Rules</h3>
-            <p class="mr-panel-sub">Quick technical gotchas if you're generating matching voice lines, adding new dialogue topics, or building ESL add-ons.</p>
+            <p class="mr-panel-sub">Quick technical gotchas if you're generating matching voice lines, adding new dialogue topics, or building zero-master ESL add-ons.</p>
           </div>
           <div class="mr-panel-actions">
             <button type="button" class="mr-action-btn" data-copy-target="copySharedCheat">Copy Cheat Sheet</button>
@@ -460,11 +626,12 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
           <table class="mr-table">
             <thead><tr><th>Topic</th><th>Rule / Best Practice</th></tr></thead>
             <tbody>
-              <tr><td><strong>`.fuz` Naming &amp; Truncation</strong></td><td>Only truncate when <code>len(QuestID) + len(TopicID) &gt; 25</code> (<code>Quest[:10]_Topic[:15]_FORMID_N.fuz</code>). Keep the full prefix when <code>&lt;= 25</code>. Use <code>$00000FFF</code> FormID mask for ESL plugins and <code>$00FFFFFF</code> for standard ESPs.</td></tr>
+              <tr><td><strong>.fuz Naming &amp; Truncation</strong></td><td>Only truncate when <code>len(QuestID) + len(TopicID) &gt; 25</code> (<code>Quest[:10]_Topic[:15]_FORMID_N.fuz</code>). Keep the full prefix when <code>&lt;= 25</code>. Use <code>$00000FFF</code> FormID mask for ESL plugins and <code>$00FFFFFF</code> for standard ESPs.</td></tr>
               <tr><td><strong>Audio &amp; Lip-Sync Spec</strong></td><td>ElevenLabs <code>eleven_v4_turbo</code> @ <code>pcm_24000</code> &rarr; master to <code>-19.5 dBFS</code> active RMS / <code>-3.5 dBFS</code> ceiling / <code>-2.5 dB</code> high-shelf @ <code>5.5 kHz</code> &rarr; <code>xwmaencode.exe -b 48000</code>. Resample to 16-bit 16 kHz mono WAV (with <code>[tags]</code> stripped) for <code>LipGenerator.exe</code>, then pack FUZE v1.</td></tr>
-              <tr><td><strong>Skyrim SE `PNAM` Heads</strong></td><td>Always write an explicit <code>PNAM = 00000000</code> subrecord on the logical head INFO of every multi-INFO topic, and set <code>Random End = 1</code> on the last INFO of each conditioned priority tier so higher tiers never bleed downward.</td></tr>
+              <tr><td><strong>Skyrim SE PNAM Heads</strong></td><td>Always write an explicit <code>PNAM = 00000000</code> subrecord on the logical head INFO of every multi-INFO topic, and set <code>Random End = 1</code> on the last INFO of each conditioned priority tier so higher tiers never bleed downward.</td></tr>
               <tr><td><strong>ESL Plugin Detection (SKSE)</strong></td><td><code>Game.GetModByName()</code> always returns <code>255</code> for ESL plugins in <code>FE</code> slots—always check both <code>Game.GetModByName(name) != 255</code> and <code>Game.GetLightModByName(name) &gt;= 0 &amp;&amp; != 65535</code>.</td></tr>
-              <tr><td><strong>Do Not Re-Compact Banter</strong></td><td><code>AruinElowenBanter.esp</code> has locked `.fuz` FormIDs across <code>00000032</code>–<code>00000A5F</code>. Append any new records at <code>0x000A60+</code> and regenerate <code>.seq</code> via SSEEdit <em>Other &rarr; Create SEQ File</em>.</td></tr>
+              <tr><td><strong>Zero-Master OStim &amp; MCM Bridges</strong></td><td>Compile OStim Standalone 7.x bridges against the official <code>OThread.psc</code> header (default params bake into `.pex` bytecode) and never ship <code>OThread.psc</code>/<code>.pex</code>. For zero-master MCM Helper quests, bind <code>MCM_ConfigBase</code> + <code>SKI_PlayerLoadGameAlias</code> by script name only via SSEEdit VMAD and never ship MCM Helper/SkyUI scripts.</td></tr>
+              <tr><td><strong>Do Not Re-Compact Banter</strong></td><td><code>AruinElowenBanter.esp</code> has locked <code>.fuz</code> FormIDs across <code>00000032</code>–<code>00000A5F</code>. Append any new records at <code>0x000A60+</code> and regenerate <code>.seq</code> via SSEEdit <em>Other &rarr; Create SEQ File</em>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -478,118 +645,16 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 - Lip-sync: 16-bit 16 kHz mono WAV + strip [tags] + normalize em-dashes to " - " -&gt; LipGenerator.exe (cwd=LIPGEN_DIR, single-threaded lock)
 - Skyrim SE PNAM head: always write explicit PNAM = 00000000 on logical head INFO + Random End = 1 per tier
 - SKSE ESL check: (Game.GetModByName(p) != 255) || (Game.GetLightModByName(p) &gt;= 0 &amp;&amp; Game.GetLightModByName(p) != 65535)
+- OStim 7.x bridges: compile against official OThread.psc (never ship OThread.psc/.pex); Skyrim.esm-only master
+- Zero-master MCM Helper: QUST binding MCM_ConfigBase (ModName) + PlayerAlias (00000014) running SKI_PlayerLoadGameAlias
 - SSEEdit .pas SCEN topic path: Dialogue\DATA (translate all FormIDs via LoadOrderFormIDtoFileFormID)</pre>
         </details>
       </article>
     </section>
 
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- Creator Toolkit Cards -->
-    <section aria-label="Creator Toolkit and Starting Points">
-      <div class="requests-header">
-        <div>
-          <h2>Creator Toolkit &amp; Starting Points</h2>
-          <p class="requests-sub">Quick links for voice matching, archive inspection, and publishing your own open-source patches.</p>
-        </div>
-        <span class="sync-badge">No DM Required</span>
-      </div>
-
-      <div class="community-grid">
-        <article class="toolkit-card">
-          <div>
-            <span class="toolkit-tag">Voice Synthesis</span>
-            <h3>ElevenLabs "Elowen" Voice</h3>
-            <p>
-              Elowen shares her exact name with the public <strong>Elowen</strong> voice model on ElevenLabs (<code>3bMMFnv44fDwVPsFtKwZ</code>). Look it up directly to generate matching quest lines or custom patches.
-            </p>
-          </div>
-          <div class="toolkit-meta">
-            <span class="plugin-code">Voice: Elowen</span>
-            <button type="button" class="copy-btn" style="opacity:1;" data-copy="3bMMFnv44fDwVPsFtKwZ">Copy Voice ID</button>
-          </div>
-        </article>
-
-        <article class="toolkit-card">
-          <div>
-            <span class="toolkit-tag">Framework &amp; Pipeline</span>
-            <h3>DBReV &amp; SPVS Architecture</h3>
-            <p>
-              Built on top of the <strong>Dragonborn Voice Over / DBReV</strong> and <strong>Smart Player Voice System (SPVS)</strong> ecosystems. Unpack the <code>.bsa</code> archives to inspect folder structures, `.fuz` pairs, and xEdit records.
-            </p>
-          </div>
-          <div class="toolkit-meta">
-            <span class="plugin-code">.fuz / .bsa</span>
-            <a class="mod-link" href="voicepack.html">Browse 440+ Plugins</a>
-          </div>
-        </article>
-
-        <article class="toolkit-card">
-          <div>
-            <span class="toolkit-tag">Nexus Mods</span>
-            <h3>Open Patches &amp; Derivatives</h3>
-            <p>
-              Want to port Elowen or Aruin to another framework, write a new quest expansion, or host your own patch collection on Nexus? Upload freely and link back if you'd like to share what you built.
-            </p>
-          </div>
-          <div class="toolkit-meta">
-            <span class="plugin-code">Nexus: hafest</span>
-            <a class="mod-link" href="https://www.nexusmods.com/profile/hafest/mods" target="_blank" rel="noopener noreferrer">View Mods ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- Asset Permissions Breakdown -->
-    <section class="requests-section" style="margin-top:0;" aria-label="Asset Permissions Breakdown">
-      <div class="requests-header">
-        <div>
-          <h2>What You Can Reuse</h2>
-          <p class="requests-sub">A quick breakdown of open project files versus upstream frameworks.</p>
-        </div>
-        <span class="sync-badge">Community Friendly</span>
-      </div>
-
-      <div class="table-card" style="max-height:none;">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-plugin">Asset / Component</th>
-              <th class="col-name">What's Included</th>
-              <th class="col-link">Usage Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="plugin-code">Voiced .fuz / .wav Files</span></td>
-              <td class="mod-name">125,000+ generated dialogue &amp; lip-sync files across voicepacks, followers, and Cousin Banter</td>
-              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
-            </tr>
-            <tr>
-              <td><span class="plugin-code">Custom Scripts &amp; Configs</span></td>
-              <td class="mod-name">Papyrus controllers, FOMOD XML installers, MCM Helper configs, and custom voice-type registrations</td>
-              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
-            </tr>
-            <tr>
-              <td><span class="plugin-code">Patches &amp; ESP/ESL Files</span></td>
-              <td class="mod-name">Dialogue routing patches, follower plugins, and cross-follower banter add-ons</td>
-              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
-            </tr>
-            <tr>
-              <td><span class="plugin-code">Third-Party Assets</span></td>
-              <td class="mod-name">KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV &amp; SPVS</td>
-              <td class="col-link"><span class="perm-badge-credit">Original Author Rules</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     <footer>
       <a class="top-btn" href="#top">↑ Back to Top</a>
-      <div>Hafest-Works · Open Source Modder Resources</div>
+      <div>Hafest-Works · Open Source Community Project &amp; Modder Resources</div>
     </footer>
   </div>
 
