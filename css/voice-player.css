@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Hafest-Works Voice Preview Player
+   Layers cleanly onto css/follower.css for Elowen, Aruin, and Cousin Banter.
+   ========================================================================== */
+
+.vp-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(8, 11, 16, 0.72);
+  border: 1px solid rgba(212, 175, 106, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 238, 198, 0.06);
+}
+
+.vp-bar-exchange {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, rgba(212, 175, 106, 0.14), rgba(14, 18, 26, 0.78));
+}
+
+.vp-bar.vp-missing {
+  opacity: 0.75;
+  border-style: dashed;
+}
+
+.vp-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 232, 182, 0.5);
+  background: linear-gradient(135deg, #dfba70 0%, #a5772d 100%);
+  color: #101217;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(201, 155, 75, 0.28);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.vp-play-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px rgba(201, 155, 75, 0.38);
+}
+
+.vp-play-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  filter: grayscale(0.4);
+}
+
+.vp-play-btn.is-playing {
+  background: linear-gradient(135deg, #f3d796 0%, #c6913a 100%);
+  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.22), 0 6px 18px rgba(201, 155, 75, 0.38);
+}
+
+.vp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+}
+
+.vp-track-wrap {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.vp-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+  color: #c8d1de;
+}
+
+.vp-status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vp-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #e6c98a;
+  flex-shrink: 0;
+}
+
+.vp-progress {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.vp-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d4af6a 0%, #f5dfae 100%);
+  transition: width 0.08s linear;
+}
+
+/* Subtle animated equalizer bars when playing */
+.vp-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  width: 12px;
+}
+
+.vp-eq span {
+  display: block;
+  width: 2.5px;
+  height: 3px;
+  border-radius: 2px;
+  background: #f0d290;
+  transition: height 0.15s ease;
+}
+
+.vp-bar.is-playing .vp-eq span:nth-child(1) {
+  animation: vpEq 0.7s ease-in-out infinite alternate;
+}
+.vp-bar.is-playing .vp-eq span:nth-child(2) {
+  animation: vpEq 0.55s ease-in-out 0.15s infinite alternate;
+}
+.vp-bar.is-playing .vp-eq span:nth-child(3) {
+  animation: vpEq 0.8s ease-in-out 0.3s infinite alternate;
+}
+
+@keyframes vpEq {
+  0%   { height: 3px; }
+  100% { height: 11px; }
+}
+
+/* Individual line replay button & active speaker highlight on banter.html */
+.ef-duo-line {
+  position: relative;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ef-duo-line.vp-has-audio {
+  padding-right: 3rem;
+}
+
+.vp-line-btn {
+  position: absolute;
+  top: 50%;
+  right: 0.7rem;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 106, 0.42);
+  background: rgba(212, 175, 106, 0.12);
+  color: #f0d290;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.vp-line-btn:hover {
+  background: rgba(212, 175, 106, 0.26);
+  border-color: rgba(240, 210, 144, 0.75);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.ef-duo-line.vp-line-playing {
+  background: rgba(212, 175, 106, 0.12) !important;
+  border-color: rgba(240, 210, 144, 0.65) !important;
+  box-shadow: 0 0 18px rgba(212, 175, 106, 0.18);
+}
+
+.ef-duo-line.is-aruin.vp-line-playing {
+  background: rgba(124, 179, 217, 0.13) !important;
+  border-color: rgba(147, 203, 240, 0.65) !important;
+  box-shadow: 0 0 18px rgba(124, 179, 217, 0.18);
+}
+
+.ef-duo-line.vp-line-playing .vp-line-btn {
+  background: #e6c278;
+  color: #101217;
+  border-color: #f6e1b2;
+}
+
+.vp-source-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #e6c98a;
+  background: rgba(212, 175, 106, 0.12);
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  vertical-align: middle;
+}
+
+@media (max-width: 600px) {
+  .vp-bar {
+    flex-wrap: wrap;
+  }
+  .vp-play-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

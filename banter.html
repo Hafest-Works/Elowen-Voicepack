@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
 <link rel="stylesheet" href="css/follower.css" />
+<link rel="stylesheet" href="css/voice-player.css" />
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -23,7 +24,7 @@
       <a class="nav-link" href="aruin.html">Aruin</a>
       <a class="nav-link active" href="banter.html">Cousin Banter</a>
       <a class="nav-link" href="updates.html">Updates</a>
-      <a class="nav-link" href="community.html">Modder Resources</a>
+      <a class="nav-link" href="community.html">Community Project</a>
     </nav>
 
     <div class="top-bar" aria-label="Support Elowen and Aruin">
@@ -239,7 +240,7 @@
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
     <!-- INTERACTIVE TWO-WAY BANTER PREVIEW -->
-    <section class="ef-panel-card ef-talk-hub" id="banterPreview" aria-label="Interactive Cousin Banter Preview">
+    <section class="ef-panel-card ef-talk-hub" id="banterPreview" data-voice-page="banter" aria-label="Interactive Cousin Banter Preview">
       <div class="ef-section-head">
         <div>
           <div class="eyebrow ef-eyebrow">Dialogue Preview</div>
@@ -413,5 +414,7 @@
   <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
 
 <script src="js/banter.js"></script>
+<script src="js/audio-previews.js"></script>
+<script src="js/voice-player.js"></script>
 </body>
 </html>

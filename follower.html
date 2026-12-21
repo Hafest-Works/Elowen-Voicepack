@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
 <link rel="stylesheet" href="css/follower.css" />
+<link rel="stylesheet" href="css/voice-player.css" />
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -23,7 +24,7 @@
       <a class="nav-link" href="aruin.html">Aruin</a>
       <a class="nav-link" href="banter.html">Cousin Banter</a>
       <a class="nav-link" href="updates.html">Updates</a>
-      <a class="nav-link" href="community.html">Modder Resources</a>
+      <a class="nav-link" href="community.html">Community Project</a>
     </nav>
 
     <div class="top-bar" aria-label="Support Elowen">
@@ -264,7 +265,7 @@
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
     <!-- INTERACTIVE TALK HUB PREVIEW -->
-    <section class="ef-panel-card ef-talk-hub" id="talkHub" aria-label="Interactive Talk Hub Preview">
+    <section class="ef-panel-card ef-talk-hub" id="talkHub" data-voice-page="elowen" aria-label="Interactive Talk Hub Preview">
       <div class="ef-section-head">
         <div>
           <div class="eyebrow ef-eyebrow">Dialogue Preview</div>
@@ -593,6 +594,8 @@
   <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
 
 <script src="js/follower.js"></script>
+<script src="js/audio-previews.js"></script>
+<script src="js/voice-player.js"></script>
 <script>
   document.querySelectorAll('.ef-copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
