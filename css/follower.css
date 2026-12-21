@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Elowen the Lilmothiit — Standalone Follower Page Styles
+   Elowen, Aruin & Cousin Banter — Follower & Patch Page Styles
    Scoped under .ef-* so it layers cleanly on top of css/styles.css.
    ========================================================================== */
 
@@ -246,7 +246,294 @@
   color: #fff0c8;
 }
 
-/* Interactive Talk Hub */
+/* Beta Testing Console Commands Dropdown */
+.ef-beta-dropdown {
+  margin-top: 1rem;
+  border: 1px solid rgba(212, 175, 106, 0.35);
+  border-radius: 12px;
+  background: rgba(11, 14, 19, 0.55);
+  overflow: hidden;
+}
+
+.ef-beta-dropdown > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.1rem 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: linear-gradient(90deg, rgba(212, 175, 106, 0.14), rgba(20, 26, 36, 0.45));
+  user-select: none;
+  transition: background 0.2s ease;
+}
+
+.ef-beta-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ef-beta-dropdown > summary:hover {
+  background: linear-gradient(90deg, rgba(212, 175, 106, 0.22), rgba(28, 36, 50, 0.6));
+}
+
+.ef-beta-summary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ef-beta-summary-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #f0d290;
+}
+
+.ef-beta-summary-sub {
+  font-size: 0.86rem;
+  color: rgba(232, 236, 242, 0.72);
+}
+
+.ef-beta-chevron {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 106, 0.45);
+  background: rgba(212, 175, 106, 0.12);
+  color: #f0d290;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.ef-beta-dropdown[open] .ef-beta-chevron {
+  transform: rotate(180deg);
+}
+
+.ef-beta-body {
+  padding: 1.25rem 1.3rem 1.35rem;
+  border-top: 1px solid rgba(212, 175, 106, 0.2);
+}
+
+.ef-beta-callout {
+  background: rgba(124, 179, 217, 0.08);
+  border: 1px solid rgba(124, 179, 217, 0.28);
+  border-left: 3px solid #7cb3d9;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  color: rgba(232, 236, 242, 0.88);
+  margin-bottom: 1.2rem;
+  line-height: 1.55;
+}
+
+.ef-cmd-group {
+  margin-bottom: 1.25rem;
+}
+
+.ef-cmd-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.ef-cmd-group-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #d4af6a;
+  margin-bottom: 0.55rem;
+}
+
+.ef-cmd-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ef-cmd-row {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) 1.45fr auto;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.8rem 0.95rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 106, 0.16);
+}
+
+.ef-cmd-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: #f5dfae;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(212, 175, 106, 0.22);
+  padding: 0.42rem 0.65rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.ef-cmd-desc {
+  font-size: 0.86rem;
+  color: rgba(232, 236, 242, 0.8);
+  line-height: 1.5;
+}
+
+.ef-cmd-desc strong {
+  color: #ffffff;
+}
+
+.ef-copy-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 106, 0.4);
+  background: rgba(212, 175, 106, 0.12);
+  color: #f0d290;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ef-copy-btn:hover {
+  background: rgba(212, 175, 106, 0.24);
+}
+
+.ef-copy-btn.copied {
+  background: rgba(92, 201, 138, 0.18);
+  border-color: rgba(92, 201, 138, 0.6);
+  color: #6ee09e;
+}
+
+.ef-walkthrough-sub {
+  margin-top: 1.15rem;
+  border: 1px solid rgba(212, 175, 106, 0.2);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ef-walkthrough-sub > summary {
+  cursor: pointer;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #f0d290;
+  user-select: none;
+}
+
+.ef-walkthrough-sub ol {
+  padding: 0 1.2rem 1rem 2.1rem;
+  font-size: 0.86rem;
+  color: rgba(232, 236, 242, 0.8);
+  line-height: 1.55;
+}
+
+.ef-walkthrough-sub li {
+  margin-bottom: 0.45rem;
+}
+
+/* Cousin Banter Patch Crossover Highlight */
+.ef-banter-callout {
+  background: linear-gradient(135deg, rgba(24, 34, 48, 0.94) 0%, rgba(16, 20, 30, 0.96) 60%, rgba(44, 34, 18, 0.88) 100%);
+  border: 1px solid rgba(61, 230, 198, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(61, 230, 198, 0.08);
+}
+
+.ef-banter-extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.ef-extra-tile {
+  background: rgba(8, 12, 20, 0.65);
+  border: 1px solid rgba(212, 175, 106, 0.2);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+
+.ef-extra-tile h3 {
+  margin: 0 0 0.38rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.98rem;
+  color: #f0d7a2;
+}
+
+.ef-extra-tile p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.52;
+  color: #c2cad6;
+}
+
+/* Credits & Third-Party Assets Grid */
+.ef-credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.95rem;
+}
+
+.ef-credit-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 106, 0.18);
+  border-radius: 10px;
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.ef-credit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ef-credit-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #f3dfb3;
+}
+
+.ef-credit-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ebd096;
+  background: rgba(212, 175, 106, 0.14);
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.ef-credit-tag-opt {
+  color: #9ed4ff;
+  background: rgba(88, 166, 255, 0.12);
+  border-color: rgba(88, 166, 255, 0.3);
+}
+
+.ef-credit-author {
+  font-size: 0.78rem;
+  color: #8f9db0;
+}
+
+.ef-credit-desc {
+  margin: 0.1rem 0 0;
+  font-size: 0.86rem;
+  color: #c8d0dc;
+  line-height: 1.5;
+}
+
+/* Interactive Talk Hub & Banter Duo Stage */
 .ef-talk-layout {
   display: grid;
   grid-template-columns: minmax(260px, 1.05fr) minmax(280px, 1.15fr);
@@ -345,6 +632,52 @@
   color: #9aa5b5;
 }
 
+.ef-duo-exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ef-duo-line {
+  padding: 0.7rem 0.95rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid #c99b4b;
+}
+
+.ef-duo-line.is-elowen {
+  border-left-color: #7cb3d9;
+}
+
+.ef-duo-line.is-aruin {
+  border-left-color: #d7ae62;
+}
+
+.ef-duo-who {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.ef-duo-line.is-elowen .ef-duo-who {
+  color: #9ed4ff;
+}
+
+.ef-duo-line.is-aruin .ef-duo-who {
+  color: #f0d7a2;
+}
+
+.ef-duo-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #f2f5fa;
+  font-style: italic;
+}
+
 /* Filterable Quest Coverage */
 .ef-count-pill {
   font-family: 'JetBrains Mono', monospace;
@@ -439,6 +772,11 @@
   background: rgba(88, 166, 255, 0.14);
 }
 
+.ef-cat-cw {
+  color: #f6b29a;
+  background: rgba(235, 122, 84, 0.15);
+}
+
 .ef-quest-title {
   font-weight: 600;
   color: #f2f4f8;
@@ -462,7 +800,7 @@
   padding: 1px 6px;
 }
 
-/* 3-Stage Roadmap */
+/* 3-Stage Roadmap / Path Cards */
 .ef-roadmap-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -567,22 +905,6 @@
 
 .ef-install-card {
   margin-bottom: 1.5rem;
-}
-
-@media (max-width: 780px) {
-  .ef-talk-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 680px) {
-  .ef-body,
-  .ef-panel-card {
-    padding: 1.2rem 1.25rem;
-  }
-  .ef-actions {
-    width: 100%;
-  }
 }
 
 /* Live Download Stat Highlight */
@@ -761,7 +1083,27 @@
   word-break: break-word;
 }
 
+@media (max-width: 780px) {
+  .ef-talk-layout {
+    grid-template-columns: 1fr;
+  }
+  .ef-cmd-row {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+  .ef-copy-btn {
+    justify-self: start;
+  }
+}
+
 @media (max-width: 680px) {
+  .ef-body,
+  .ef-panel-card {
+    padding: 1.2rem 1.25rem;
+  }
+  .ef-actions {
+    width: 100%;
+  }
   .ef-comment-form-row {
     grid-template-columns: 1fr;
   }

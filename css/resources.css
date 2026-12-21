@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Modder Resources — Tabs, Download Bar, Reference Tables & Copyable Blocks
+   Scoped under .mr-* so it layers cleanly over css/styles.css
+   ========================================================================== */
+
+.mr-download-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.mr-doc-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none;
+  background: rgba(19, 23, 31, 0.9);
+  border: 1px solid rgba(212, 175, 106, 0.3);
+  border-radius: 11px;
+  padding: 0.9rem 1.05rem;
+  color: #f3e4c2;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.mr-doc-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(235, 208, 150, 0.72);
+  background: rgba(212, 175, 106, 0.12);
+}
+
+.mr-doc-btn-primary {
+  background: linear-gradient(135deg, rgba(215, 174, 98, 0.22) 0%, rgba(165, 119, 45, 0.22) 100%);
+  border-color: rgba(235, 208, 150, 0.58);
+}
+
+.mr-doc-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f7e6bf;
+}
+
+.mr-doc-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #a4b0c2;
+}
+
+.mr-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.mr-tab-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 106, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d6dde8;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mr-tab-btn:hover {
+  border-color: rgba(212, 175, 106, 0.6);
+  color: #ffffff;
+}
+
+.mr-tab-btn.active {
+  background: linear-gradient(135deg, #d7ae62 0%, #a5772d 100%);
+  border-color: rgba(255, 232, 182, 0.55);
+  color: #101217;
+  font-weight: 700;
+}
+
+.mr-panel {
+  background: linear-gradient(180deg, rgba(19, 23, 31, 0.94) 0%, rgba(12, 15, 21, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 106, 0.25);
+  border-radius: 14px;
+  padding: 1.55rem 1.75rem;
+  margin-bottom: 1.4rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+.mr-panel[hidden] {
+  display: none;
+}
+
+.mr-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mr-panel-head h3 {
+  margin: 0.2rem 0 0.3rem;
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  color: #f6efe2;
+}
+
+.mr-panel-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #a9b4c4;
+  line-height: 1.5;
+}
+
+.mr-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.mr-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.48rem 0.9rem;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 175, 106, 0.45);
+  background: rgba(212, 175, 106, 0.14);
+  color: #f3dfb3;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mr-action-btn:hover {
+  background: rgba(212, 175, 106, 0.26);
+  color: #ffffff;
+}
+
+.mr-action-btn.copied {
+  background: rgba(92, 201, 138, 0.2);
+  border-color: rgba(92, 201, 138, 0.65);
+  color: #7ee8aa;
+}
+
+.mr-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.mr-fact {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 106, 0.16);
+  border-radius: 9px;
+  padding: 0.75rem 0.9rem;
+}
+
+.mr-fact-lbl {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #93a0b3;
+  margin-bottom: 0.25rem;
+}
+
+.mr-fact-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: #f5dfae;
+  word-break: break-word;
+}
+
+.mr-subhead {
+  margin: 1.25rem 0 0.55rem;
+  font-family: 'Cinzel', serif;
+  font-size: 1.02rem;
+  color: #f0d7a2;
+}
+
+.mr-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(8, 11, 16, 0.65);
+}
+
+.mr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.mr-table th,
+.mr-table td {
+  text-align: left;
+  padding: 0.62rem 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: top;
+  line-height: 1.48;
+}
+
+.mr-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #d4af6a;
+  background: rgba(212, 175, 106, 0.08);
+}
+
+.mr-table tr:last-child td {
+  border-bottom: none;
+}
+
+.mr-table code,
+.mr-panel code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84em;
+  background: rgba(212, 175, 106, 0.12);
+  color: #f5dfae;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.mr-copy-details {
+  margin-top: 1.15rem;
+  border: 1px solid rgba(212, 175, 106, 0.24);
+  border-radius: 10px;
+  background: rgba(8, 11, 16, 0.75);
+  overflow: hidden;
+}
+
+.mr-copy-details > summary {
+  cursor: pointer;
+  padding: 0.8rem 1rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f0d7a2;
+  user-select: none;
+}
+
+.mr-pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #dce4f0;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+@media (max-width: 680px) {
+  .mr-panel {
+    padding: 1.15rem 1.15rem;
+  }
+}

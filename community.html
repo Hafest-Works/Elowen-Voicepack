@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Elowen Community Project — Open Source &amp; Creator Kit</title>
+<title>Modder Resources &amp; Open Source — Elowen, Aruin &amp; Cousin Banter</title>
+<meta name="description" content="Open-source modder resources for ElowenFollower.esp, AruinFollower.esp, and AruinElowenBanter.esp — copy-pasteable globals, local FormIDs, quests, ModEvents, Papyrus APIs, audio specs, and downloadable reference docs." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/resources.css" />
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -15,10 +17,13 @@
 
   <div class="container">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" href="index.html">Mod Coverage</a>
-      <a class="nav-link" href="updates.html">Elowen Updates</a>
-      <a class="nav-link" href="follower.html">Elowen Follower</a>
-      <a class="nav-link active" href="community.html">Community Project</a>
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="voicepack.html">Voicepack</a>
+      <a class="nav-link" href="follower.html">Elowen</a>
+      <a class="nav-link" href="aruin.html">Aruin</a>
+      <a class="nav-link" href="banter.html">Cousin Banter</a>
+      <a class="nav-link" href="updates.html">Updates</a>
+      <a class="nav-link active" href="community.html">Modder Resources</a>
     </nav>
 
     <header class="updates-hero">
@@ -27,9 +32,9 @@
           <img src="images/art/elowen-portrait.jpg" alt="Elowen" />
         </div>
         <div>
-          <div class="eyebrow">Open Permissions · Modder Resources · Shared Vision</div>
-          <h1>Community Project</h1>
-          <p class="hero-sub">Dissect it, remix it, patch it, or build something entirely new on top of it—no permission gates.</p>
+          <div class="eyebrow">Open Permissions · Globals · FormIDs · Downloadable Docs</div>
+          <h1>Modder Resources</h1>
+          <p class="hero-sub">Dissect it, remix it, patch it, or build something entirely new on top of Elowen, Aruin, and the Cousin Banter Patch—no permission gates.</p>
         </div>
       </div>
       <div class="updates-hero-stats">
@@ -47,22 +52,445 @@
       <div class="manifesto-quote">
         <div class="manifesto-slogan">OPEN SOURCE: Take what you need, build something greater.</div>
         <p class="manifesto-lead">
-          Everything I created for this project—all voice files, custom scripts, patches, and configurations—is completely open for anyone to dissect, remix, patch, or use in their own mods without asking first.
+          Everything I created across Elowen Voicepack, Elowen Follower, Aruin Follower, and the Cousin Banter Patch—voice files, scripts, dialogue patches, and configs—is completely open to study, remix, translate, or build add-ons for without asking first.
         </p>
       </div>
       <div class="manifesto-note">
-        <strong>Voice &amp; Credits Note:</strong> Elowen is voiced using the <strong>"Elowen"</strong> voice model on ElevenLabs—named intentionally so fellow creators can easily find it and generate matching lines for their own projects. Huge thanks to the <strong>DBReV Pack Maker</strong> and framework authors who made this possible in the first place. Any third-party assets or frameworks referenced/bundled remain subject to their original authors' permissions.
+        <strong>Third-Party Assets Note:</strong> Any bundled or referenced third-party assets (KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV, SPVS) remain under their original authors' permissions—see the credit lists on <a href="follower.html#credits" style="color:#ebd096;">Elowen's page</a> and <a href="aruin.html#credits" style="color:#ebd096;">Aruin's page</a>.
       </div>
     </section>
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
+    <!-- Downloadable Reference Docs Bar -->
+    <section aria-label="Downloadable Modder Reference Docs">
+      <div class="requests-header">
+        <div>
+          <h2>Downloadable Modder Docs</h2>
+          <p class="requests-sub">Grab clean Markdown reference sheets for offline reading, xEdit patching, or MCM / Papyrus scripting.</p>
+        </div>
+        <span class="sync-badge">.md Ready · Copy or Download</span>
+      </div>
+
+      <div class="mr-download-bar">
+        <a class="mr-doc-btn mr-doc-btn-primary" href="docs/Hafest_Followers_AllInOne_Modder_Reference.md" download>
+          <span class="mr-doc-title">↓ Complete All-in-One Reference</span>
+          <span class="mr-doc-meta">Elowen + Aruin + Banter (.md)</span>
+        </a>
+        <a class="mr-doc-btn" href="docs/ElowenFollower_Modder_Reference.md" download>
+          <span class="mr-doc-title">↓ ElowenFollower.esp Doc</span>
+          <span class="mr-doc-meta">Globals, Quests, ModEvents (.md)</span>
+        </a>
+        <a class="mr-doc-btn" href="docs/AruinFollower_Modder_Reference.md" download>
+          <span class="mr-doc-title">↓ AruinFollower.esp Doc</span>
+          <span class="mr-doc-meta">Globals, API, Package Stack (.md)</span>
+        </a>
+        <a class="mr-doc-btn" href="docs/AruinElowenBanter_Modder_Reference.md" download>
+          <span class="mr-doc-title">↓ AruinElowenBanter.esp Doc</span>
+          <span class="mr-doc-meta">Scenes, Topics, ESL Rules (.md)</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Tabbed Interactive Modder Reference -->
+    <section id="modderReference" aria-label="Interactive Modder Reference">
+      <div class="mr-tabs" role="tablist" aria-label="Filter reference by mod">
+        <button type="button" class="mr-tab-btn active" role="tab" aria-selected="true" data-tab="all">All Mods</button>
+        <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="elowen">ElowenFollower.esp</button>
+        <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="aruin">AruinFollower.esp</button>
+        <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="banter">AruinElowenBanter.esp</button>
+        <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="shared">Audio &amp; xEdit Rules</button>
+      </div>
+
+      <!-- PANEL 1: ELOWEN -->
+      <article class="mr-panel" id="res-elowen" data-mod="elowen">
+        <div class="mr-panel-head">
+          <div>
+            <div class="eyebrow">Standalone Follower · Standard ESP</div>
+            <h3>ElowenFollower.esp Reference</h3>
+            <p class="mr-panel-sub">Core identifiers, globals, quests, ModEvents, and voice settings for patching or extending Elowen.</p>
+          </div>
+          <div class="mr-panel-actions">
+            <button type="button" class="mr-action-btn" data-copy-target="copyElowenMd">Copy Full Reference</button>
+            <a class="mr-action-btn" href="docs/ElowenFollower_Modder_Reference.md" download>Download .md</a>
+          </div>
+        </div>
+
+        <div class="mr-facts-grid">
+          <div class="mr-fact"><span class="mr-fact-lbl">Base Actor / Ref</span><span class="mr-fact-val">00ElowenFollower (xx005900) · ACHR xx00FB03</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">VoiceType &amp; Mask</span><span class="mr-fact-val">ElowenVoiceType (xx00FB08) · $00FFFFFF</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">ElevenLabs Voice</span><span class="mr-fact-val">"Elowen" · 3bMMFnv44fDwVPsFtKwZ</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">SKSE ModEvents</span><span class="mr-fact-val">Elowen_StartHeatScene / Elowen_EndHeatScene</span></div>
+        </div>
+
+        <h4 class="mr-subhead">Global Variables (Local FormIDs)</h4>
+        <div class="mr-table-wrap">
+          <table class="mr-table">
+            <thead><tr><th>Global EditorID</th><th>Local FormID</th><th>Default</th><th>Notes / Range</th></tr></thead>
+            <tbody>
+              <tr><td><code>ElowenFollowState</code></td><td><code>xx015158</code></td><td><code>0</code></td><td><code>0</code> Dismissed · <code>1</code> Following · <code>2</code> Waiting</td></tr>
+              <tr><td><code>ElowenAffinity</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>Friendship score (<code>&gt;= 35</code> auto-unlocks Stage 1 Spark)</td></tr>
+              <tr><td><code>ElowenRomanceStage</code></td><td><code>xx01A63C</code></td><td><code>0</code></td><td><code>0</code> Friends · <code>1</code> Spark · <code>2</code> Courting · <code>3</code> Engaged · <code>4</code> Married</td></tr>
+              <tr><td><code>ElowenRomanceLockedOut</code></td><td><em>by EDID</em></td><td><code>0</code></td><td><code>0</code> Open · <code>1</code> Permanently locked out</td></tr>
+              <tr><td><code>ElowenLastCommentID</code></td><td><code>xx01F7B1</code></td><td><code>0</code></td><td>Handoff ID from <code>ElowenQAIdle</code> to <code>ElowenTalkQuest</code></td></tr>
+              <tr><td><code>ElowenIdleChance</code></td><td><code>xx01F907</code></td><td><code>100</code></td><td>Solo radiant/location chatter % (<code>0</code>–<code>100</code>, MCM-wired)</td></tr>
+              <tr><td><code>ElowenQAEnabled</code></td><td><code>xx01F908</code></td><td><code>1</code></td><td>Quest awareness toggle (<code>0</code>/<code>1</code>, MCM-wired)</td></tr>
+              <tr><td><code>ElowenHeatActive</code> / <code>NextDay</code></td><td><code>xx01F909</code> / <code>0A</code></td><td><code>0</code></td><td>Stage 3+ heat cycle active state &amp; next cycle day</td></tr>
+              <tr><td><code>ElowenHeatEnabled</code></td><td><code>xx01F90B</code></td><td><code>1</code></td><td>Heat cycle toggle (<code>0</code>/<code>1</code>, MCM-wired)</td></tr>
+              <tr><td><code>ElowenHeatCooldownDays</code> / <code>Duration</code></td><td><code>xx01F90C</code> / <code>0D</code></td><td><code>6</code> / <code>2</code></td><td>In-game days between cycles &amp; active duration (MCM-wired)</td></tr>
+              <tr><td><code>ElowenHeatForceFTB</code></td><td><code>xx01F90E</code></td><td><code>0</code></td><td><code>1</code> = Force Fade-to-Black even with <code>Elowen_SexLab.esp</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="mr-subhead">Quests &amp; Priorities</h4>
+        <div class="mr-table-wrap">
+          <table class="mr-table">
+            <thead><tr><th>Quest EditorID</th><th>Local FormID</th><th>Priority</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td><code>ElowenFollowerQuest</code></td><td>—</td><td>70</td><td>Core standalone follower framework &amp; commands</td></tr>
+              <tr><td><code>ElowenQuestAwareness</code></td><td><code>xx01F7B2</code></td><td>65</td><td>22 quests (14 MQ + 8 College) on <code>ElowenQAIdle</code></td></tr>
+              <tr><td><code>ElowenRomance</code></td><td>—</td><td>62</td><td><code>ElowenRomanceController</code> + <code>ElowenHeatCycleScript</code></td></tr>
+              <tr><td><code>ElowenCore</code></td><td><code>xx01002F</code></td><td>60</td><td><code>ElowenHello</code> &amp; <code>ElowenGoodbye</code></td></tr>
+              <tr><td><code>ElowenTalkHub</code></td><td><code>xx01A63D</code></td><td>60</td><td>Backstory, Banter, Quest &amp; Exit dialogue hub</td></tr>
+              <tr><td><code>ElowenRadiantQuest</code></td><td><code>xx00FB09</code></td><td>50</td><td><code>ElowenRadiantIdle</code> (2,201 location &amp; radiant lines)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="mr-copy-details">
+          <summary>View / Copy Plain-Text Markdown Reference (ElowenFollower.esp)</summary>
+          <pre class="mr-pre" id="copyElowenMd"># Elowen Follower (`ElowenFollower.esp`) — Modder Reference
+
+Open Source: *"Take what you need, build something greater."*
+You are free to dissect, patch, translate, or build add-ons on top of `ElowenFollower.esp`. Third-party visual assets remain under their original authors' permissions.
+
+## 1. Plugin &amp; Asset Identity
+- **Plugin:** `ElowenFollower.esp` (standard ESP; non-ESL -&gt; `.fuz` FormID mask `$00FFFFFF`)
+- **Base Actor (`NPC_`):** `00ElowenFollower` (`xx005900`)
+- **Placed Actor Ref (`ACHR`):** `xx00FB03` (College of Winterhold — The Arcanaeum)
+- **VoiceType:** `ElowenVoiceType` (`xx00FB08`)
+- **Voice Folder:** `Sound\Voice\ElowenFollower.esp\ElowenVoiceType\`
+- **FaceGen Files:** `00005900.nif` / `00005900.dds` *(Tip: keep read-only so Creation Kit auto-FaceGen never overwrites her custom RaceMenu sculpt)*
+- **Optional ESL Patches:**
+  - `Elowen_SexLab.esp` (SexLab bridge; zero master dependency on `ElowenFollower.esp`)
+  - `ElowenFollower_Patch_HammetDungeon01.esp`
+  - `ElowenFollower_Patch_Maelstrom.esp`
+  - `ElowenFollower_Patch_Vominheim.esp`
+
+## 2. Core Quests &amp; Priorities
+| Quest EditorID | Local FormID | Priority | Purpose &amp; Scripts |
+| :--- | :--- | ---: | :--- |
+| `ElowenFollowerQuest` | — | 70 | Core standalone follower commands &amp; AI state |
+| `ElowenQuestAwareness` | `xx01F7B2` | 65 | 22-quest commentary (14 Main Quest + 8 College) on `ElowenQAIdle` (`TIF_ElowenQA_Set`) |
+| `ElowenRomance` | — | 62 | Romance 0–4 &amp; Stage 3+ Heat Cycle (`ElowenRomanceController`, `ElowenHeatCycleScript`) |
+| `ElowenCore` | `xx01002F` | 60 | `ElowenHello` &amp; `ElowenGoodbye` (gated on `ElowenFollowState == 1`, 1.0h cooldown) |
+| `ElowenTalkHub` | `xx01A63D` | 60 | `ElowenTalkBackstory`, `ElowenTalkBanter`, `ElowenTalkQuest`, `ElowenTalkExit` |
+| `ElowenRadiantQuest` | `xx00FB09` | 50 | `ElowenRadiantIdle` (2,201 vanilla location &amp; radiant lines) |
+
+## 3. Global Variables (`ElowenFollower.esp`)
+Use `xx` as the active load-order prefix of `ElowenFollower.esp` (or `ElowenFollower.esp|0x......` in MCM Helper / SKSE `GetFormFromFile`).
+
+| Global EditorID | Local FormID | Default | Values / Notes |
+| :--- | :--- | :--- | :--- |
+| `ElowenFollowState` | `xx015158` | `0` | `0` = Dismissed, `1` = Following, `2` = Waiting |
+| `ElowenAffinity` | *(lookup by EDID)* | `0` | Friendship score; `&gt;= 35.0` auto-unlocks Stage 1 (Spark) |
+| `ElowenRomanceStage` | `xx01A63C` | `0` | `0` Friends, `1` Spark, `2` Courting, `3` Engaged, `4` Married |
+| `ElowenRomanceLockedOut` | *(lookup by EDID)* | `0` | `0` = Open, `1` = Permanently locked out |
+| `ElowenLastCommentID` | `xx01F7B1` | `0` | Handoff ID from `ElowenQAIdle` to `ElowenTalkQuest` follow-up |
+| `ElowenIdleChance` | `xx01F907` | `100` | Solo radiant/location chatter probability (`0`–`100`, MCM-wired) |
+| `ElowenQAEnabled` | `xx01F908` | `1` | Quest commentary toggle (`0` = Off, `1` = On, MCM-wired) |
+| `ElowenHeatActive` | `xx01F909` | `0` | `1` while Stage 3+ Heat Cycle is active |
+| `ElowenHeatNextDay` | `xx01F90A` | `0` | Next scheduled heat cycle in-game day (`GameDaysPassed`) |
+| `ElowenHeatEnabled` | `xx01F90B` | `1` | Heat cycle master toggle (`0` = Off, `1` = On, MCM-wired) |
+| `ElowenHeatCooldownDays` | `xx01F90C` | `6` | Days between heat cycles (MCM-wired) |
+| `ElowenHeatDurationDays` | `xx01F90D` | `2` | Active duration of each heat cycle in days (MCM-wired) |
+| `ElowenHeatForceFTB` | `xx01F90E` | `0` | `1` = Force Fade-to-Black even when `Elowen_SexLab.esp` is installed |
+
+## 4. Romance, Vows &amp; SKSE ModEvent Hooks
+- **Self-Contained Marriage:** Stage 4 vows (`TIF_ElowenRom_Marry`) add Elowen to vanilla `PlayerMarriedFaction` (`000C6472`) and set Relationship Rank to `4` without editing `RelationshipMarriage` or Temple of Mara.
+- **Stage 3+ Heat Cycle Topics:** Linked under `ElowenRomRoot` -&gt; `ElowenRomHeat` (`xx024A0F`), `ElowenRomHeatAccept` (`xx024A10`, End Fragment `TIF_ElowenRom_HeatScene`), `ElowenRomHeatDecline` (`xx024A11`).
+- **ModEvents (Zero-Master Bridge Pattern):**
+  - Outbound from `ElowenHeatCycleScript`: `"Elowen_StartHeatScene"` (listen for this in any custom SexLab/OStim/animation bridge plugin).
+  - Return event to `ElowenHeatCycleScript`: `"Elowen_EndHeatScene"` (resets active flag and schedules next cooldown).
+  - *Tip:* Use an ESL-safe plugin check (`Game.GetModByName()` AND `Game.GetLightModByName()`) when detecting bridge plugins in FE slots.
+
+## 5. Voice Generation Specs (Matching Elowen's Voice)
+- **ElevenLabs Public Voice:** `"Elowen"` (Voice ID: `3bMMFnv44fDwVPsFtKwZ`)
+- **Model &amp; Format:** `eleven_v4_turbo`, `pcm_24000` (24 kHz 16-bit mono WAV)
+- **Voice Settings:** `stability: 0.45`, `similarity_boost: 0.75`, `style: 0.35` *(for loud/exclamatory lines, `stability: 0.50`, `style: 0.20` prevents top-end breakup)*
+- **Mastering &amp; Packing:** `-2.5 dB` high-shelf @ `5.5 kHz`, `-19.5 dBFS` active-speech RMS, `-3.5 dBFS` soft-knee ceiling -&gt; `xwmaencode.exe -b 48000` + `LipGenerator.exe` (16 kHz mono WAV, `[tags]` stripped) -&gt; FUZE v1 `.fuz`.</pre>
+        </details>
+      </article>
+
+      <!-- PANEL 2: ARUIN -->
+      <article class="mr-panel" id="res-aruin" data-mod="aruin">
+        <div class="mr-panel-head">
+          <div>
+            <div class="eyebrow">Standalone Follower · Standard ESP</div>
+            <h3>AruinFollower.esp Reference</h3>
+            <p class="mr-panel-sub">Globals, FormIDs, 5-tier AI package stack, public Papyrus API, and bridge ModEvents for Aruin.</p>
+          </div>
+          <div class="mr-panel-actions">
+            <button type="button" class="mr-action-btn" data-copy-target="copyAruinMd">Copy Full Reference</button>
+            <a class="mr-action-btn" href="docs/AruinFollower_Modder_Reference.md" download>Download .md</a>
+          </div>
+        </div>
+
+        <div class="mr-facts-grid">
+          <div class="mr-fact"><span class="mr-fact-lbl">Base Actor (NPC_)</span><span class="mr-fact-val">00AruinFollower (xx000807) · QNAM (255,244,226)</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">VoiceType &amp; Mask</span><span class="mr-fact-val">AruinVoiceType · 483 .fuz · $00FFFFFF</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">Default Home</span><span class="mr-fact-val">WindhelmCandlehearthHallLocation</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">SKSE ModEvents</span><span class="mr-fact-val">Aruin_StartHeatScene / Aruin_EndHeatScene</span></div>
+        </div>
+
+        <h4 class="mr-subhead">Global Variables (Local FormIDs)</h4>
+        <div class="mr-table-wrap">
+          <table class="mr-table">
+            <thead><tr><th>Global EditorID</th><th>Local FormID</th><th>Default</th><th>Notes / Range</th></tr></thead>
+            <tbody>
+              <tr><td><code>AruinFollowState</code></td><td><code>xx02098D</code></td><td><code>0</code></td><td><code>0</code> Dismissed · <code>1</code> Following · <code>2</code> Waiting</td></tr>
+              <tr><td><code>AruinRelaxGlobal</code></td><td><em>by EDID</em></td><td><code>0</code></td><td><code>0</code> Normal · <code>1</code> Relaxing / sandboxing</td></tr>
+              <tr><td><code>AruinAffinity</code></td><td><code>xx000801</code></td><td><code>0</code></td><td><code>0</code>–<code>100</code> (<code>20</code> Friend · <code>50</code> Confidant/Spark · <code>70</code> Court · <code>85</code> Eng · <code>95</code> Mar)</td></tr>
+              <tr><td><code>AruinRomanceStage</code></td><td><code>xx0267A5</code></td><td><code>0</code></td><td><code>0</code> Friends · <code>1</code> Spark · <code>2</code> Courting · <code>3</code> Engaged · <code>4</code> Married</td></tr>
+              <tr><td><code>AruinRomanceLockedOut</code></td><td><code>xx0267A6</code></td><td><code>0</code></td><td><code>0</code> Open · <code>1</code> Permanently locked out</td></tr>
+              <tr><td><code>AruinLastCommentID</code></td><td><code>xx0267A7</code></td><td><code>0</code></td><td>Handoff ID from <code>AruinQAIdleTopic</code> to follow-up topic</td></tr>
+              <tr><td><code>AruinHeatActive</code> / <code>NextDay</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>Stage 3+ heat cycle active state &amp; next cycle day</td></tr>
+              <tr><td><code>AruinRadChance</code></td><td><code>xx0269DD</code></td><td><code>100</code></td><td>Radiant &amp; combat chatter % (<code>0</code>–<code>100</code>, MCM-wired)</td></tr>
+              <tr><td><code>AruinLocChance</code></td><td><code>xx0269DE</code></td><td><code>100</code></td><td>City &amp; interior commentary % (<code>0</code>–<code>100</code>, MCM-wired)</td></tr>
+              <tr><td><code>AruinQAEnabled</code></td><td><code>xx0269DF</code></td><td><code>1</code></td><td>Quest awareness toggle (<code>0</code>/<code>1</code>, MCM-wired)</td></tr>
+              <tr><td><code>AruinHeatEnabled</code> / <code>Cooldown</code> / <code>Duration</code> / <code>ForceFTB</code></td><td><code>xx0269E0</code>–<code>E3</code></td><td><code>1/6/2/0</code></td><td>Heat cycle MCM config globals</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="mr-subhead">Quests, Public Script API &amp; AI Package Stack</h4>
+        <div class="mr-table-wrap">
+          <table class="mr-table">
+            <thead><tr><th>Component</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td><code>AruinUtilityScript</code></td><td>Attached to <code>AruinFollowerController</code>. Public methods: <code>Recruit()</code>, <code>Dismiss()</code>, <code>SetWait(bool)</code>, <code>SetRelaxState(bool)</code>, <code>OpenTrade()</code>, <code>StartFavor()</code>, <code>GrantSummonPower()</code>, <code>SetHomeHere()</code>, <code>ResetHome()</code>.</td></tr>
+              <tr><td>AI Package Stack</td><td>Top-to-bottom on <code>00AruinFollower</code>: <code>1. AruinCageHoldPackage</code> &rarr; <code>2. AruinRelaxPackage</code> &rarr; <code>3. AruinWaitPackage</code> &rarr; <code>4. AruinFollowPackage</code> &rarr; <code>5. AruinHomeSandboxPackage</code> (via <code>AruinAlias</code> / <code>AruinHomeLoc</code>).</td></tr>
+              <tr><td>Key Quests</td><td><code>AruinRescueQuest</code> (Stage 10 lead / Stage 40 recruited), <code>AruinTalkHub</code>, <code>AruinRadiantQuest</code> (+ <code>AruinRadCombatToNormal xx0269D6</code>), <code>AruinLocationQuest xx026913</code> (<code>AruinLocIdleTopic xx026914</code>), <code>AruinQuestAwareness</code> (22 quests), <code>AruinRomanceQuest</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="mr-copy-details">
+          <summary>View / Copy Plain-Text Markdown Reference (AruinFollower.esp)</summary>
+          <pre class="mr-pre" id="copyAruinMd"># Aruin Follower (`AruinFollower.esp`) — Modder Reference
+
+Open Source: *"Take what you need, build something greater."*
+You are free to dissect, patch, translate, or build add-ons on top of `AruinFollower.esp`. Third-party visual assets remain under their original authors' permissions.
+
+## 1. Plugin &amp; Asset Identity
+- **Plugin:** `AruinFollower.esp` (standard ESP; non-ESL -&gt; `.fuz` FormID mask `$00FFFFFF`)
+- **Base Actor (`NPC_`):** `00AruinFollower` (`xx000807`)
+- **VoiceType:** `AruinVoiceType`
+- **Voice Folder:** `Sound\Voice\AruinFollower.esp\AruinVoiceType\` (483 `.fuz` lines)
+- **FaceGen &amp; Body Match:** `00000807.nif` / `00000807.dds` · `QNAM` Skin Lighting RGB `(255, 244, 226)` · Weight `100` · Head Part `00KLH_MaleHeadHighElf` (+ bundled `.tri` morphs). *Keep `00000807.nif` read-only and ensure all `BSDynamicTriShape` names match `PNAM` head parts 1:1 if resculpting.*
+- **Default Home:** `WindhelmCandlehearthHallLocation` (Candlehearth Hall, Windhelm)
+- **Summon Power:** `AruinSummonPower` (`xx00AC1F`, Voice slot) / `AruinSummonEffect` (`xx00AC1E`)
+- **Optional ESL Bridge:** `Aruin_SexLab.esp` (zero master dependency on `AruinFollower.esp`)
+
+## 2. Core Quests &amp; AI Package Stack
+| Quest EditorID | Local FormID | Purpose &amp; Key Scripts |
+| :--- | :--- | :--- |
+| `AruinFollowerController` | — | Main standalone controller (`AruinUtilityScript`), aliases `AruinAlias` &amp; `AruinHomeLoc`, 10 voiced commands |
+| `AruinRescueQuest` | — | Slaver hideout rescue (`Stage 10` = lead active, `Stage 40` = rescued &amp; auto-recruited via `TIF__0400AC2F`) |
+| `AruinTalkHub` | — | `AruinTalkRoot` (gated `AruinFollowState &gt;= 1`); `AruinTalkKids`/`CheckIn` (0+), `Campfire` (20+), `Family` (50+) |
+| `AruinRadiantQuest` | — | 84 radiant/combat lines + `AruinRadCombatToNormal` (`xx0269D6`) + PNAM-layered caring variants |
+| `AruinLocationQuest` | `xx026913` | `AruinLocIdleTopic` (`xx026914`) — 120 standalone city &amp; interior lines across 27 priority tiers + caring variants |
+| `AruinQuestAwareness` | — | 22 quests (14 Main Quest + 8 Civil War; 176 paired lines; `TIF_AruinQA_Set` / `TIF_AruinQA_Reset`) |
+| `AruinRomanceQuest` | — | `AruinRomanceScript`, `AruinRomBranch` / `AruinRomRoot` (Stages 0–4 + Stage 3+ Heat Cycle) |
+
+**5-Tier Base Actor AI Package Stack (Top-to-Bottom Priority):**
+1. `AruinCageHoldPackage` (highest priority during rescue)
+2. `AruinRelaxPackage` (`AruinRelaxGlobal == 1`)
+3. `AruinWaitPackage` (`AruinFollowState == 2`)
+4. `AruinFollowPackage` (`AruinFollowState == 1`)
+5. `AruinHomeSandboxPackage` (applied dynamically via `AruinAlias` -&gt; `AruinHomeLoc`)
+
+## 3. Global Variables (`AruinFollower.esp`)
+| Global EditorID | Local FormID | Default | Values / Notes |
+| :--- | :--- | :--- | :--- |
+| `AruinFollowState` | `xx02098D` | `0` | `0` = Dismissed, `1` = Following, `2` = Waiting |
+| `AruinRelaxGlobal` | *(lookup by EDID)* | `0` | `0` = Normal following, `1` = Relaxing/sandboxing |
+| `AruinAffinity` | `xx000801` | `0` | `0`–`100` scale (`20` Friend, `50` Confidant/Spark, `70` Courting, `85` Engaged, `95` Married) |
+| `AruinAffinityNextTalk` | *(lookup by EDID)* | `0` | 6-hour conversation gain cooldown timestamp |
+| `AruinRomanceStage` | `xx0267A5` | `0` | `0` Friends, `1` Spark, `2` Courting, `3` Engaged, `4` Married |
+| `AruinRomanceLockedOut` | `xx0267A6` | `0` | `0` = Open, `1` = Permanently locked out |
+| `AruinLastCommentID` | `xx0267A7` | `0` | Handoff ID from `AruinQAIdleTopic` to follow-up topic |
+| `AruinHeatActive` | *(lookup by EDID)* | `0` | `1` while Stage 3+ Heat Cycle is active |
+| `AruinHeatNextDay` | *(lookup by EDID)* | `0` | Next scheduled heat cycle in-game day |
+| `AruinRadChance` | `xx0269DD` | `100` | Radiant &amp; combat chatter probability (`0`–`100`, MCM-wired) |
+| `AruinLocChance` | `xx0269DE` | `100` | City &amp; interior commentary probability (`0`–`100`, MCM-wired) |
+| `AruinQAEnabled` | `xx0269DF` | `1` | Quest commentary toggle (`0` = Off, `1` = On, MCM-wired) |
+| `AruinHeatEnabled` | `xx0269E0` | `1` | Heat cycle toggle (`0` = Off, `1` = On, MCM-ready) |
+| `AruinHeatCooldownDays` | `xx0269E1` | `6` | Days between heat cycles (MCM-ready) |
+| `AruinHeatDurationDays` | `xx0269E2` | `2` | Active duration of each heat cycle in days (MCM-ready) |
+| `AruinHeatForceFTB` | `xx0269E3` | `0` | `1` = Force Fade-to-Black over SexLab (MCM-ready) |
+
+## 4. Public Papyrus API (`AruinUtilityScript` on `AruinFollowerController`)
+Cast `(AruinFollowerController as AruinUtilityScript)` from external quests or fragments:
+- `Recruit()` — Sets `AruinFollowState = 1`, teammate flag, relationship rank `&gt;= 1`, grants `AruinSummonPower`, calls `EvaluatePackage()`.
+- `Dismiss()` — Sets `AruinFollowState = 0`, clears waiting/relax/teammate flags, calls `EvaluatePackage()`.
+- `SetWait(bool abWait)` — Toggles `AruinFollowState` (`2` vs `1`) and `WaitingForPlayer` AV.
+- `SetRelaxState(bool abRelax)` — Toggles `AruinRelaxGlobal` (`1` vs `0`).
+- `OpenTrade()` / `StartFavor()` / `GrantSummonPower()`
+- `SetHomeHere()` / `ResetHome()` — Forces `AruinHomeLoc` to player's current location or resets to `DefaultHomeLoc` (Candlehearth Hall).
+
+## 5. Romance, Vows &amp; SKSE ModEvent Hooks
+- **Self-Contained Marriage:** Stage 4 vows add Aruin to vanilla `PlayerMarriedFaction` (`000C6472`) + Relationship Rank `4`.
+- **PNAM-Layered Caring Variants:** 42 lines (Stages 1–4) prepended above Stage 0 across 7 topics (`AruinRadHello`, `AruinRadGoodbye`, `AruinRadBleedOut`, `AruinRadIdle`, `AruinLocIdleTopic`, `AruinTalkCheckIn`, `AruinRadCombatToNormal`) using explicit `PNAM = 00000000` on every logical topic head and per-tier `Random End = 1`.
+- **ModEvents (Zero-Master Bridge Pattern):**
+  - Outbound: `"Aruin_StartHeatScene"` (listened to by `Aruin_SexLab.esp` / `Aruin_SexLabBridge.pex`)
+  - Return: `"Aruin_EndHeatScene"`
+
+## 6. Voice &amp; Audio Pipeline Specs
+- **Model &amp; Format:** ElevenLabs `eleven_v4_turbo`, `pcm_24000` (`stability: 0.50–0.52`, `similarity_boost: 0.75`, `style: 0.20–0.25`)
+- **Mastering &amp; Packing:** `-2.5 dB` high-shelf @ `5.5 kHz`, `-19.5 dBFS` active RMS, `-3.5 dBFS` soft-knee ceiling -&gt; `xwmaencode.exe -b 48000` + `LipGenerator.exe` (16 kHz mono WAV) -&gt; FUZE v1 `.fuz`.</pre>
+        </details>
+      </article>
+
+      <!-- PANEL 3: COUSIN BANTER PATCH -->
+      <article class="mr-panel" id="res-banter" data-mod="banter">
+        <div class="mr-panel-head">
+          <div>
+            <div class="eyebrow">Cross-Follower Patch · HEDR 1.71 ESL</div>
+            <h3>AruinElowenBanter.esp Reference</h3>
+            <p class="mr-panel-sub">Compacted ESL layout, globals, all 10 scenes &amp; 34 topics, and Papyrus trigger architecture.</p>
+          </div>
+          <div class="mr-panel-actions">
+            <button type="button" class="mr-action-btn" data-copy-target="copyBanterMd">Copy Full Reference</button>
+            <a class="mr-action-btn" href="docs/AruinElowenBanter_Modder_Reference.md" download>Download .md</a>
+          </div>
+        </div>
+
+        <div class="mr-facts-grid">
+          <div class="mr-fact"><span class="mr-fact-lbl">Format &amp; FormIDs</span><span class="mr-fact-val">HEDR 1.71 ESL · 00000032–00000A5F</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">`.fuz` Mask &amp; Count</span><span class="mr-fact-val">$00000FFF · 2,607 lines (1,314 A / 1,293 E)</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">Globals</span><span class="mr-fact-val">AEBanter_ReunionState · AEBanter_IdleID</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">Skyrim 1.5.97 Note</span><span class="mr-fact-val">Requires BEES (extended 1.71 ESL range)</span></div>
+        </div>
+
+        <h4 class="mr-subhead">Quests, Scripts &amp; Scenes</h4>
+        <div class="mr-table-wrap">
+          <table class="mr-table">
+            <thead><tr><th>Quest / Scene</th><th>Topics</th><th>Lines</th><th>Behavior / Conditions</th></tr></thead>
+            <tbody>
+              <tr><td><code>AruinElowenBanterQuest</code> (Pri 58)<br /><code>AEBanter_Scene_AruinLeads</code><br /><code>AEBanter_Scene_ElowenLeads</code></td><td><code>AEBanter_AL1/2/3</code><br /><code>AEBanter_EL1/2/3</code></td><td>2,299</td><td>Driven by <code>AEBanter_LocationTriggerScript.pex</code> (<code>OnCellLoad</code> + <code>OnLocationChange</code>). Gated on <code>AEBanter_ReunionState == 3</code>. 1,061 unique targets; Say Once enabled.</td></tr>
+              <tr><td><code>AEBanter_Scene_Idle_AruinLeads</code><br /><code>AEBanter_Scene_Idle_ElowenLeads</code></td><td><code>AEBanter_Idle_AL1/2/3</code><br /><code>AEBanter_Idle_EL1/2/3</code></td><td>280</td><td>120 non-repeating exchanges driven by <code>AEBanter_IdleID</code> + swap-remove Papyrus array. Phase 1 gated by context (exterior/night/inn/dungeon).</td></tr>
+              <tr><td><code>AEBanter_ReunionQuest</code> (Pri 65)<br />6 Reunion Scenes + TalkHub</td><td><code>AEBanter_LeadEA_P1..4</code>, <code>CageSpot</code>, <code>RescueReu</code>, <code>LeadAE</code>, <code>CollegeReu</code>, <code>RoadReu</code>, <code>ReunionFollowup</code></td><td>28</td><td>Driven by <code>AEBanter_ReunionTriggerScript.pex</code>. PNAM-layered Romance &gt;= 2 variants on Rescue &amp; College reunions; Stage 20 objective points to <code>ElowenAlias</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="mr-copy-details">
+          <summary>View / Copy Plain-Text Markdown Reference (AruinElowenBanter.esp)</summary>
+          <pre class="mr-pre" id="copyBanterMd"># Elowen &amp; Aruin: Cousin Banter (`AruinElowenBanter.esp`) — Modder Reference
+
+Open Source: *"Take what you need, build something greater."*
+You are free to dissect, expand, translate, or add new location/mod banter scenes on top of `AruinElowenBanter.esp`.
+
+## 1. Plugin &amp; ESL Architecture
+- **Plugin:** `AruinElowenBanter.esp`
+- **Header &amp; Format:** **HEDR `1.71`** ESL-flagged plugin (4,095 extended ESL record cap; requires **Backported Extended ESL Support / BEES** on Skyrim 1.5.97; native on Skyrim 1.6.1130+).
+- **Compacted FormID Range:** `00000032` – `00000A5F` (2,656 total records; **do NOT re-compact** if preserving existing `.fuz` audio—append new records at `0x000A60+`).
+- **Masters:** `Skyrim.esm`, `Update.esm`, `Dawnguard.esm`, `HearthFires.esm`, `Dragonborn.esm`, `ElowenFollower.esp`, `AruinFollower.esp` *(zero edits to either base follower `.esp`)*.
+- **`.fuz` FormID Mask:** `$00000FFF` (ESL 12-bit mask).
+- **Voice Folders (2,607 `.fuz` files total):**
+  - `Sound\Voice\AruinElowenBanter.esp\AruinVoiceType\` (1,314 files)
+  - `Sound\Voice\AruinElowenBanter.esp\ElowenVoiceType\` (1,293 files)
+
+## 2. Quests &amp; Papyrus Scripts
+| Quest EditorID | Priority | Attached Script (on `PlayerAlias`) | Purpose |
+| :--- | ---: | :--- | :--- |
+| `AEBanter_ReunionQuest` | 65 | `AEBanter_ReunionTriggerScript.pex` | Bidirectional reunion discovery (Elowen city rumor -&gt; `AruinRescueQuest` Stage 10; Aruin -&gt; College Stage 20 objective; mid-save road fallback) |
+| `AruinElowenBanterQuest` | 58 | `AEBanter_LocationTriggerScript.pex` | Hooks `OnCellLoad()` + `OnLocationChange()` for 1,061 location scenes; drives 120-exchange non-repeating swap-remove idle grab-bag |
+
+## 3. Global Variables (`AruinElowenBanter.esp`)
+| Global EditorID | Values / Purpose |
+| :--- | :--- |
+| `AEBanter_ReunionState` | `0` = Not reunited · `1` = Elowen gave city rumor lead · `2` = Aruin gave College lead · `3` = Reunited (gates all location &amp; idle banter) |
+| `AEBanter_IdleID` | Selected idle exchange index (`1`–`120`) written by `AEBanter_LocationTriggerScript` before starting an idle scene |
+
+## 4. Scene &amp; Topic Map (10 Scenes · 34 Topics · 2,607 Voiced Responses)
+### Location Banter (2,299 lines across 1,061 unique targets; Say Once per location)
+- **`AEBanter_Scene_AruinLeads`** -&gt; `AEBanter_AL1` (593 Aruin) -&gt; `AEBanter_AL2` (593 Elowen) -&gt; `AEBanter_AL3` (92 Aruin)
+- **`AEBanter_Scene_ElowenLeads`** -&gt; `AEBanter_EL1` (468 Elowen) -&gt; `AEBanter_EL2` (468 Aruin) -&gt; `AEBanter_EL3` (85 Elowen)
+- *PNAM Priority Order:* `INTERIOR_CELL` (`GetInCell`) -&gt; `MONUMENT_LANDMARK` -&gt; `CITY_TOWN` -&gt; `DUNGEON_CAMP` / `LOCATION_OTHER` -&gt; `HOLD` -&gt; Fallbacks.
+
+### Normal Idle Grab-Bag (120 exchanges / 280 lines; non-repeating swap-remove array)
+- **`AEBanter_Scene_Idle_AruinLeads`** -&gt; `AEBanter_Idle_AL1` (60) -&gt; `AEBanter_Idle_AL2` (60) -&gt; `AEBanter_Idle_AL3` (27)
+- **`AEBanter_Scene_Idle_ElowenLeads`** -&gt; `AEBanter_Idle_EL1` (60) -&gt; `AEBanter_Idle_EL2` (60) -&gt; `AEBanter_Idle_EL3` (13)
+- *Context Gating (Phase 1 only):* `EXTERIOR_ONLY`, `NIGHT_EXTERIOR`, `INN_ONLY`, `DUNGEON_ONLY`.
+
+### Reunion Quest (7 beats · 28 voiced responses; 14 Elowen / 14 Aruin)
+- **`AEBanter_Scene_ElowenCityLead`** -&gt; `AEBanter_LeadEA_P1..P4` (4 Elowen lines; triggers in `LocTypeCity` at `ElowenAffinity &gt;= 10`)
+- **`AEBanter_Scene_CageSpot`** -&gt; `AEBanter_CageSpot_P1..P2` (2 Elowen lines inside `AruinSlaverHideout`)
+- **`AEBanter_Scene_RescueReunion`** -&gt; `AEBanter_RescueReu_P1..P4` (4 phases; PNAM-layered `ElowenRomanceStage &gt;= 2` variants on P2 &amp; P4)
+- **`AEBanter_Scene_AruinLead`** -&gt; `AEBanter_LeadAE_P1..P4` (4 Aruin lines; sets Stage 20 objective to `ElowenAlias`)
+- **`AEBanter_Scene_CollegeReunion`** -&gt; `AEBanter_CollegeReu_P1..P4` (4 phases; PNAM-layered `AruinRomanceStage &gt;= 2` variants on P2 &amp; P4)
+- **`AEBanter_Scene_RoadReunion`** -&gt; `AEBanter_RoadReu_P1..P3` (3 lines; mid-save fallback when both followers are already active)
+- **`AEBanter_ReunionFollowup`** (TalkHub branch) -&gt; 1 Elowen line + 1 two-response Aruin check-in (`00000A5F_1` &amp; `_2`), gated on both `ElowenFollowState == 1` and `AruinFollowState == 1`.
+
+## 5. Key xEdit &amp; Engine Rules for Patching/Remixing
+1. **`.fuz` Filename Truncation Rule:** Truncate ONLY when `len(QuestID) + len(TopicID) &gt; 25` -&gt; `Quest[:10]_Topic[:15]_FORMID_RespNum.fuz`. When `&lt;= 25`, keep the full prefix. Mask FormID with `$00000FFF` (ESL) or `$00FFFFFF` (non-ESL).
+2. **Skyrim SE `PNAM` Head Rule:** Always write an explicit `PNAM = 00000000` subrecord on the logical head INFO of every multi-INFO topic (missing `PNAM` on an appended INFO causes Skyrim SE to push it to the bottom).
+3. **xEdit `.pas` `SCEN` Dialogue Action Path:** In SSEEdit 4.1.5+, scene topic links live at `Dialogue\DATA` (not bare `DATA`), and written FormIDs in `CTDA` / `PNAM` must be converted via `LoadOrderFormIDtoFileFormID()` so master indices never swap.
+4. **Always Regenerate `.seq`:** After adding or editing Start Game Enabled quests or dialogue topics, run SSEEdit **Other -&gt; Create SEQ File** and include `Seq\AruinElowenBanter.seq`.</pre>
+        </details>
+      </article>
+
+      <!-- PANEL 4: SHARED AUDIO, FUZ & XEDIT RULES -->
+      <article class="mr-panel" id="res-shared" data-mod="shared">
+        <div class="mr-panel-head">
+          <div>
+            <div class="eyebrow">Pipeline &amp; Engine Standards</div>
+            <h3>Shared Audio, .fuz &amp; xEdit Rules</h3>
+            <p class="mr-panel-sub">Quick technical gotchas if you're generating matching voice lines, adding new dialogue topics, or building ESL add-ons.</p>
+          </div>
+          <div class="mr-panel-actions">
+            <button type="button" class="mr-action-btn" data-copy-target="copySharedCheat">Copy Cheat Sheet</button>
+          </div>
+        </div>
+
+        <div class="mr-table-wrap">
+          <table class="mr-table">
+            <thead><tr><th>Topic</th><th>Rule / Best Practice</th></tr></thead>
+            <tbody>
+              <tr><td><strong>`.fuz` Naming &amp; Truncation</strong></td><td>Only truncate when <code>len(QuestID) + len(TopicID) &gt; 25</code> (<code>Quest[:10]_Topic[:15]_FORMID_N.fuz</code>). Keep the full prefix when <code>&lt;= 25</code>. Use <code>$00000FFF</code> FormID mask for ESL plugins and <code>$00FFFFFF</code> for standard ESPs.</td></tr>
+              <tr><td><strong>Audio &amp; Lip-Sync Spec</strong></td><td>ElevenLabs <code>eleven_v4_turbo</code> @ <code>pcm_24000</code> &rarr; master to <code>-19.5 dBFS</code> active RMS / <code>-3.5 dBFS</code> ceiling / <code>-2.5 dB</code> high-shelf @ <code>5.5 kHz</code> &rarr; <code>xwmaencode.exe -b 48000</code>. Resample to 16-bit 16 kHz mono WAV (with <code>[tags]</code> stripped) for <code>LipGenerator.exe</code>, then pack FUZE v1.</td></tr>
+              <tr><td><strong>Skyrim SE `PNAM` Heads</strong></td><td>Always write an explicit <code>PNAM = 00000000</code> subrecord on the logical head INFO of every multi-INFO topic, and set <code>Random End = 1</code> on the last INFO of each conditioned priority tier so higher tiers never bleed downward.</td></tr>
+              <tr><td><strong>ESL Plugin Detection (SKSE)</strong></td><td><code>Game.GetModByName()</code> always returns <code>255</code> for ESL plugins in <code>FE</code> slots—always check both <code>Game.GetModByName(name) != 255</code> and <code>Game.GetLightModByName(name) &gt;= 0 &amp;&amp; != 65535</code>.</td></tr>
+              <tr><td><strong>Do Not Re-Compact Banter</strong></td><td><code>AruinElowenBanter.esp</code> has locked `.fuz` FormIDs across <code>00000032</code>–<code>00000A5F</code>. Append any new records at <code>0x000A60+</code> and regenerate <code>.seq</code> via SSEEdit <em>Other &rarr; Create SEQ File</em>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="mr-copy-details">
+          <summary>View / Copy Shared Technical Cheat Sheet</summary>
+          <pre class="mr-pre" id="copySharedCheat"># Hafest-Works Shared Skyrim SE Modding Cheat Sheet
+- FUZ naming: truncate ONLY if len(QuestID) + len(TopicID) &gt; 25 -&gt; Quest[:10]_Topic[:15]_FORMID_N.fuz
+- FUZ FormID mask: $00000FFF (ESL: AruinElowenBanter.esp) | $00FFFFFF (ESP: ElowenFollower.esp, AruinFollower.esp)
+- Audio mastering: pcm_24000 -&gt; -2.5 dB shelf @ 5.5 kHz, -19.5 dBFS active RMS, -3.5 dBFS soft-knee ceiling -&gt; xwmaencode -b 48000
+- Lip-sync: 16-bit 16 kHz mono WAV + strip [tags] + normalize em-dashes to " - " -&gt; LipGenerator.exe (cwd=LIPGEN_DIR, single-threaded lock)
+- Skyrim SE PNAM head: always write explicit PNAM = 00000000 on logical head INFO + Random End = 1 per tier
+- SKSE ESL check: (Game.GetModByName(p) != 255) || (Game.GetLightModByName(p) &gt;= 0 &amp;&amp; Game.GetLightModByName(p) != 65535)
+- SSEEdit .pas SCEN topic path: Dialogue\DATA (translate all FormIDs via LoadOrderFormIDtoFileFormID)</pre>
+        </details>
+      </article>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
     <!-- Creator Toolkit Cards -->
-    <section aria-label="Creator Toolkit and Resources">
+    <section aria-label="Creator Toolkit and Starting Points">
       <div class="requests-header">
         <div>
           <h2>Creator Toolkit &amp; Starting Points</h2>
-          <p class="requests-sub">Everything you need to generate matching dialogue, inspect the archives, or ship your own patches.</p>
+          <p class="requests-sub">Quick links for voice matching, archive inspection, and publishing your own open-source patches.</p>
         </div>
         <span class="sync-badge">No DM Required</span>
       </div>
@@ -73,12 +501,12 @@
             <span class="toolkit-tag">Voice Synthesis</span>
             <h3>ElevenLabs "Elowen" Voice</h3>
             <p>
-              The character shares her exact name with the public <strong>Elowen</strong> voice model on ElevenLabs. Look it up directly to generate seamless new quest lines, follower commentary, or custom patches without voice-mismatch.
+              Elowen shares her exact name with the public <strong>Elowen</strong> voice model on ElevenLabs (<code>3bMMFnv44fDwVPsFtKwZ</code>). Look it up directly to generate matching quest lines or custom patches.
             </p>
           </div>
           <div class="toolkit-meta">
             <span class="plugin-code">Voice: Elowen</span>
-            <button type="button" class="copy-btn" style="opacity:1;" data-copy="Elowen">Copy Name</button>
+            <button type="button" class="copy-btn" style="opacity:1;" data-copy="3bMMFnv44fDwVPsFtKwZ">Copy Voice ID</button>
           </div>
         </article>
 
@@ -87,12 +515,12 @@
             <span class="toolkit-tag">Framework &amp; Pipeline</span>
             <h3>DBReV &amp; SPVS Architecture</h3>
             <p>
-              Built on top of the <strong>Dragonborn Voice Over / DBReV</strong> and <strong>Smart Player Voice System (SPVS)</strong> ecosystems. Unpack the <code>.bsa</code> archives to inspect folder structures, Lip-Sync <code>.fuz</code> pairs, and xEdit patch records.
+              Built on top of the <strong>Dragonborn Voice Over / DBReV</strong> and <strong>Smart Player Voice System (SPVS)</strong> ecosystems. Unpack the <code>.bsa</code> archives to inspect folder structures, `.fuz` pairs, and xEdit records.
             </p>
           </div>
           <div class="toolkit-meta">
             <span class="plugin-code">.fuz / .bsa</span>
-            <a class="mod-link" href="index.html">Browse 440+ Plugins</a>
+            <a class="mod-link" href="voicepack.html">Browse 440+ Plugins</a>
           </div>
         </article>
 
@@ -101,7 +529,7 @@
             <span class="toolkit-tag">Nexus Mods</span>
             <h3>Open Patches &amp; Derivatives</h3>
             <p>
-              Want to port Elowen to another follower framework, create a standalone quest expansion, or host your own patch collection on Nexus? Upload freely and link back if you'd like to share what you built.
+              Want to port Elowen or Aruin to another framework, write a new quest expansion, or host your own patch collection on Nexus? Upload freely and link back if you'd like to share what you built.
             </p>
           </div>
           <div class="toolkit-meta">
@@ -136,22 +564,22 @@
           <tbody>
             <tr>
               <td><span class="plugin-code">Voiced .fuz / .wav Files</span></td>
-              <td class="mod-name">120,000+ generated dialogue &amp; lip-sync files across vanilla and modded plugins</td>
+              <td class="mod-name">125,000+ generated dialogue &amp; lip-sync files across voicepacks, followers, and Cousin Banter</td>
               <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
             </tr>
             <tr>
               <td><span class="plugin-code">Custom Scripts &amp; Configs</span></td>
-              <td class="mod-name">Papyrus controllers, FOMOD XML installers, and custom voice-type registrations</td>
+              <td class="mod-name">Papyrus controllers, FOMOD XML installers, MCM Helper configs, and custom voice-type registrations</td>
               <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
             </tr>
             <tr>
               <td><span class="plugin-code">Patches &amp; ESP/ESL Files</span></td>
-              <td class="mod-name">Dialogue routing patches and follower integrations created for Elowen</td>
+              <td class="mod-name">Dialogue routing patches, follower plugins, and cross-follower banter add-ons</td>
               <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
             </tr>
             <tr>
-              <td><span class="plugin-code">Third-Party Frameworks</span></td>
-              <td class="mod-name">DBReV Pack Maker, SPVS, High Poly Head, HDT-SMP, and upstream mod assets</td>
+              <td><span class="plugin-code">Third-Party Assets</span></td>
+              <td class="mod-name">KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV &amp; SPVS</td>
               <td class="col-link"><span class="perm-badge-credit">Original Author Rules</span></td>
             </tr>
           </tbody>
@@ -161,27 +589,12 @@
 
     <footer>
       <a class="top-btn" href="#top">↑ Back to Top</a>
-      <div>Elowen Dragonborn Voicepack · Open Source Community Project</div>
+      <div>Hafest-Works · Open Source Modder Resources</div>
     </footer>
   </div>
 
   <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
 
-<script>
-  document.querySelectorAll('[data-copy]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const text = btn.getAttribute('data-copy');
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = 'Copied!';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.classList.remove('copied');
-        }, 1500);
-      });
-    });
-  });
-</script>
+<script src="js/resources.js"></script>
 </body>
 </html>

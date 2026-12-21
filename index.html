@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Elowen Voicepack — Covered Mods Directory</title>
+<title>Hafest-Works — Elowen, Aruin &amp; Skyrim SE Mod Hub</title>
+<meta name="description" content="Explore all four Skyrim Special Edition mods by Hafest-Works: Elowen Voicepack (125k+ lines), Elowen the Lilmothiit, Aruin the Lilmothiit, and the Elowen &amp; Aruin Cousin Banter Patch — plus open-source Modder Resources." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/landing.css" />
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -15,12 +17,16 @@
 
   <div class="container">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="index.html">Mod Coverage</a>
-      <a class="nav-link" href="updates.html">Elowen Updates</a>
-      <a class="nav-link" href="community.html">Community Project</a>
-      <a class="nav-link" href="follower.html">Elowen Follower</a>
+      <a class="nav-link active" href="index.html">Home</a>
+      <a class="nav-link" href="voicepack.html">Voicepack</a>
+      <a class="nav-link" href="follower.html">Elowen</a>
+      <a class="nav-link" href="aruin.html">Aruin</a>
+      <a class="nav-link" href="banter.html">Cousin Banter</a>
+      <a class="nav-link" href="updates.html">Updates</a>
+      <a class="nav-link" href="community.html">Modder Resources</a>
     </nav>
-        <div class="top-bar" aria-label="ElevenLabs Voice Credits and Support">
+
+    <div class="top-bar" aria-label="Hafest-Works Support">
       <div class="credit-tracker">
         <div class="credit-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -31,30 +37,23 @@
         </div>
         <div class="credit-info">
           <div class="credit-header">
-            <span class="credit-title">ElevenLabs Voice Credits</span>
-            <span class="credit-numbers" id="creditNumbers">Loading...</span>
-          </div>
-          <div class="credit-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="creditBarTrack">
-            <div class="credit-bar-fill" id="creditBarFill"></div>
+            <span class="credit-title">Hafest-Works · Skyrim SE Hub</span>
+            <span class="credit-numbers">4 Open-Source Projects</span>
           </div>
           <div class="credit-meta-row">
-            <div class="credit-meta" id="creditMeta">Helps fund new voiced mod lines for Elowen</div>
-            <div class="reset-timer" id="resetTimer" title="Monthly credit reset on the 1st of each month (00:00 UTC)">
-              <span class="reset-timer-dot" aria-hidden="true"></span>
-              <span id="resetTimerText">Resets in --d --h --m --s</span>
-            </div>
+            <div class="credit-meta">Public betas, voicepack coverage, updates, and modder resources</div>
           </div>
         </div>
       </div>
 
       <div class="donate-actions">
-        <a class="donate-btn" id="paypalDonateBtn" href="https://www.paypal.com/donate/?hosted_button_id=B4MXQ6BTLYYMU" target="_blank" rel="noopener noreferrer">
+        <a class="donate-btn" href="https://www.paypal.com/donate/?hosted_button_id=B4MXQ6BTLYYMU" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
           </svg>
           Donate via PayPal
         </a>
-        <a class="donate-btn kofi-btn" id="kofiDonateBtn" href="https://ko-fi.com/hafestworks" target="_blank" rel="noopener noreferrer">
+        <a class="donate-btn kofi-btn" href="https://ko-fi.com/hafestworks" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
           </svg>
@@ -63,205 +62,149 @@
       </div>
     </div>
 
-<div class="hero-stage">
-      <img class="chibi-sprite chibi-glass" src="images/chibi/chibi-glass.png" alt="Elowen polishing the window" title="Polishing the Sovngarde glass!" />
-      <header class="hero">
-      
-      <div class="hero-art-wrap">
-        <img class="hero-art" src="images/art/hero-banner.jpg" alt="Elowen standing beneath the auroras of Sovngarde" />
-        <div class="hero-gradient"></div>
-      </div>
-      <div class="hero-content">
-        <div class="hero-title-group">
-          <div class="eyebrow">Skyrim Dragonborn Voicepack · 125k+ Lines</div>
-          <h1>Elowen Mod Coverage</h1>
-          <p class="hero-sub">Search any mod title or plugin filename below to check whether Elowen's voicepack covers its dialogue.</p>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-pill">
-            <span class="stat-num" id="totalCount">440</span>
-            <span class="stat-label">Plugins</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-num" id="linkedCount">136</span>
-            <span class="stat-label">Direct Links</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-num" id="voicedLinesCount">125,991</span>
-            <span class="stat-label">Voiced Lines</span>
-          </div>
-        </div>
-      </div>
+    <header class="hub-header">
+      <div class="hub-eyebrow">The Elder Scrolls V: Skyrim Special Edition</div>
+      <h1 class="hub-title">Choose Your Adventure</h1>
+      <p class="hub-sub">Four connected projects built for Skyrim SE—pick a tile below for beta downloads, dialogue previews, test commands, or mod coverage.</p>
     </header>
+
+    <div class="hub-grid-toolbar">
+      <span class="hub-grid-hint">Select any mod tile to open its dedicated page</span>
+      <button type="button" class="hub-motion-btn" id="hubMotionToggle" aria-pressed="false">⏸ Pause Tile Animations</button>
     </div>
 
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <section class="poll-section" id="featuredPoll" aria-label="Featured AIO Modlist Poll">
-      <div class="poll-header">
-        <div>
-          <div class="eyebrow poll-eyebrow">Community Poll</div>
-          <h2>What Modlist Should the Next AIO Cover?</h2>
-          <p class="poll-sub">Cast your vote below to decide which Skyrim modlist Elowen's next All-In-One bundle targets.</p>
+    <!-- 4 SEPARATED SQUARE VIDEO TILES -->
+    <main class="hub-tiles-grid" aria-label="Hafest-Works Mods">
+      <!-- Tile 1: Elowen Voicepack -->
+      <a class="hub-tile" href="voicepack.html">
+        <div class="hub-tile-media" aria-hidden="true">
+          <img class="hub-tile-poster" src="images/art/hero-banner.jpg" alt="" />
+          <video class="hub-tile-video" autoplay loop muted playsinline preload="metadata" poster="images/art/hero-banner.jpg">
+            <source src="videos/tile-voicepack.webm" type="video/webm" />
+            <source src="videos/tile-voicepack.mp4" type="video/mp4" />
+          </video>
         </div>
-        <span class="sync-badge poll-badge">1 Vote per IP · StrawPoll</span>
-      </div>
-
-      <div class="poll-embed-frame">
-        <iframe src="https://strawpoll.com/r/W78v8cPz?embed=1&amp;transparent=1" title="What Modlist should the next AIO cover?" width="100%" height="640" style="border:0;max-width:100%;border-radius:8px;display:block;" loading="lazy" allow="clipboard-write"></iframe>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <section class="control-panel" aria-label="Search and filter covered mods">
-      <img class="chibi-sprite chibi-sweep" src="images/chibi/chibi-sweep.png" alt="Elowen sweeping dust" title="Sweeping away dust & old entries!" />
-      <div class="control-top">
-        <div class="portrait-frame" id="portraitFrame">
-          <img src="images/art/elowen-portrait.jpg" alt="Elowen inspecting an ancient parchment scroll" onerror="document.getElementById('portraitFrame').classList.add('hidden')" />
+        <div class="hub-tile-scrim" aria-hidden="true"></div>
+        <div class="hub-tile-top">
+          <span class="hub-tile-badge">DBReV · SPVS</span>
+          <span class="hub-tile-pill">125k+ Lines</span>
         </div>
-        <div class="search-area">
-          <div class="search-row">
-            <div class="search-input-wrap">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input id="searchInput" type="search" placeholder="Search mod name, plugin (.esp / .esm), or Nexus ID..." autocomplete="off" />
-              <button class="clear-btn" id="clearBtn" title="Clear search" aria-label="Clear search">✕</button>
-            </div>
-            <button class="toggle-pill" id="linksOnlyBtn" type="button" aria-pressed="false">
-              <span class="toggle-dot"></span>
-              Direct links only
-            </button>
-          </div>
-          <div class="az-bar" id="azBar" aria-label="Filter by starting letter"></div>
+        <div class="hub-tile-content">
+          <div class="hub-tile-kicker">Player Voicepack &amp; Directory</div>
+          <h2 class="hub-tile-title">Elowen Voicepack</h2>
+          <p class="hub-tile-desc">Search 440+ covered Skyrim mods, vote on the next AIO modlist, request new plugins, or drop your plugins.txt.</p>
+          <span class="hub-tile-cta">Browse Mod Coverage →</span>
         </div>
-      </div>
-    </section>
+      </a>
 
-    <div class="results-meta">
-      <div id="resultsSummary">Showing <strong>440</strong> of <strong>440</strong> covered plugins</div>
-      <div>Hover any plugin to copy its filename</div>
-    </div>
+      <!-- Tile 2: Elowen Follower -->
+      <a class="hub-tile" href="follower.html">
+        <div class="hub-tile-media" aria-hidden="true">
+          <img class="hub-tile-poster" src="images/art/elowen-follower-header.jpg" alt="" />
+          <video class="hub-tile-video" autoplay loop muted playsinline preload="metadata" poster="images/art/elowen-follower-header.jpg">
+            <source src="videos/tile-elowen.webm" type="video/webm" />
+            <source src="videos/tile-elowen.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hub-tile-scrim" aria-hidden="true"></div>
+        <div class="hub-tile-top">
+          <span class="hub-tile-badge">v1.5.1 Public Beta</span>
+          <span class="hub-tile-pill">2,400+ Lines</span>
+        </div>
+        <div class="hub-tile-content">
+          <div class="hub-tile-kicker">Standalone Custom Follower</div>
+          <h2 class="hub-tile-title">Elowen the Lilmothiit</h2>
+          <p class="hub-tile-desc">Custom-voiced follower with an animated fox tail, 22-quest commentary, full Romance &amp; Marriage arc, and optional SexLab &amp; dungeon add-ons.</p>
+          <span class="hub-tile-cta">Explore Elowen →</span>
+        </div>
+      </a>
 
-    <div class="table-stage">
-      <img class="chibi-sprite chibi-link" src="images/chibi/chibi-link.png" alt="Elowen fixing links" title="Tightening up the mod links!" />
-      <img class="chibi-sprite chibi-gears" src="images/chibi/chibi-gears.png" alt="Elowen tuning the gears" title="Tuning the voicepack gears!" />
-      <main class="table-card">
-      <table>
-        <thead>
-          <tr>
-            <th class="col-plugin">Plugin Name</th>
-            <th class="col-name">Actual Mod Name</th>
-            <th class="col-link">Mod Page</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-      <div class="empty-state" id="emptyState" style="display:none;">
-        <h3>No Matching Plugins Found</h3>
-        <p>Try a shorter keyword, a partial .esp filename, or reset the A–Z letter filter.</p>
-      </div>
+      <!-- Tile 3: Aruin Follower -->
+      <a class="hub-tile" href="aruin.html">
+        <div class="hub-tile-media" aria-hidden="true">
+          <img class="hub-tile-poster" src="images/art/aruin-follower-header.jpg" onerror="this.onerror=null;this.src='images/art/hero-banner.jpg';" alt="" />
+          <video class="hub-tile-video" autoplay loop muted playsinline preload="metadata" poster="images/art/aruin-follower-header.jpg">
+            <source src="videos/tile-aruin.webm" type="video/webm" />
+            <source src="videos/tile-aruin.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hub-tile-scrim" aria-hidden="true"></div>
+        <div class="hub-tile-top">
+          <span class="hub-tile-badge">v1.0 Public Beta</span>
+          <span class="hub-tile-pill">480+ Lines</span>
+        </div>
+        <div class="hub-tile-content">
+          <div class="hub-tile-kicker">Standalone Custom Follower</div>
+          <h2 class="hub-tile-title">Aruin the Lilmothiit</h2>
+          <p class="hub-tile-desc">Warm, grounded newcomer to Skyrim with a rescue quest near Windhelm, Main Quest &amp; Civil War commentary, and a full Romance &amp; Marriage arc.</p>
+          <span class="hub-tile-cta">Explore Aruin →</span>
+        </div>
+      </a>
+
+      <!-- Tile 4: Cousin Banter Patch -->
+      <a class="hub-tile" href="banter.html">
+        <div class="hub-tile-media" aria-hidden="true">
+          <img class="hub-tile-poster" src="images/art/banter-header.jpg" onerror="this.onerror=null;this.src='images/art/hero-banner.jpg';" alt="" />
+          <video class="hub-tile-video" autoplay loop muted playsinline preload="metadata" poster="images/art/banter-header.jpg">
+            <source src="videos/tile-banter.webm" type="video/webm" />
+            <source src="videos/tile-banter.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hub-tile-scrim" aria-hidden="true"></div>
+        <div class="hub-tile-top">
+          <span class="hub-tile-badge hub-tile-badge-teal">ESL Crossover Patch</span>
+          <span class="hub-tile-pill">2,607 Lines</span>
+        </div>
+        <div class="hub-tile-content">
+          <div class="hub-tile-kicker">Elowen &amp; Aruin Add-On</div>
+          <h2 class="hub-tile-title">Cousin Banter Patch</h2>
+          <p class="hub-tile-desc">Reunite the cousins after a century apart with a 3-path voiced reunion quest, 1,061 location exchanges, and 120 party-of-three road chats.</p>
+          <span class="hub-tile-cta">Explore Cousin Banter →</span>
+        </div>
+      </a>
     </main>
-    </div>
 
-    
-    <div class="nordic-divider" aria-hidden="true"><div class="nordic-diamond"></div></div>
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <section class="requests-section" id="modRequests" aria-label="Mod Requests and Voting">
-      <img class="chibi-sprite chibi-vacuum" src="images/chibi/chibi-vacuum.png" alt="Elowen vacuuming bugs" title="Vacuuming up stray bugs!" />
-      <div class="requests-header">
+    <!-- QUICK ACCESS STRIP -->
+    <section class="hub-quick-strip" aria-label="Additional Hub Pages">
+      <a class="hub-quick-card" href="updates.html">
         <div>
-          <h2>Mod Requests &amp; Community Voting</h2>
-          <p class="requests-sub">Request a Skyrim mod to be voiced next or upvote existing requests. Both a <strong>Mod Name</strong> and a valid <strong>Mod Page Link</strong> are required.</p>
+          <span class="hub-quick-kicker">Devlog &amp; Media</span>
+          <h3>Updates &amp; Previews</h3>
+          <p>Latest beta announcements, work-in-progress clips, screenshots, and release notes.</p>
         </div>
-        <span class="sync-badge" id="requestModeBadge">Community Queue</span>
-      </div>
+        <span class="hub-quick-arrow">Open Updates →</span>
+      </a>
 
-      <form class="request-form" id="modRequestForm" novalidate>
-        <div class="field-wrap">
-          <label for="reqModName">Mod Name *</label>
-          <input type="text" id="reqModName" name="modName" placeholder="e.g. Vigilant SE" maxlength="120" required />
+      <a class="hub-quick-card" href="community.html">
+        <div>
+          <span class="hub-quick-kicker">Open Source · Reference Docs</span>
+          <h3>Modder Resources</h3>
+          <p>Copy-pasteable globals, FormIDs, ModEvents, Papyrus APIs, and downloadable reference docs for Elowen, Aruin &amp; Banter.</p>
         </div>
-        <div class="field-wrap">
-          <label for="reqModUrl">Mod Page Link (URL) *</label>
-          <input type="url" id="reqModUrl" name="modUrl" placeholder="https://www.nexusmods.com/skyrimspecialedition/mods/..." required />
-        </div>
-        <button type="submit" class="submit-req-btn">Submit Request</button>
-      </form>
-      <div class="form-feedback" id="requestFeedback" role="status" aria-live="polite"></div>
+        <span class="hub-quick-arrow">Open Modder Resources →</span>
+      </a>
 
-      <div class="requests-list" id="requestsList"></div>
+      <a class="hub-quick-card" href="https://www.nexusmods.com/profile/hafest/mods" target="_blank" rel="noopener noreferrer">
+        <div>
+          <span class="hub-quick-kicker">Final Releases</span>
+          <h3>Nexus Mods Profile</h3>
+          <p>Browse published Nexus Mods releases once public betas wrap up and go live.</p>
+        </div>
+        <span class="hub-quick-arrow">Visit Nexus Mods ↗</span>
+      </a>
     </section>
 
-    <section class="changelog-section" id="recentModsSection" aria-label="Recently Added Mods">
-      <div class="requests-header">
-        <div>
-          <h2>Recently Added Mods</h2>
-          <p class="requests-sub">The last 10 mods added to Elowen's voicepack, synced live with the spreadsheet.</p>
-        </div>
-        <span class="sync-badge" id="changelogBadge">Live Sync</span>
-      </div>
-
-      <div class="changelog-list" id="changelogList">
-        <div class="empty-state" style="padding:24px 12px;">
-          <p>Loading recently added mods...</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="plugins-section" id="pluginsUploadSection" aria-label="Upload plugins.txt">
-      <div class="requests-header">
-        <div>
-          <h2>Upload plugins.txt</h2>
-          <p class="requests-sub">Attach your name and upload your raw <strong>plugins.txt</strong> file directly.</p>
-        </div>
-        <span class="sync-badge" id="pluginsUploadBadge">Private Drop</span>
-      </div>
-
-      <form class="plugin-upload-form" id="pluginUploadForm" novalidate>
-        <div class="field-wrap">
-          <label for="uploaderName">Your Name *</label>
-          <input type="text" id="uploaderName" name="uploaderName" placeholder="e.g. ElowenFan" maxlength="100" required />
-        </div>
-
-        <div class="field-wrap">
-          <label for="pluginsFileInput">plugins.txt File *</label>
-          <label class="file-drop-card" id="pluginsFileDropZone" for="pluginsFileInput">
-            <span class="file-drop-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-            </span>
-            <span class="file-drop-text">
-              <span class="file-drop-title" id="pluginsFileLabel">Choose or drag plugins.txt</span>
-              <span class="file-drop-hint" id="pluginsFileMeta">Raw .txt only · unparsed</span>
-            </span>
-          </label>
-          <input type="file" id="pluginsFileInput" name="pluginsFile" class="file-input-hidden" accept=".txt,text/plain" required />
-        </div>
-
-        <button type="submit" class="submit-req-btn">Upload File</button>
-      </form>
-
-      <div class="form-feedback" id="pluginUploadFeedback" role="status" aria-live="polite"></div>
-
-    </section>
-
-
-<footer>
+    <footer>
       <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
       <a class="top-btn" href="#top">↑ Back to Top</a>
-      <div>Elowen Dragonborn Voicepack · Mod Coverage Directory</div>
+      <div>Hafest-Works · Open Source Skyrim SE Mods</div>
     </footer>
   </div>
 
   <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
 
-<script src="js/mods-data.js"></script>
-<script src="js/app.js"></script>
-<script src="https://strawpoll.com/embed.js" async></script>
+<script src="js/landing.js"></script>
 </body>
 </html>

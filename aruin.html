@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aruin the Lilmothiit — Standalone Skyrim SE Follower</title>
+<meta name="description" content="Download Aruin the Lilmothiit v1.0 Public Beta for Skyrim Special Edition — custom-voiced standalone follower with a rescue quest, 480+ voiced lines, 4-stage Romance &amp; Marriage arc, optional SexLab support, and optional Cousin Banter with Elowen." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/follower.css" />
+</head>
+<body id="top">
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <div class="container">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="voicepack.html">Voicepack</a>
+      <a class="nav-link" href="follower.html">Elowen</a>
+      <a class="nav-link active" href="aruin.html">Aruin</a>
+      <a class="nav-link" href="banter.html">Cousin Banter</a>
+      <a class="nav-link" href="updates.html">Updates</a>
+      <a class="nav-link" href="community.html">Modder Resources</a>
+    </nav>
+
+    <div class="top-bar" aria-label="Support Aruin">
+      <div class="credit-tracker">
+        <div class="credit-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+        </div>
+        <div class="credit-info">
+          <div class="credit-header">
+            <span class="credit-title">Aruin the Lilmothiit</span>
+            <span class="credit-numbers">v1.0 Public Beta · FOMOD</span>
+          </div>
+          <div class="credit-meta-row">
+            <div class="credit-meta">Custom-voiced Skyrim SE follower by Hafest · Beta hosted on Google Drive before Nexus Mods</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="donate-actions">
+        <a class="donate-btn" href="https://www.paypal.com/donate/?hosted_button_id=B4MXQ6BTLYYMU" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+          </svg>
+          Donate via PayPal
+        </a>
+        <a class="donate-btn kofi-btn" href="https://ko-fi.com/hafestworks" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
+          </svg>
+          Support on Ko-fi
+        </a>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="ef-card ef-page-hero" aria-label="Aruin the Lilmothiit Hero">
+      <div class="ef-banner">
+        <!-- Drop Aruin's 1280x720 header into images/art/aruin-follower-header.jpg -->
+        <img src="images/art/aruin-follower-header.jpg" onerror="this.onerror=null;this.src='images/art/hero-banner.jpg';" alt="Aruin the Lilmothiit — Custom-Voiced Follower" />
+        <span class="ef-badge">v1.0 Public Beta · FOMOD</span>
+      </div>
+
+      <div class="ef-body">
+        <div class="ef-header-row">
+          <div>
+            <div class="eyebrow ef-eyebrow">The Elder Scrolls V: Skyrim Special Edition</div>
+            <h1>Aruin the Lilmothiit</h1>
+            <p class="ef-subtitle">A warm, grounded, custom-voiced standalone follower new to Skyrim. Track down a slaver hideout near Windhelm to rescue him—then travel together with 480+ voiced lines, Main Quest &amp; Civil War commentary, a full 4-stage Romance &amp; Marriage arc, and optional SexLab support.</p>
+          </div>
+          <div class="ef-actions">
+            <!-- REPLACE href BELOW WITH YOUR ARUIN GOOGLE DRIVE SHARE LINK -->
+            <a class="ef-download-btn" href="#installGuide" data-track-download>
+              <span>Download Beta via Google Drive</span>
+              <span class="ef-meta">Aruin_Follower_v1.0_FOMOD.zip</span>
+            </a>
+            <a class="ef-secondary-btn" href="#betaConsole">Quick Test Commands ↓</a>
+          </div>
+        </div>
+
+        <div class="ef-stats-row">
+          <div class="ef-stat">
+            <span class="ef-stat-val">480+</span>
+            <span class="ef-stat-lbl">Custom Voiced Lines</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">4-Stage</span>
+            <span class="ef-stat-lbl">Romance &amp; Marriage</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">22</span>
+            <span class="ef-stat-lbl">Covered Quests</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">Optional</span>
+            <span class="ef-stat-lbl">SexLab &amp; MCM Menu</span>
+          </div>
+          <div class="ef-stat ef-stat-highlight">
+            <span class="ef-stat-val" data-download-count>Beta</span>
+            <span class="ef-stat-lbl">Pre-Nexus Build</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- COUSIN BANTER PATCH EXTRAS CALLOUT -->
+    <section class="ef-panel-card ef-banter-callout" id="banterExtras" aria-label="Extras with the Cousin Banter Patch">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Optional Crossover Add-On</div>
+          <h2>Traveling with Elowen Too? Get the Cousin Banter Patch</h2>
+          <p class="ef-copy">Aruin is 100% standalone on his own—no other follower mods required. Add his elder cousin <a class="ef-inline-link" href="follower.html">Elowen</a> plus the optional <a class="ef-inline-link" href="banter.html">Cousin Banter Patch</a> and Aruin unlocks a massive set of extras:</p>
+        </div>
+        <a class="ef-download-btn ef-download-sm" href="banter.html">
+          <span>Explore Cousin Banter →</span>
+        </a>
+      </div>
+
+      <div class="ef-banter-extras-grid">
+        <div class="ef-extra-tile">
+          <h3>College Reunion Lead</h3>
+          <p>Rescue Aruin first and he'll mention travelers talking about a silver-haired, fox-tailed elf up at the College of Winterhold—giving you a quest marker to bring him to the Arcanaeum.</p>
+        </div>
+        <div class="ef-extra-tile">
+          <h3>Voiced Cousin Reunions</h3>
+          <p>Watch Aruin and Elowen reunite after nearly a hundred years apart—at the slaver hideout, at the College, or on the road—with special dialogue if you're romancing Aruin.</p>
+        </div>
+        <div class="ef-extra-tile">
+          <h3>2,600+ Back-and-Forth Lines</h3>
+          <p>Unlocks over 2,600 voiced lines between the two cousins across 1,061 Skyrim &amp; Solstheim locations plus 120 road, tavern, and dungeon chats built for a party of three.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- BETA TESTING CONSOLE COMMANDS DROPDOWN -->
+    <section class="ef-panel-card" id="betaConsole" aria-label="Beta Testing Console Commands">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Optional Beta Helper</div>
+          <h2>Quick Test &amp; Debug Console Commands</h2>
+          <p class="ef-copy">Testing Aruin's beta before the Nexus release? Open the dropdown below to jump straight to his rescue, romance stages, heat cycle, or chatter settings.</p>
+        </div>
+        <span class="sync-badge">v1.0 Beta Helper</span>
+      </div>
+
+      <details class="ef-beta-dropdown">
+        <summary>
+          <div class="ef-beta-summary-text">
+            <span class="ef-beta-summary-title">Console Commands for Testing (Click to Expand)</span>
+            <span class="ef-beta-summary-sub">Check follower state, raise friendship, skip to any romance stage, trigger his heat cycle, or refresh an upgraded save.</span>
+          </div>
+          <span class="ef-beta-chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+
+        <div class="ef-beta-body">
+          <div class="ef-beta-callout">
+            <strong>Quick tip:</strong> Open the Skyrim console with <code>~</code> (US) or <code>^</code> (German).
+            After changing a romance stage or finishing a big conversation (confessing, proposing, or vows), <strong>close Aruin's dialogue and talk to him again</strong> so the new lines appear right away.
+          </div>
+
+          <div class="ef-cmd-group">
+            <div class="ef-cmd-group-title">1. Rescue Quest &amp; Follower Status</div>
+            <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">getglobalvalue AruinFollowState</div>
+                <div class="ef-cmd-desc">Checks Aruin's current status: <strong>0</strong> = Dismissed (heads to Candlehearth Hall), <strong>1</strong> = Following, <strong>2</strong> = Waiting.</div>
+                <button type="button" class="ef-copy-btn" data-copy="getglobalvalue AruinFollowState">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">setstage AruinRescueQuest 40</div>
+                <div class="ef-cmd-desc">Completes Aruin's rescue quest immediately if you want to skip the slaver hideout during a quick test run.</div>
+                <button type="button" class="ef-copy-btn" data-copy="setstage AruinRescueQuest 40">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ef-cmd-group">
+            <div class="ef-cmd-group-title">2. Friendship &amp; Starting Romance</div>
+            <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set AruinAffinity to 55</div>
+                <div class="ef-cmd-desc">Raises Aruin's friendship past the Confidant/Spark threshold (<strong>20</strong> = Friend, <strong>50</strong> = Confidant &amp; Spark, <strong>70</strong> = Courting, <strong>85</strong> = Engaged, <strong>95</strong> = Married).</div>
+                <button type="button" class="ef-copy-btn" data-copy="set AruinAffinity to 55">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">getglobalvalue AruinAffinity</div>
+                <div class="ef-cmd-desc">Shows Aruin's current friendship score (0–100 scale).</div>
+                <button type="button" class="ef-copy-btn" data-copy="getglobalvalue AruinAffinity">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ef-cmd-group">
+            <div class="ef-cmd-group-title">3. Jump to Any Romance Stage</div>
+            <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">getglobalvalue AruinRomanceStage</div>
+                <div class="ef-cmd-desc">Checks your current romance stage: <strong>0</strong> = Friends, <strong>1</strong> = Spark, <strong>2</strong> = Courting, <strong>3</strong> = Engaged, <strong>4</strong> = Married.</div>
+                <button type="button" class="ef-copy-btn" data-copy="getglobalvalue AruinRomanceStage">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set AruinRomanceStage to 1</div>
+                <div class="ef-cmd-desc">Sets Aruin to <strong>Stage 1 (Spark)</strong> right away. Change <code>1</code> to <code>2</code>, <code>3</code>, or <code>4</code> to test later romance lines and caring check-ins.</div>
+                <button type="button" class="ef-copy-btn" data-copy="set AruinRomanceStage to 1">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set AruinRomanceLockedOut to 0</div>
+                <div class="ef-cmd-desc">Re-opens Aruin's romance path if you previously turned him down.</div>
+                <button type="button" class="ef-copy-btn" data-copy="set AruinRomanceLockedOut to 0">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ef-cmd-group">
+            <div class="ef-cmd-group-title">4. Heat Cycle &amp; Intimate Scenes (Engaged / Married)</div>
+            <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set AruinHeatActive to 1</div>
+                <div class="ef-cmd-desc">Starts Aruin's heat cycle right away (requires <strong>Stage 3 or 4</strong> and Affinity <strong>85+</strong>). Uses SexLab if installed, or Fade-to-Black otherwise.</div>
+                <button type="button" class="ef-copy-btn" data-copy="set AruinHeatActive to 1">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set AruinHeatForceFTB to 1</div>
+                <div class="ef-cmd-desc">Prefer Fade-to-Black even with the SexLab add-on installed? Set to <strong>1</strong> (or back to <strong>0</strong> for SexLab).</div>
+                <button type="button" class="ef-copy-btn" data-copy="set AruinHeatForceFTB to 1">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ef-cmd-group">
+            <div class="ef-cmd-group-title">5. Chatter Balance &amp; Refreshing a Save</div>
+            <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set AruinLocChance to 50</div>
+                <div class="ef-cmd-desc">Adjusts Aruin's solo city &amp; interior commentary chance (<code>0</code>–<code>100</code>). Also adjustable anytime in MCM Helper.</div>
+                <button type="button" class="ef-copy-btn" data-copy="set AruinLocChance to 50">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">stopquest AruinRomanceQuest</div>
+                <div class="ef-cmd-desc">Run this, then <code>startquest AruinRomanceQuest</code> below if you update Aruin mid-save and want his romance/heat tracker refreshed.</div>
+                <button type="button" class="ef-copy-btn" data-copy="stopquest AruinRomanceQuest">Copy</button>
+              </div>
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">startquest AruinRomanceQuest</div>
+                <div class="ef-cmd-desc">Restarts Aruin's romance &amp; heat cycle controller cleanly on your active save.</div>
+                <button type="button" class="ef-copy-btn" data-copy="startquest AruinRomanceQuest">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="ef-walkthrough-sub">
+            <summary>Quick 2-Minute Beta Walkthrough</summary>
+            <ol>
+              <li><strong>Find &amp; Rescue Aruin:</strong> Check the campfire note outside Windhelm (or bring Elowen + the Banter Patch into any walled city!) to start his rescue, clear the slaver hideout, and invite him along.</li>
+              <li><strong>Friendship &amp; Lore:</strong> Run <code>set AruinAffinity to 55</code> and open <em>"Let's talk."</em> to unlock his campfire and family conversations.</li>
+              <li><strong>Romance &amp; Vows:</strong> Talk to Aruin to spark romance, then advance through Courting, Engagement (<code>set AruinAffinity to 95</code> for quick testing), and his private marriage vows.</li>
+              <li><strong>Heat Cycle:</strong> Once Engaged or Married, run <code>set AruinHeatActive to 1</code> and talk to him to test the Fade-to-Black or optional SexLab scene.</li>
+            </ol>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- INTERACTIVE TALK HUB PREVIEW -->
+    <section class="ef-panel-card ef-talk-hub" id="talkHub" aria-label="Interactive Talk Hub Preview">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Dialogue Preview</div>
+          <h2>Aruin's Talk Hub</h2>
+          <p class="ef-copy">Click any prompt below to get a feel for Aruin's warm, grounded personality as you explore Skyrim together.</p>
+        </div>
+        <span class="sync-badge">Fully Voiced · Lip-Synced</span>
+      </div>
+
+      <div class="ef-talk-layout">
+        <div class="ef-talk-topics" role="tablist" aria-label="Dialogue topics">
+          <button type="button" class="ef-topic-btn active" role="tab" aria-selected="true" data-topic="rescue">
+            <span class="ef-topic-tag">Backstory</span>
+            "You really took on those slavers by yourself?"
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="checkin">
+            <span class="ef-topic-tag">Friendship</span>
+            "Just checking in — how are you holding up?"
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="campfire">
+            <span class="ef-topic-tag">Roots &amp; Lore</span>
+            "Tell me about your family and the Lilmothiit."
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="family">
+            <span class="ef-topic-tag">Confidant</span>
+            "You mentioned your family's custom..."
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="skyrim">
+            <span class="ef-topic-tag">Newcomer</span>
+            "What do you think of Skyrim so far?"
+          </button>
+          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="quest">
+            <span class="ef-topic-tag">Quest Commentary</span>
+            "Any thoughts on what we're dealing with?"
+          </button>
+        </div>
+
+        <div class="ef-talk-stage" aria-live="polite">
+          <div class="ef-speaker-row">
+            <span class="ef-speaker-name">Aruin</span>
+            <span class="ef-speaker-meta" id="talkMeta">Backstory · The Rescue</span>
+          </div>
+          <blockquote class="ef-dialogue-quote" id="talkQuote">
+            "Those children didn't deserve to end up in iron chains. Holding the slavers off long enough for them to slip away was the only choice worth making—even if it landed me in that cage until you showed up."
+          </blockquote>
+          <p class="ef-dialogue-note" id="talkNote">
+            Available right after you free Aruin from the slaver hideout near Windhelm and invite him along.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- FILTERABLE QUEST COVERAGE (22 QUESTS: 14 MQ + 8 CIVIL WAR) -->
+    <section class="ef-panel-card ef-quests-section" id="questCoverage" aria-label="Filterable Quest Coverage">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Reactive Commentary</div>
+          <h2>Quest Coverage <span class="ef-count-pill" id="questVisibleCount">22 Quests</span></h2>
+          <p class="ef-copy">Aruin reacts naturally while each quest is active and after it's finished—with follow-up chats whenever he speaks up.</p>
+        </div>
+
+        <div class="ef-filter-bar" role="group" aria-label="Filter quests by questline">
+          <button type="button" class="ef-filter-btn active" data-filter="all">All (22)</button>
+          <button type="button" class="ef-filter-btn" data-filter="mq">Main Quest (14)</button>
+          <button type="button" class="ef-filter-btn" data-filter="cw">Civil War (8)</button>
+        </div>
+      </div>
+
+      <div class="ef-quest-grid" id="questGrid">
+        <!-- Main Quest (14) -->
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ103</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Bleak Falls Barrow</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ104</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Dragon Rising</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ105</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Way of the Voice</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ105Ustengrav</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Horn of Jurgen Windcaller</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ106</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">A Blade in the Dark</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ201</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Diplomatic Immunity</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ202</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">A Cornered Rat</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ203</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Alduin's Wall</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ204</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Throat of the World</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ205</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Elder Knowledge</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ206</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Alduin's Bane</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ301</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Fallen</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ305</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Dragonslayer</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQPaarthurnax</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Paarthurnax</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+
+        <!-- Civil War (8) -->
+        <div class="ef-quest-item" data-cat="cw"><div class="ef-quest-top"><span class="ef-quest-code">CW01A</span><span class="ef-quest-cat ef-cat-cw">Civil War</span></div><div class="ef-quest-title">Joining the Legion</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="cw"><div class="ef-quest-top"><span class="ef-quest-code">CW01B</span><span class="ef-quest-cat ef-cat-cw">Civil War</span></div><div class="ef-quest-title">Joining the Stormcloaks</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="cw"><div class="ef-quest-top"><span class="ef-quest-code">CW02A</span><span class="ef-quest-cat ef-cat-cw">Civil War</span></div><div class="ef-quest-title">The Jagged Crown (Imperial)</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="cw"><div class="ef-quest-top"><span class="ef-quest-code">CW02B</span><span class="ef-quest-cat ef-cat-cw">Civil War</span></div><div class="ef-quest-title">The Jagged Crown (Stormcloak)</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="cw"><div class="ef-quest-top"><span class="ef-quest-code">CW03</span><span class="ef-quest-cat ef-cat-cw">Civil War</span></div><div class="ef-quest-title">Message to Whiterun</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="cw"><div class="ef-quest-top"><span class="ef-quest-code">CWSiege</span><span class="ef-quest-cat ef-cat-cw">Civil War</span></div><div class="ef-quest-title">Battle for Whiterun</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="cw"><div class="ef-quest-top"><span class="ef-quest-code">CWObj</span><span class="ef-quest-cat ef-cat-cw">Civil War</span></div><div class="ef-quest-title">Hold Campaigns</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="cw"><div class="ef-quest-top"><span class="ef-quest-code">CWFinale</span><span class="ef-quest-cat ef-cat-cw">Civil War</span></div><div class="ef-quest-title">Battle for Windhelm / Solitude</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- FEATURES + OPTIONAL ADD-ONS -->
+    <section class="ef-section-grid" aria-label="Core Features and Optional Addons">
+      <article class="ef-panel-card">
+        <div class="eyebrow ef-eyebrow">What's Included</div>
+        <h2>Follower Features</h2>
+        <ul class="ef-list">
+          <li><strong>480+ Custom Voiced Lines:</strong> Full lip-sync across his rescue quest, city &amp; interior reactions, radiant/combat chatter, 22 quests, and romance-aware caring check-ins.</li>
+          <li><strong>Rescue Quest &amp; Home Base:</strong> Free Aruin from a slaver hideout near Windhelm to recruit him; when dismissed, he rests at Windhelm's Candlehearth Hall (or any home you assign).</li>
+          <li><strong>Romance, Marriage &amp; Heat Cycle:</strong> Grow from friends to courting, engagement, and marriage with private voiced vows, caring post-combat lines, and a Stage 3+ Heat Cycle.</li>
+          <li><strong>Handy Follower Commands:</strong> Summon Aruin with a lesser power, let him relax and sandbox, or set any spot as his new home.</li>
+          <li><strong>Optional MCM Menu:</strong> Works with MCM Helper out of the box if you want sliders for his chatter and settings—no requirement if you don't use it.</li>
+        </ul>
+      </article>
+
+      <article class="ef-panel-card">
+        <div class="eyebrow ef-eyebrow">Included in the Installer</div>
+        <h2>Optional Add-Ons</h2>
+        <p class="ef-copy">Aruin's installer keeps everything clean and lets you pick what fits your load order:</p>
+        <ul class="ef-list">
+          <li><strong>Fade-to-Black (Built-In):</strong> Works completely standalone with zero extra mods required.</li>
+          <li><strong>SexLab Integration (Optional):</strong> Auto-detects SexLab in the installer and connects Aruin's Stage 3+ intimate scenes cleanly without touching the main plugin.</li>
+          <li><strong>Cousin Banter Patch (Separate Download):</strong> Pair Aruin with <a class="ef-inline-link" href="follower.html">Elowen</a> for a voiced reunion quest and 2,600+ banter lines on the <a class="ef-inline-link" href="banter.html">Cousin Banter tab</a>.</li>
+        </ul>
+        <p class="ef-note">Aruin has no fox tail by lore—his family adopted the custom of hiding their tails generations ago, so he does not need HDT-SMP or any tail physics mod.</p>
+      </article>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- CREDITS & ASSETS USED (ARUIN-SPECIFIC) -->
+    <section class="ef-panel-card" id="credits" aria-label="Aruin Credits and Assets Used">
+      <div class="eyebrow ef-eyebrow">Credits &amp; Thanks</div>
+      <h2>Assets Used for Aruin</h2>
+      <p class="ef-copy">Huge thanks to the mod authors whose assets and tools helped shape Aruin (everything he needs for his look is bundled right inside the mod):</p>
+
+      <div class="ef-credits-grid">
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">High Poly Head</span>
+            <span class="ef-credit-tag">Head Mesh</span>
+          </div>
+          <span class="ef-credit-author">by KouLeifoh</span>
+          <p class="ef-credit-desc">High Poly Head mesh and bundled <code>.tri</code> morphs for Aruin's face—no separate High Poly Head install needed.</p>
+        </article>
+
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">KS Hairdos SSE</span>
+            <span class="ef-credit-tag">Hair</span>
+          </div>
+          <span class="ef-credit-author">by Kalilies &amp; Stealthic</span>
+          <p class="ef-credit-desc">Hair meshes and textures used for Aruin's hairstyle.</p>
+        </article>
+
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">The Eyes of Beauty</span>
+            <span class="ef-credit-tag">Eyes</span>
+          </div>
+          <span class="ef-credit-author">by Gabriel Mailhot</span>
+          <p class="ef-credit-desc">Custom eye textures bundled for Aruin.</p>
+        </article>
+
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">RaceMenu</span>
+            <span class="ef-credit-tag">Sculpting</span>
+          </div>
+          <span class="ef-credit-author">by Expired</span>
+          <p class="ef-credit-desc">Used for face sculpting, neck-seam polish, and custom head mesh export.</p>
+        </article>
+
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">SKSE64, SexLab &amp; MCM Helper</span>
+            <span class="ef-credit-tag ef-credit-tag-opt">Optional</span>
+          </div>
+          <span class="ef-credit-author">Community Framework Authors</span>
+          <p class="ef-credit-desc">Optional support for the SexLab intimate scene add-on and in-game settings menu.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- INSTALLATION GUIDE -->
+    <section class="ef-panel-card ef-install-card" id="installGuide" aria-label="Installation Guide">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Google Drive Beta Hosting</div>
+          <h2>How to Install</h2>
+        </div>
+        <!-- REPLACE href BELOW WITH YOUR ARUIN GOOGLE DRIVE SHARE LINK -->
+        <a class="ef-download-btn ef-download-sm" href="#installGuide" data-track-download>
+          <span>Download v1.0 Beta</span>
+        </a>
+      </div>
+
+      <ol class="ef-steps">
+        <li>Download <code>Aruin_Follower_v1.0_FOMOD.zip</code> from Google Drive once the beta link is live.</li>
+        <li>Open <strong>Mod Organizer 2</strong> (<em>Install a new mod from an archive</em>) or <strong>Vortex</strong> (<em>Install From File</em>) and pick the ZIP file.</li>
+        <li>In the installer window, choose between <strong>Fade-to-Black</strong> or <strong>SexLab Integration</strong> and click <strong>Install</strong>.</li>
+        <li>Enable Aruin in your mod manager and launch Skyrim SE. Look for the campfire note outside <strong>Windhelm</strong> to start his rescue—or bring <a class="ef-inline-link" href="follower.html">Elowen</a> with the <a class="ef-inline-link" href="banter.html">Cousin Banter Patch</a> into any walled city to hear about him naturally!</li>
+      </ol>
+      <p class="ef-note"><strong>Open Source:</strong> Released under <em>"opensource, take what you need, build something greater!"</em> — feel free to learn from, patch, or build on top of it. Need FormIDs, globals, or script hooks? Check <a class="ef-inline-link" href="community.html#res-aruin">Aruin's Modder Reference</a> or <a class="ef-inline-link" href="docs/AruinFollower_Modder_Reference.md" download>download the .md doc</a>.</p>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- BETA FEEDBACK / COMMENTS SECTION -->
+    <section class="ef-panel-card ef-comments-section" id="followerComments" aria-label="Community Comments">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Beta Feedback</div>
+          <h2>Comments &amp; Bug Reports <span class="ef-count-pill" id="efCommentsCount">Beta Hub</span></h2>
+          <p class="ef-copy">Testing Aruin v1.0 before the Nexus release? Share your impressions, favorite moments, or any bugs you spot.</p>
+        </div>
+        <span class="sync-badge">Public Beta</span>
+      </div>
+
+      <form class="ef-comment-form" id="efCommentForm" novalidate>
+        <div class="ef-comment-form-row">
+          <div class="ef-field">
+            <label for="efCommentName">Your Name *</label>
+            <input type="text" id="efCommentName" name="name" placeholder="e.g. Dragonborn" maxlength="60" required />
+          </div>
+          <div class="ef-field">
+            <label for="efCommentTag">Category</label>
+            <select id="efCommentTag" name="tag">
+              <option value="Aruin v1.0 Beta">Aruin v1.0 Beta</option>
+              <option value="Rescue Quest Feedback">Rescue Quest Feedback</option>
+              <option value="Romance / Marriage Feedback">Romance / Marriage Feedback</option>
+              <option value="Cousin Banter Feedback">Cousin Banter Feedback</option>
+              <option value="Bug Report">Bug Report</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ef-hp" aria-hidden="true">
+          <label for="efCommentWebsite">Website</label>
+          <input type="text" id="efCommentWebsite" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="ef-field">
+          <label for="efCommentText">Comment *</label>
+          <textarea id="efCommentText" name="comment" rows="4" maxlength="1500" placeholder="Leave a comment, share a favorite line, or report an issue..." required></textarea>
+        </div>
+
+        <div class="ef-comment-actions">
+          <button type="submit" class="ef-download-btn ef-download-sm" id="efCommentSubmit">Post Comment</button>
+          <div class="ef-feedback" id="efCommentFeedback" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <div class="ef-comments-list" id="efCommentsList">
+        <div class="ef-comments-empty">Loading comments...</div>
+      </div>
+    </section>
+
+    <footer>
+      <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
+      <a class="top-btn" href="#top">↑ Back to Top</a>
+      <div>
+        Aruin the Lilmothiit · Hafest-Works ·
+        <a class="ef-inline-link" href="banter.html">Cousin Banter Patch</a>
+      </div>
+    </footer>
+  </div>
+
+  <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
+
+<script src="js/aruin.js"></script>
+</body>
+</html>

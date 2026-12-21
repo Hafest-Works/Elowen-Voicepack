@@ -4,184 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Elowen the Lilmothiit — Standalone Skyrim SE Follower</title>
-<meta name="description" content="Download Elowen the Lilmothiit v1.5.1 Public Beta for Skyrim Special Edition — custom-voiced follower with a full Romance & Marriage questline, optional SexLab support, 22-quest commentary, and optional modded dungeon patches." />
+<meta name="description" content="Download Elowen the Lilmothiit v1.5.1 Public Beta for Skyrim Special Edition — custom-voiced follower with an animated fox tail, full Romance &amp; Marriage arc, optional SexLab support, 22-quest commentary, and optional Cousin Banter with Aruin." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
 <link rel="stylesheet" href="css/follower.css" />
-<style>
-  /* Scoped styles for Beta Testing Console Commands Dropdown */
-  .ef-beta-dropdown {
-    margin-top: 1rem;
-    border: 1px solid rgba(212, 175, 106, 0.35);
-    border-radius: 12px;
-    background: rgba(11, 14, 19, 0.55);
-    overflow: hidden;
-  }
-  .ef-beta-dropdown > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 1.1rem 1.3rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    background: linear-gradient(90deg, rgba(212, 175, 106, 0.14), rgba(20, 26, 36, 0.45));
-    user-select: none;
-    transition: background 0.2s ease;
-  }
-  .ef-beta-dropdown > summary::-webkit-details-marker {
-    display: none;
-  }
-  .ef-beta-dropdown > summary:hover {
-    background: linear-gradient(90deg, rgba(212, 175, 106, 0.22), rgba(28, 36, 50, 0.6));
-  }
-  .ef-beta-summary-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-  .ef-beta-summary-title {
-    font-family: 'Cinzel', serif;
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: #f0d290;
-  }
-  .ef-beta-summary-sub {
-    font-size: 0.86rem;
-    color: rgba(232, 236, 242, 0.72);
-  }
-  .ef-beta-chevron {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 1px solid rgba(212, 175, 106, 0.45);
-    background: rgba(212, 175, 106, 0.12);
-    color: #f0d290;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform 0.25s ease;
-  }
-  .ef-beta-dropdown[open] .ef-beta-chevron {
-    transform: rotate(180deg);
-  }
-  .ef-beta-body {
-    padding: 1.25rem 1.3rem 1.35rem;
-    border-top: 1px solid rgba(212, 175, 106, 0.2);
-  }
-  .ef-beta-callout {
-    background: rgba(124, 179, 217, 0.08);
-    border: 1px solid rgba(124, 179, 217, 0.28);
-    border-left: 3px solid #7cb3d9;
-    border-radius: 8px;
-    padding: 0.85rem 1rem;
-    font-size: 0.88rem;
-    color: rgba(232, 236, 242, 0.88);
-    margin-bottom: 1.2rem;
-  }
-  .ef-cmd-group {
-    margin-bottom: 1.25rem;
-  }
-  .ef-cmd-group:last-of-type {
-    margin-bottom: 0;
-  }
-  .ef-cmd-group-title {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: #d4af6a;
-    margin-bottom: 0.55rem;
-  }
-  .ef-cmd-list {
-    display: grid;
-    gap: 0.6rem;
-  }
-  .ef-cmd-row {
-    display: grid;
-    grid-template-columns: minmax(230px, 1fr) 1.45fr auto;
-    gap: 0.85rem;
-    align-items: center;
-    padding: 0.8rem 0.95rem;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(212, 175, 106, 0.16);
-  }
-  .ef-cmd-code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.82rem;
-    color: #f5dfae;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(212, 175, 106, 0.22);
-    padding: 0.42rem 0.65rem;
-    border-radius: 6px;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-  .ef-cmd-desc {
-    font-size: 0.86rem;
-    color: rgba(232, 236, 242, 0.8);
-    line-height: 1.5;
-  }
-  .ef-cmd-desc strong {
-    color: #ffffff;
-  }
-  .ef-copy-btn {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.4rem 0.75rem;
-    border-radius: 6px;
-    border: 1px solid rgba(212, 175, 106, 0.4);
-    background: rgba(212, 175, 106, 0.12);
-    color: #f0d290;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  }
-  .ef-copy-btn:hover {
-    background: rgba(212, 175, 106, 0.24);
-  }
-  .ef-copy-btn.copied {
-    background: rgba(92, 201, 138, 0.18);
-    border-color: rgba(92, 201, 138, 0.6);
-    color: #6ee09e;
-  }
-  .ef-walkthrough-sub {
-    margin-top: 1.15rem;
-    border: 1px solid rgba(212, 175, 106, 0.2);
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.02);
-  }
-  .ef-walkthrough-sub > summary {
-    cursor: pointer;
-    padding: 0.8rem 1rem;
-    font-weight: 600;
-    font-size: 0.88rem;
-    color: #f0d290;
-    user-select: none;
-  }
-  .ef-walkthrough-sub ol {
-    padding: 0 1.2rem 1rem 2.1rem;
-    font-size: 0.86rem;
-    color: rgba(232, 236, 242, 0.8);
-  }
-  .ef-walkthrough-sub li {
-    margin-bottom: 0.45rem;
-  }
-  @media (max-width: 780px) {
-    .ef-cmd-row {
-      grid-template-columns: 1fr;
-      gap: 0.55rem;
-    }
-    .ef-copy-btn {
-      justify-self: start;
-    }
-  }
-</style>
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -189,10 +17,13 @@
 
   <div class="container">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" href="index.html">Mod Coverage</a>
-      <a class="nav-link" href="updates.html">Elowen Updates</a>
-      <a class="nav-link" href="community.html">Community Project</a>
-      <a class="nav-link active" href="follower.html">Elowen Follower</a>
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="voicepack.html">Voicepack</a>
+      <a class="nav-link active" href="follower.html">Elowen</a>
+      <a class="nav-link" href="aruin.html">Aruin</a>
+      <a class="nav-link" href="banter.html">Cousin Banter</a>
+      <a class="nav-link" href="updates.html">Updates</a>
+      <a class="nav-link" href="community.html">Modder Resources</a>
     </nav>
 
     <div class="top-bar" aria-label="Support Elowen">
@@ -286,22 +117,53 @@
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
+    <!-- COUSIN BANTER PATCH EXTRAS CALLOUT -->
+    <section class="ef-panel-card ef-banter-callout" id="banterExtras" aria-label="Extras with the Cousin Banter Patch">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Optional Crossover Add-On</div>
+          <h2>Traveling with Aruin Too? Get the Cousin Banter Patch</h2>
+          <p class="ef-copy">Elowen works completely standalone, but if you also install her cousin <a class="ef-inline-link" href="aruin.html">Aruin</a> and the lightweight <a class="ef-inline-link" href="banter.html">Cousin Banter Patch</a>, she unlocks a whole extra layer of story and dialogue:</p>
+        </div>
+        <a class="ef-download-btn ef-download-sm" href="banter.html">
+          <span>Explore Cousin Banter →</span>
+        </a>
+      </div>
+
+      <div class="ef-banter-extras-grid">
+        <div class="ef-extra-tile">
+          <h3>Her Own Rescue Lead</h3>
+          <p>Once you're friends with Elowen and walk into any walled city, she overhears guards talking about a missing elf named Aruin and asks you to help save him—leading you straight to his rescue naturally.</p>
+        </div>
+        <div class="ef-extra-tile">
+          <h3>Voiced Cage &amp; Reunion Scenes</h3>
+          <p>Bring Elowen into the slaver hideout and she'll spot Aruin in the cage and share a heartfelt reunion once he's free—including special dialogue if you're already romancing her.</p>
+        </div>
+        <div class="ef-extra-tile">
+          <h3>2,600+ Back-and-Forth Lines</h3>
+          <p>Unlocks playful cousin chatter across 1,061 Skyrim &amp; Solstheim locations plus 120 road, tavern, and dungeon conversations—without replacing any of Elowen's solo lines.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
     <!-- BETA TESTING CONSOLE COMMANDS DROPDOWN -->
     <section class="ef-panel-card" id="betaConsole" aria-label="Beta Testing Console Commands">
       <div class="ef-section-head">
         <div>
           <div class="eyebrow ef-eyebrow">Optional Beta Helper</div>
-          <h2>Quick Test Console Commands</h2>
-          <p class="ef-copy">Want to jump straight into Elowen's romance, marriage, or intimate heat-cycle scenes without waiting in-game? Open the dropdown below for copy-and-paste commands.</p>
+          <h2>Quick Test &amp; Debug Console Commands</h2>
+          <p class="ef-copy">Want to jump straight into Elowen's romance, marriage, or heat-cycle scenes—or tweak her chatter frequency while testing? Open the dropdown below for copy-and-paste commands.</p>
         </div>
-        <span class="sync-badge">v1.5.1 Helper</span>
+        <span class="sync-badge">v1.5.1 Beta Helper</span>
       </div>
 
       <details class="ef-beta-dropdown">
         <summary>
           <div class="ef-beta-summary-text">
             <span class="ef-beta-summary-title">Console Commands for Testing (Click to Expand)</span>
-            <span class="ef-beta-summary-sub">Raise friendship, skip to any romance stage, trigger her heat cycle, or refresh an upgraded save.</span>
+            <span class="ef-beta-summary-sub">Raise friendship, skip to any romance stage, trigger her heat cycle, adjust chatter, or refresh an upgraded save.</span>
           </div>
           <span class="ef-beta-chevron" aria-hidden="true">&#9662;</span>
         </summary>
@@ -366,8 +228,13 @@
           </div>
 
           <div class="ef-cmd-group">
-            <div class="ef-cmd-group-title">4. Refreshing an Upgraded Save</div>
+            <div class="ef-cmd-group-title">4. Chatter Frequency &amp; Refreshing an Upgraded Save</div>
             <div class="ef-cmd-list">
+              <div class="ef-cmd-row">
+                <div class="ef-cmd-code">set ElowenIdleChance to 50</div>
+                <div class="ef-cmd-desc">Adjusts how often Elowen makes solo location/idle comments (<code>0</code>–<code>100</code>). Handy to dial back if you're traveling with both Elowen and Aruin (also available in MCM Helper).</div>
+                <button type="button" class="ef-copy-btn" data-copy="set ElowenIdleChance to 50">Copy</button>
+              </div>
               <div class="ef-cmd-row">
                 <div class="ef-cmd-code">stopquest ElowenRomance</div>
                 <div class="ef-cmd-desc">Run this, then <code>startquest ElowenRomance</code> below if you're updating from an older version on an existing save.</div>
@@ -386,7 +253,7 @@
             <ol>
               <li><strong>Spark:</strong> Run <code>set ElowenAffinity to 40</code> and wait 1 in-game hour (upgrading an older save? Run <code>stopquest ElowenRomance</code> then <code>startquest ElowenRomance</code> first).</li>
               <li><strong>Courting:</strong> Talk to Elowen &rarr; <em>"Can we talk about us?"</em> &rarr; confess your feelings, then close and reopen dialogue.</li>
-              <li><strong>Engaged &amp; Heat Cycle:</strong> Propose under <em>"Can we talk about us?"</em>, close and reopen dialogue, and optionally run <code>set ElowenHeatActive to 1</code> to test her new intimate scene right away.</li>
+              <li><strong>Engaged &amp; Heat Cycle:</strong> Propose under <em>"Can we talk about us?"</em>, close and reopen dialogue, and optionally run <code>set ElowenHeatActive to 1</code> to test her intimate scene right away.</li>
               <li><strong>Married:</strong> Choose <em>"Let's exchange our vows, Elowen."</em> to complete your private ceremony.</li>
             </ol>
           </details>
@@ -470,118 +337,30 @@
 
       <div class="ef-quest-grid" id="questGrid">
         <!-- Main Quest (14) -->
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ103</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">Bleak Falls Barrow</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ104</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">Dragon Rising</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ105</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">The Way of the Voice</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ105Ustengrav</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">The Horn of Jurgen Windcaller</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ106</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">A Blade in the Dark</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ201</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">Diplomatic Immunity</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ202</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">A Cornered Rat</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ203</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">Alduin's Wall</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ204</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">The Throat of the World</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ205</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">Elder Knowledge</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ206</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">Alduin's Bane</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ301</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">The Fallen</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQ305</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">Dragonslayer</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mq">
-          <div class="ef-quest-top"><span class="ef-quest-code">MQPaarthurnax</span><span class="ef-quest-cat">Main Quest</span></div>
-          <div class="ef-quest-title">Paarthurnax</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ103</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Bleak Falls Barrow</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ104</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Dragon Rising</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ105</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Way of the Voice</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ105Ustengrav</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Horn of Jurgen Windcaller</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ106</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">A Blade in the Dark</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ201</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Diplomatic Immunity</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ202</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">A Cornered Rat</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ203</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Alduin's Wall</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ204</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Throat of the World</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ205</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Elder Knowledge</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ206</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Alduin's Bane</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ301</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Fallen</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ305</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Dragonslayer</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQPaarthurnax</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Paarthurnax</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
 
         <!-- College of Winterhold (8) -->
-        <div class="ef-quest-item" data-cat="mg">
-          <div class="ef-quest-top"><span class="ef-quest-code">MG01</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
-          <div class="ef-quest-title">First Lessons</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mg">
-          <div class="ef-quest-top"><span class="ef-quest-code">MG02</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
-          <div class="ef-quest-title">Under Saarthal</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mg">
-          <div class="ef-quest-top"><span class="ef-quest-code">MG03</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
-          <div class="ef-quest-title">Hitting the Books</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mg">
-          <div class="ef-quest-top"><span class="ef-quest-code">MG04</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
-          <div class="ef-quest-title">Good Intentions</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mg">
-          <div class="ef-quest-top"><span class="ef-quest-code">MG05</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
-          <div class="ef-quest-title">Revealing the Unseen</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mg">
-          <div class="ef-quest-top"><span class="ef-quest-code">MG06</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
-          <div class="ef-quest-title">Containment</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mg">
-          <div class="ef-quest-top"><span class="ef-quest-code">MG07</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
-          <div class="ef-quest-title">The Staff of Magnus</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
-        <div class="ef-quest-item" data-cat="mg">
-          <div class="ef-quest-top"><span class="ef-quest-code">MG08</span><span class="ef-quest-cat ef-cat-mg">College</span></div>
-          <div class="ef-quest-title">The Eye of Magnus</div>
-          <div class="ef-quest-tags"><span>Active</span><span>Completed</span></div>
-        </div>
+        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG01</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">First Lessons</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG02</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Under Saarthal</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG03</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Hitting the Books</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG04</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Good Intentions</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG05</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Revealing the Unseen</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG06</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Containment</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG07</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">The Staff of Magnus</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG08</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">The Eye of Magnus</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
       </div>
     </section>
 
@@ -608,8 +387,8 @@
             <span class="ef-stage-num">Stage 02</span>
             <span class="ef-status-pill ef-status-live">Live Now</span>
           </div>
-          <h3>v1.5.1 Public Beta — Romance, Heat Cycle &amp; SexLab Support</h3>
-          <p>Full 4-stage romance and marriage arc (Spark &rarr; Courting &rarr; Engaged &rarr; Married) with custom voiced vows, a new Lilmothiit Heat Cycle with optional SexLab integration (or Fade-to-Black), and cleaner, less repetitive quest commentary.</p>
+          <h3>v1.5.1 Public Beta — Romance, Heat Cycle &amp; Cousin Banter</h3>
+          <p>Full 4-stage romance and marriage arc with private voiced vows, her Lilmothiit Heat Cycle with optional SexLab support (or Fade-to-Black), cleaner quest commentary, and full support for the optional <a class="ef-inline-link" href="banter.html">Cousin Banter Patch</a> with Aruin.</p>
         </article>
 
         <article class="ef-stage-card ef-stage-future">
@@ -617,8 +396,8 @@
             <span class="ef-stage-num">Stage 03</span>
             <span class="ef-status-pill ef-status-plan">Planned</span>
           </div>
-          <h3>Future Updates — More Quests &amp; Settings Menu</h3>
-          <p>Expanding Elowen's commentary across Dawnguard, Dragonborn, guild questlines, and popular quest mods, plus an easy in-game settings menu.</p>
+          <h3>Future Updates — DLC Quests &amp; Expanded Romance Chatter</h3>
+          <p>Expanding Elowen's commentary across Dawnguard, Dragonborn, and guild questlines, plus even more romance-aware idle and post-combat lines.</p>
         </article>
       </div>
     </section>
@@ -634,7 +413,8 @@
           <li><strong>Over 2,400 Custom Voiced Lines:</strong> Full lip-sync, radiant chatter, location comments, and 22-quest reactions right out of the box.</li>
           <li><strong>Romance, Marriage &amp; Heat Cycle:</strong> Grow from friends to courting, engagement, and marriage with private voiced vows and an intimate Heat Cycle once engaged or married.</li>
           <li><strong>Handy Follower Commands:</strong> Summon Elowen to your side, tell her to relax and sandbox, or set any location as her home.</li>
-          <li><strong>Custom Appearance:</strong> High Poly Head, custom ice-blue eyes, and a physics-animated fox tail included.</li>
+          <li><strong>Custom Appearance:</strong> High Poly Head, silver hair, ice-blue eyes, and a physics-animated fox tail included.</li>
+          <li><strong>Optional MCM Menu:</strong> Works with MCM Helper out of the box if you want sliders for her chatter and heat cycle—no requirement if you don't use it.</li>
         </ul>
       </article>
 
@@ -647,9 +427,75 @@
           <li><strong>Hammet's Dungeon Pack 1:</strong> Custom voiced commentary while exploring Hammet's dungeons.</li>
           <li><strong>Maelstrom:</strong> Custom voiced commentary during the Maelstrom quest and dungeon.</li>
           <li><strong>Vominheim:</strong> Custom voiced commentary across the island and dungeons of Vominheim.</li>
+          <li><strong>Cousin Banter Patch (Separate Download):</strong> Pair Elowen with <a class="ef-inline-link" href="aruin.html">Aruin</a> for a voiced reunion quest and 2,600+ banter lines on the <a class="ef-inline-link" href="banter.html">Cousin Banter tab</a>.</li>
         </ul>
         <p class="ef-note">Elowen's core mod always installs automatically—every add-on is completely optional.</p>
       </article>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- CREDITS & ASSETS USED (ELOWEN-SPECIFIC) -->
+    <section class="ef-panel-card" id="credits" aria-label="Elowen Credits and Assets Used">
+      <div class="eyebrow ef-eyebrow">Credits &amp; Thanks</div>
+      <h2>Assets Used for Elowen</h2>
+      <p class="ef-copy">Huge thanks to the talented mod authors whose assets and frameworks help bring Elowen to life:</p>
+
+      <div class="ef-credits-grid">
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">GR Inari EarsTails SMP</span>
+            <span class="ef-credit-tag">Fox Tail</span>
+          </div>
+          <span class="ef-credit-author">GR Inari Tails mod</span>
+          <p class="ef-credit-desc">Elowen's white-tipped fox tail mesh and textures—her signature Lilmothiit feature.</p>
+        </article>
+
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">Faster HDT-SMP (FSMP)</span>
+            <span class="ef-credit-tag">Tail Physics</span>
+          </div>
+          <span class="ef-credit-author">HDT-SMP / FSMP Team</span>
+          <p class="ef-credit-desc">Powers the smooth, natural movement of Elowen's animated fox tail in-game.</p>
+        </article>
+
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">KS Hairdos SSE</span>
+            <span class="ef-credit-tag">Hair</span>
+          </div>
+          <span class="ef-credit-author">by Kalilies &amp; Stealthic</span>
+          <p class="ef-credit-desc">Hair meshes and textures used for Elowen's silver hairstyle.</p>
+        </article>
+
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">High Poly Head</span>
+            <span class="ef-credit-tag">Head Mesh</span>
+          </div>
+          <span class="ef-credit-author">by KouLeifoh</span>
+          <p class="ef-credit-desc">High Poly Head mesh and morphs bundled for Elowen's face.</p>
+        </article>
+
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">RaceMenu</span>
+            <span class="ef-credit-tag">Sculpting</span>
+          </div>
+          <span class="ef-credit-author">by Expired</span>
+          <p class="ef-credit-desc">Used for face sculpting and exporting Elowen's custom head mesh.</p>
+        </article>
+
+        <article class="ef-credit-item">
+          <div class="ef-credit-top">
+            <span class="ef-credit-name">SKSE64, SexLab &amp; MCM Helper</span>
+            <span class="ef-credit-tag ef-credit-tag-opt">Optional</span>
+          </div>
+          <span class="ef-credit-author">Community Framework Authors</span>
+          <p class="ef-credit-desc">Optional support for the SexLab intimate scene add-on and in-game settings menu.</p>
+        </article>
+      </div>
     </section>
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
@@ -658,7 +504,7 @@
     <section class="ef-panel-card ef-install-card" id="installGuide" aria-label="Installation Guide">
       <div class="ef-section-head">
         <div>
-          <div class="eyebrow ef-eyebrow">Google Drive Hosting</div>
+          <div class="eyebrow ef-eyebrow">Google Drive Beta Hosting</div>
           <h2>How to Install</h2>
         </div>
         <a
@@ -678,7 +524,7 @@
         <li>Enable Elowen in your mod manager, launch Skyrim SE, and meet her in the <strong>Arcanaeum at the College of Winterhold</strong>.</li>
         <li><strong>Updating an older save?</strong> Open the console once in-game and run <code>stopquest ElowenRomance</code> followed by <code>startquest ElowenRomance</code> so the new features kick in cleanly.</li>
       </ol>
-      <p class="ef-note"><strong>Open Source:</strong> Released under <em>"opensource, take what you need, build something greater!"</em> — feel free to learn from, patch, or build on top of it.</p>
+      <p class="ef-note"><strong>Open Source:</strong> Released under <em>"opensource, take what you need, build something greater!"</em> — feel free to learn from, patch, or build on top of it. Need FormIDs, globals, or ModEvents? Check <a class="ef-inline-link" href="community.html#res-elowen">Elowen's Modder Reference</a> or <a class="ef-inline-link" href="docs/ElowenFollower_Modder_Reference.md" download>download the .md doc</a>.</p>
     </section>
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
@@ -705,6 +551,7 @@
             <select id="efCommentTag" name="tag">
               <option value="v1.5.1 Public Beta">v1.5.1 Public Beta</option>
               <option value="Romance / Marriage Feedback">Romance / Marriage Feedback</option>
+              <option value="Cousin Banter Feedback">Cousin Banter Feedback</option>
               <option value="Feedback / Suggestion">Feedback / Suggestion</option>
               <option value="Bug Report">Bug Report</option>
               <option value="Addon Patch">Addon Patch</option>
@@ -712,7 +559,6 @@
           </div>
         </div>
 
-        <!-- Hidden honeypot field for spam bots -->
         <div class="ef-hp" aria-hidden="true">
           <label for="efCommentWebsite">Website</label>
           <input type="text" id="efCommentWebsite" name="website" tabindex="-1" autocomplete="off" />
@@ -748,7 +594,6 @@
 
 <script src="js/follower.js"></script>
 <script>
-  // Copy-to-clipboard for Beta Testing console commands
   document.querySelectorAll('.ef-copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cmd = btn.getAttribute('data-copy');

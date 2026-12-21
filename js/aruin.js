@@ -1,0 +1,326 @@
+/**
+ * Aruin the Lilmothiit — Follower Page Interactive Logic
+ * Handles:
+ *  - Interactive Talk Hub Preview
+ *  - Filterable 22-Quest Coverage (Main Quest + Civil War)
+ *  - Copy-to-Clipboard for Beta Test Console Commands
+ *  - Optional Live Download Tracker & Comments (Google Apps Script)
+ */
+(function () {
+  // Optional: Paste a dedicated Google Apps Script Web App URL for Aruin's
+  // own download counter & comments sheet (leave empty to keep Elowen's sheet separate).
+  const APPS_SCRIPT_URL = "";
+  const COOLDOWN_MS = 30000;
+  const DOWNLOAD_STORAGE_KEY = "aruin_v10_dl_tracked";
+
+  // 1. Copy-to-Clipboard for Console Commands
+  document.querySelectorAll(".ef-copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cmd = btn.getAttribute("data-copy");
+      if (!cmd) return;
+      const markCopied = () => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(markCopied).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = cmd;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          markCopied();
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = cmd;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        markCopied();
+      }
+    });
+  });
+
+  // 2. Interactive Talk Hub Preview
+  const talkData = {
+    rescue: {
+      meta: "Backstory · The Rescue",
+      quote:
+        "\"Those children didn't deserve to end up in iron chains. Holding the slavers off long enough for them to slip away was the only choice worth making—even if it landed me in that cage until you showed up.\"",
+      note:
+        "Available right after you free Aruin from the slaver hideout near Windhelm and invite him along.",
+    },
+    checkin: {
+      meta: "Friendship · Caring Check-In",
+      quote:
+        "\"I'm holding up just fine—it's you I'm keeping an eye on. You've been pushing hard since sunrise, so say the word if we should find a warm hearth for the night.\"",
+      note:
+        "Grows warmer and more personal as your friendship rises—and shifts into deeply caring romance lines if you choose to court or marry him.",
+    },
+    campfire: {
+      meta: "Friend Tier · Roots & Memories",
+      quote:
+        "\"Our grandmother used to bake honey-spiced flatbread over an open hearth back in the old enclave. Even two centuries later, a crackling fire still makes me think of home.\"",
+      note:
+        "Unlocks naturally as your friendship deepens, sharing stories about his Lilmothiit heritage and life before Skyrim.",
+    },
+    family: {
+      meta: "Confidant Tier · Family Custom",
+      quote:
+        "\"Our families learned to hide their tails generations ago just to stay safe. I followed the custom out of respect for them—no bitterness, just caution. Still, I've always admired anyone brave enough to live openly.\"",
+      note:
+        "A personal confidant conversation explaining why Aruin has no tail while keeping his gentle, grounded outlook.",
+    },
+    skyrim: {
+      meta: "Newcomer · First Impressions of Skyrim",
+      quote:
+        "\"Everything up here is carved out of cold stone and stubborn pride—freezing mountain passes one hour, roaring tavern hearths the next. I'm still getting used to it, honestly.\"",
+      note:
+        "Unlike Elowen, Aruin is brand-new to Skyrim and reacts to its cities, inns, and ruins with genuine newcomer curiosity.",
+    },
+    quest: {
+      meta: "Quest Commentary · Main Quest & Civil War",
+      quote:
+        "\"Dragons overhead and armies marching along the roads—Skyrim certainly doesn't believe in quiet seasons. Wherever you decide to stand, I'll be right beside you.\"",
+      note:
+        "Reacts naturally across all 22 covered Main Quest and Civil War milestones, with follow-up dialogue whenever he makes a remark.",
+    },
+  };
+
+  const topicBtns = document.querySelectorAll(".ef-topic-btn");
+  const talkMeta = document.getElementById("talkMeta");
+  const talkQuote = document.getElementById("talkQuote");
+  const talkNote = document.getElementById("talkNote");
+
+  topicBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-topic");
+      const entry = talkData[key];
+      if (!entry) return;
+      topicBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      if (talkMeta) talkMeta.textContent = entry.meta;
+      if (talkQuote) talkQuote.textContent = entry.quote;
+      if (talkNote) talkNote.textContent = entry.note;
+    });
+  });
+
+  // 3. Filterable Quest Coverage (22 Quests)
+  const filterBtns = document.querySelectorAll(".ef-filter-btn");
+  const questItems = document.querySelectorAll(".ef-quest-item");
+  const countPill = document.getElementById("questVisibleCount");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      let visible = 0;
+      questItems.forEach((item) => {
+        const match = filter === "all" || item.getAttribute("data-cat") === filter;
+        item.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      if (countPill) {
+        countPill.textContent = visible + (visible === 1 ? " Quest" : " Quests");
+      }
+    });
+  });
+
+  // 4. Optional Download Tracker & Comments (Google Apps Script)
+  const downloadCountEls = document.querySelectorAll("[data-download-count]");
+  const downloadLinks = document.querySelectorAll("[data-track-download]");
+  const commentsListEl = document.getElementById("efCommentsList");
+  const commentsCountEl = document.getElementById("efCommentsCount");
+  const commentForm = document.getElementById("efCommentForm");
+  const commentFeedback = document.getElementById("efCommentFeedback");
+  const commentSubmitBtn = document.getElementById("efCommentSubmit");
+
+  let currentDownloads = null;
+
+  function updateDownloadDisplay(count) {
+    currentDownloads = Number(count);
+    downloadCountEls.forEach((el) => {
+      el.textContent =
+        typeof currentDownloads === "number" && !Number.isNaN(currentDownloads)
+          ? currentDownloads.toLocaleString("en-US")
+          : "--";
+    });
+  }
+
+  function setFeedback(msg, type) {
+    if (!commentFeedback) return;
+    commentFeedback.textContent = msg;
+    commentFeedback.className = "ef-feedback" + (type ? " ef-feedback-" + type : "");
+  }
+
+  function renderComments(comments) {
+    if (!commentsListEl) return;
+    commentsListEl.innerHTML = "";
+    const len = Array.isArray(comments) ? comments.length : 0;
+    if (commentsCountEl) {
+      commentsCountEl.textContent = len + (len === 1 ? " Comment" : " Comments");
+    }
+    if (len === 0) {
+      const empty = document.createElement("div");
+      empty.className = "ef-comments-empty";
+      empty.textContent = "No beta comments yet. Be the first to share feedback on Aruin v1.0!";
+      commentsListEl.appendChild(empty);
+      return;
+    }
+    comments.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "ef-comment-card";
+      const head = document.createElement("div");
+      head.className = "ef-comment-head";
+      const authorWrap = document.createElement("div");
+      authorWrap.className = "ef-comment-author-wrap";
+      const author = document.createElement("span");
+      author.className = "ef-comment-author";
+      author.textContent = item.name || "Anonymous";
+      const tag = document.createElement("span");
+      tag.className = "ef-comment-tag";
+      tag.textContent = item.tag || "Aruin v1.0 Beta";
+      authorWrap.appendChild(author);
+      authorWrap.appendChild(tag);
+      const dateEl = document.createElement("time");
+      dateEl.className = "ef-comment-date";
+      if (item.timestamp) {
+        const d = new Date(item.timestamp);
+        dateEl.textContent = Number.isNaN(d.getTime())
+          ? String(item.timestamp)
+          : d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      }
+      head.appendChild(authorWrap);
+      head.appendChild(dateEl);
+      const body = document.createElement("p");
+      body.className = "ef-comment-body";
+      body.textContent = item.comment || "";
+      card.appendChild(head);
+      card.appendChild(body);
+      commentsListEl.appendChild(card);
+    });
+  }
+
+  async function loadLiveData() {
+    if (!APPS_SCRIPT_URL) {
+      downloadCountEls.forEach((el) => (el.textContent = "Beta"));
+      if (commentsCountEl) commentsCountEl.textContent = "Beta Hub";
+      if (commentsListEl) {
+        commentsListEl.innerHTML =
+          '<div class="ef-comments-empty">Beta comments for Aruin will appear here once connected in <code>js/aruin.js</code>. In the meantime, feel free to leave notes on the <a class="ef-inline-link" href="follower.html#followerComments">Elowen feedback board</a>!</div>';
+      }
+      return;
+    }
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, { method: "GET", cache: "no-store" });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Failed to load data.");
+      updateDownloadDisplay(data.downloads);
+      renderComments(data.comments || []);
+    } catch (_) {
+      if (commentsListEl) {
+        commentsListEl.innerHTML =
+          '<div class="ef-comments-empty">Could not load comments right now. Please try refreshing the page.</div>';
+      }
+    }
+  }
+
+  downloadLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        if (sessionStorage.getItem(DOWNLOAD_STORAGE_KEY) === "1") return;
+        sessionStorage.setItem(DOWNLOAD_STORAGE_KEY, "1");
+      } catch (_) {}
+      if (typeof currentDownloads === "number") updateDownloadDisplay(currentDownloads + 1);
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "download" }),
+        keepalive: true,
+      })
+        .then((r) => r.json())
+        .then((data) => {
+          if (data && data.ok && typeof data.downloads === "number") {
+            updateDownloadDisplay(data.downloads);
+          }
+        })
+        .catch(() => {});
+    });
+  });
+
+  if (commentForm) {
+    commentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!APPS_SCRIPT_URL) {
+        setFeedback("Connect Aruin's Apps Script URL in js/aruin.js to enable direct posting here.", "error");
+        return;
+      }
+      const lastPost = Number(localStorage.getItem("aruin_last_comment_ts") || 0);
+      if (Date.now() - lastPost < COOLDOWN_MS) {
+        setFeedback("Please wait a few seconds before posting another comment.", "error");
+        return;
+      }
+      const name = (document.getElementById("efCommentName")?.value || "").trim();
+      const tag = (document.getElementById("efCommentTag")?.value || "Aruin v1.0 Beta").trim();
+      const comment = (document.getElementById("efCommentText")?.value || "").trim();
+      const website = (document.getElementById("efCommentWebsite")?.value || "").trim();
+      if (name.length < 2) {
+        setFeedback("Please enter your name (at least 2 characters).", "error");
+        return;
+      }
+      if (comment.length < 3) {
+        setFeedback("Please write a comment before submitting.", "error");
+        return;
+      }
+      if (commentSubmitBtn) {
+        commentSubmitBtn.disabled = true;
+        commentSubmitBtn.textContent = "Posting...";
+      }
+      setFeedback("", "");
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "comment", name, tag, comment, website }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Could not post comment.");
+        try {
+          localStorage.setItem("aruin_last_comment_ts", String(Date.now()));
+        } catch (_) {}
+        commentForm.reset();
+        setFeedback(
+          data.approved
+            ? "Thanks! Your comment has been posted."
+            : "Thanks! Your comment was submitted and is awaiting approval.",
+          "success"
+        );
+        if (data.approved) await loadLiveData();
+      } catch (err) {
+        setFeedback(err.message || "Error posting comment. Please try again.", "error");
+      } finally {
+        if (commentSubmitBtn) {
+          commentSubmitBtn.disabled = false;
+          commentSubmitBtn.textContent = "Post Comment";
+        }
+      }
+    });
+  }
+
+  loadLiveData();
+})();
