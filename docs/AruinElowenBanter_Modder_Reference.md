@@ -16,7 +16,7 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 ## 2. Quests & Papyrus Scripts
 | Quest EditorID | Priority | Attached Script (on `PlayerAlias`) | Purpose |
 | :--- | ---: | :--- | :--- |
-| `AEBanter_ReunionQuest` | 65 | `AEBanter_ReunionTriggerScript.pex` | Bidirectional reunion discovery (Elowen city rumor -> `AruinRescueQuest` Stage 10; Aruin -> College Stage 20 objective; mid-save road fallback) |
+| `AEBanter_ReunionQuest` | 65 | `AEBanter_ReunionTriggerScript.pex` | Bidirectional reunion discovery with polling + `Is3DLoaded()`/`IsPlaying()` verification (Elowen city rumor -> `AruinRescueQuest` Stage 10; Aruin -> College Stage 20 objective; mid-save road fallback) |
 | `AruinElowenBanterQuest` | 58 | `AEBanter_LocationTriggerScript.pex` | Hooks `OnCellLoad()` + `OnLocationChange()` for 1,061 location scenes; drives 120-exchange non-repeating swap-remove idle grab-bag |
 
 ## 3. Global Variables (`AruinElowenBanter.esp`)
