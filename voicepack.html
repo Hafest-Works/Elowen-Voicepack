@@ -8,6 +8,90 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
+<style>
+  .vp-downloads-section {
+    margin: 20px 0 0;
+    padding: 20px 22px;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 106, 0.25);
+    background: linear-gradient(180deg, rgba(22, 20, 28, 0.88), rgba(14, 13, 18, 0.92));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .vp-downloads-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .vp-downloads-head h2 {
+    margin: 2px 0 0;
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+    color: #f3e4c3;
+  }
+  .vp-downloads-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .vp-dl-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 15px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 106, 0.3);
+    background: rgba(212, 175, 106, 0.06);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .vp-dl-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(212, 175, 106, 0.72);
+    background: rgba(212, 175, 106, 0.14);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  }
+  .vp-dl-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #f0d290;
+    background: rgba(212, 175, 106, 0.14);
+    border: 1px solid rgba(212, 175, 106, 0.35);
+  }
+  .vp-dl-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff3d6;
+    line-height: 1.3;
+  }
+  .vp-dl-desc {
+    font-size: 0.84rem;
+    color: rgba(235, 227, 212, 0.78);
+    line-height: 1.45;
+  }
+  .vp-dl-cta {
+    margin-top: 4px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #f0d290;
+  }
+  @media (max-width: 820px) {
+    .vp-downloads-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -21,16 +105,16 @@
       <a class="nav-link" href="aruin.html">Aruin</a>
       <a class="nav-link" href="banter.html">Cousin Banter</a>
       <a class="nav-link" href="updates.html">Updates</a>
-      <a class="nav-link" href="community.html">Modder Resources</a>
+      <a class="nav-link" href="community.html">Community Project</a>
     </nav>
     <div class="top-bar" aria-label="ElevenLabs Voice Credits and Support">
       <div class="credit-tracker">
         <div class="credit-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-            <line x1="12" y1="19" x2="12" y2="22"></line>
-          </svg>
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+        </svg>
         </div>
         <div class="credit-info">
           <div class="credit-header">
@@ -53,14 +137,14 @@
       <div class="donate-actions">
         <a class="donate-btn" id="paypalDonateBtn" href="https://www.paypal.com/donate/?hosted_button_id=B4MXQ6BTLYYMU" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
-          </svg>
+          <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+        </svg>
           Donate via PayPal
         </a>
         <a class="donate-btn kofi-btn" id="kofiDonateBtn" href="https://ko-fi.com/hafestworks" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
-          </svg>
+          <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
+        </svg>
           Support on Ko-fi
         </a>
       </div>
@@ -77,7 +161,7 @@
           <div class="hero-title-group">
             <div class="eyebrow">Skyrim Dragonborn Voicepack · 125k+ Lines</div>
             <h1>Elowen Mod Coverage</h1>
-            <p class="hero-sub">Search any mod title or plugin filename below to check whether Elowen's voicepack covers its dialogue.</p>
+            <p class="hero-sub">Download Elowen's player voicepacks on Nexus Mods or search any mod title or plugin filename below to check whether Elowen covers its dialogue.</p>
           </div>
           <div class="hero-stats">
             <div class="stat-pill">
@@ -96,6 +180,42 @@
         </div>
       </header>
     </div>
+
+    <section class="vp-downloads-section" id="voicepackDownloads" aria-label="Download Elowen Voicepacks on Nexus Mods">
+      <div class="vp-downloads-head">
+        <div>
+          <div class="eyebrow">Download on Nexus Mods</div>
+          <h2>Elowen Player Voicepacks</h2>
+        </div>
+        <span class="sync-badge">3 Nexus Releases</span>
+      </div>
+      <div class="vp-downloads-grid">
+        <a class="vp-dl-card" href="https://www.nexusmods.com/skyrimspecialedition/mods/200944" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="vp-dl-tag">DBReV · 125k+ Lines</span>
+            <div class="vp-dl-title">Elowen DbRev Voicepack</div>
+            <p class="vp-dl-desc">Main Dragonborn Voice Over pack covering vanilla Skyrim, DLCs, and 440+ modded plugins.</p>
+          </div>
+          <span class="vp-dl-cta">Download on Nexus Mods ↗</span>
+        </a>
+        <a class="vp-dl-card" href="https://www.nexusmods.com/skyrimspecialedition/mods/201433" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="vp-dl-tag">SPVS · Reactive</span>
+            <div class="vp-dl-title">Elowen Smart Player Voice System</div>
+            <p class="vp-dl-desc">Over 1,000 reactive combat, shout, and exploration lines with optional psycho combat variant.</p>
+          </div>
+          <span class="vp-dl-cta">Download on Nexus Mods ↗</span>
+        </a>
+        <a class="vp-dl-card" href="https://www.nexusmods.com/skyrimspecialedition/mods/202061" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="vp-dl-tag">SLO VE · OStim Available</span>
+            <div class="vp-dl-title">SLO VE Voicepack Elowen</div>
+            <p class="vp-dl-desc">Matching Elowen voicepack for SexLab &amp; OStim Voice Expressions.</p>
+          </div>
+          <span class="vp-dl-cta">Download on Nexus Mods ↗</span>
+        </a>
+      </div>
+    </section>
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
@@ -253,7 +373,12 @@
     <footer>
       <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
       <a class="top-btn" href="#top">↑ Back to Top</a>
-      <div>Elowen Dragonborn Voicepack · Mod Coverage Directory</div>
+      <div>
+        Elowen Dragonborn Voicepack ·
+        <a href="https://www.nexusmods.com/skyrimspecialedition/mods/200944" target="_blank" rel="noopener noreferrer" style="color:#f0d290;">DBReV</a> ·
+        <a href="https://www.nexusmods.com/skyrimspecialedition/mods/201433" target="_blank" rel="noopener noreferrer" style="color:#f0d290;">SPVS</a> ·
+        <a href="https://www.nexusmods.com/skyrimspecialedition/mods/202061" target="_blank" rel="noopener noreferrer" style="color:#f0d290;">SLO VE</a>
+      </div>
     </footer>
   </div>
 
