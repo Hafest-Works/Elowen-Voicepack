@@ -8,6 +8,7 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 - **Base Actor (`NPC_`):** `00AruinFollower` (`xx000807`) · Placed Ref (`ACHR`): `xx00AC1D`
 - **VoiceType:** `AruinVoiceType` (`xx000800`, ElevenLabs Voice ID: `A48Y4xFQ2YpCgXhLXguK`)
 - **Voice Folder:** `Sound\Voice\AruinFollower.esp\AruinVoiceType\` (707 standalone `.fuz` lines: 483 base + 224 Tender Moments)
+- **Class & Combat Style:** `AruinTankClass` (`xx000805`: Heavy Armor 3, Block 3, One-Handed 2, Restoration 2, Two-Handed 1, Archery 1 | HP 3, SP 2, MP 1 | Bleedout 0.10) · `AruinVanguardCombatStyle` (`xx026AE8`: Offensive 0.72, Defensive 0.90, Group 0.85, Melee 2.40, Magic 0.85, Bash Power Attack 2.00, Fallback 0.10, Dueling off)
 - **FaceGen, Body Match & Slot 31 Wig Hair Parts:** `00000807.nif` / `00000807.dds` · `QNAM` Skin Lighting RGB `(255, 244, 226)` · Weight `100` · Head Part `00KLH_MaleHeadHighElf` (+ bundled `.tri` morphs) · Standalone Hair HDPT `AruinHair` (`xx0269E7`) + Extra Parts `AruinHairHL1` (`xx0269E5`) & `AruinHairHL2` (`xx0269E6`). *(Keep `00000807.nif` read-only and ensure all `BSDynamicTriShape` names match `PNAM` head parts 1:1 if resculpting.)*
 - **Default Home:** `WindhelmCandlehearthHallLocation` (Candlehearth Hall, Windhelm)
 - **Summon Power:** `AruinSummonPower` (`xx00AC1F`, Voice slot) / `AruinSummonEffect` (`xx00AC1E`)
@@ -27,7 +28,8 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 | `AruinQuestAwareness` | — | 22 quests (14 Main Quest + 8 Civil War; 176 paired lines; `TIF_AruinQA_Set` / `TIF_AruinQA_Reset`) |
 | `AruinRomanceQuest` | `xx02698F` | `AruinRomanceScript`, `AruinRomBranch` / `AruinRomRoot` (Stages 0–4 + Stage 3+ Heat Cycle) |
 | `AruinTenderQuest` | `xx0269FD` | v1.1 "Tender Moments" controller (`AruinTenderControllerScript` + `PlayerAlias` `AruinTenderPlayerAliasScript` for `OnSleepStop` & MCM close refresh; `AruinTenderBranch` `xx0269FE`; 9 `TIF_AruinTM_*` fragments) |
-| `AruinMCMQuest` | `xx0269E4` | Zero-master MCM Helper quest (`MCM_ConfigBase` + `SKI_PlayerLoadGameAlias`, 10 live controls + 2 action buttons) |
+| `AruinOathkeeperQuest` | `xx026B11` | Platonic Affinity-driven Vanguard Tank progression (`AruinOathkeeperScript` [32 props] + `PlayerAlias` `AruinOathkeeperPlayerAliasScript` for load/MCM close refresh; 0 QDC conditions) |
+| `AruinMCMQuest` | `xx0269E4` | Zero-master MCM Helper quest (`MCM_ConfigBase` + `SKI_PlayerLoadGameAlias`, 15 live controls + 3 action buttons) |
 
 **6-Slot Base Actor AI Package Stack on `00AruinFollower` (Top-to-Bottom Priority):**
 1. `AruinCageHoldPackage` (`xx00FD52` — highest priority during rescue)
@@ -44,7 +46,7 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 | `AruinFollowState` | `xx02098D` | `0` | `0` = Dismissed, `1` = Following, `2` = Waiting |
 | `AruinRelaxGlobal` | `xx000803` | `0` | `0` = Normal following, `1` = Relaxing/sandboxing |
 | `AruinFollowDistance` | `xx0269E8` | `1` | `0` = Close (72/144), `1` = Medium (128/256), `2` = Far (280/512) (MCM-wired) |
-| `AruinAffinity` | `xx000801` | `0` | `0`–`100` scale (`20` Friend, `35` Romance Spark, `50` Confidant/Family Lore, `70` Courting, `85` Engaged, `95` Married) |
+| `AruinAffinity` | `xx000801` | `0` | `0`–`100` scale (`20` Friend/Rank I, `35` Romance Spark, `50` Confidant/Rank II, `70` Courting, `80` Ally/Rank III, `85` Engaged, `95` Married, `100` Rank IV) |
 | `AruinAffinityNextTalk` | `xx000802` | `0` | 6-hour conversation gain cooldown timestamp |
 | `AruinRomanceStage` | `xx0267A5` | `0` | `0` Friends, `1` Spark, `2` Courting, `3` Engaged, `4` Married |
 | `AruinRomanceLockedOut` | `xx0267A6` | `0` | `0` = Open, `1` = Permanently locked out |
@@ -60,8 +62,21 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 | `AruinGiftNextDay` | `xx0269ED` | `0` | 12-hour Small Gift Exchange affinity cooldown |
 | `AruinAutoTuckLetters` | `xx0269EE` | `0` | `0` = dialogue handoff only; `1` = also auto-tuck unread Keepsake Letters on sleep (MCM-wired) |
 | `AruinLetter1Given`–`4Given` | `xx0269EF`–`F2` | `0` | Delivery flags for Keepsake Letters `AruinLetterStage1`–`4` |
+| `AruinOath_Enabled` | `xx026ADD` | `1` | Master toggle for platonic Oathkeeper Vanguard Tank progression (MCM-wired) |
+| `AruinOath_BulwarkOn` / `ShieldbreakerOn` / `SpellguardOn` / `HearthwardOn` | `xx026ADE`–`E1` | `1` | Individual MCM toggles for all 4 Vanguard Tank traits |
+| `AruinOath_Rank` / `*Tier` / `ShieldGiven` | `xx026AE2`–`E7` | `0` | Internal runtime tier globals gating custom `PRKR` perks + one-time existing-save Steel Shield flag |
 
-## 4. Public Papyrus APIs (`AruinUtilityScript` & `AruinTenderControllerScript`)
+## 4. Vanguard Tank & Oathkeeper Progression (`AruinOathkeeperQuest`)
+100% platonic — reads strictly from `AruinAffinity` (`20 / 50 / 80 / 100`, independent of `AruinRomanceStage`), using swappable Ability SPELs + global-gated `PRKR` perks:
+- **Baseline Vanguard Foundation on `00AruinFollower`:** `AIDT` (`Foolhardy`, `Helps Friends and Allies`, Energy `50`, `Unaggressive`), `ACBS` offsets (`+50 HP / +25 SP / +25 MP`, `PC Level Mult 1.0`, min `10`, uncapped), `LightFoot`, `BlockRunner`, `PowerBashPerk`, `FastHealing`, and `1x ArmorSteelShield` (`00013955`) in `CNTO` (keeping `ArmorSteelNoHelmetOutfit` untouched for Slot 31 wigs/FaceGen). Existing saves can run `setlevel 1000,0,10,0` on Aruin once to recalculate his cached base class stats.
+- **4 Core Oathkeeper Ranks (`AruinOath_Rank01..04` + `AruinOath_RankMitigationPerk`):** Swappable Ability SPELs scaling up to `+300 HP / +175 SP / +110 MP / +200 Armor / +40% Magic Resist / +75% HP & SP Regen`, plus `-5%..-20%` incoming damage and `+10%..+50%` melee damage.
+- **4 Toggleable 3-Tier Traits (Unlock at Affinity `20 / 50 / 80`):**
+  - **Bulwark** (`AruinTrait_BulwarkT1..T3` + `AruinTrait_BulwarkPerk`): Heavy Armor skill/rating, `Conditioning` (T2), `DeflectArrows` (T2), `TowerOfStrength` 50% stagger immunity (T3).
+  - **Shieldbreaker** (`AruinTrait_ShieldbreakerT1..T3` + `AruinTrait_ShieldbreakerPerk`): Block/1H/Stamina, ShieldWall & DeadlyBash scaling, plus `Apply Bashing Spell` Armor-Sunder (`-60/-120` Armor 8s) + Stagger procs (`AruinShieldbreakerBashT2/T3`).
+  - **Spellguard** (`AruinTrait_SpellguardT1..T3` + `AruinTrait_SpellguardPerk`): Fire/Frost/Shock resist (`+10/+20/+30%`), incoming hostile spell reduction (`-10%/-15%/-20%`), and 50% `ElementalProtection` while blocking (T2+).
+  - **Hearthward** (`AruinTrait_HearthwardT1..T3`): Restoration skill, Magicka & Regen, Carry Weight (`+50/+100/+150`), and dynamic `CloseWounds` combat self-heal unlock at Tier 2+.
+
+## 5. Public Papyrus APIs (`AruinUtilityScript`, `AruinTenderControllerScript` & `AruinOathkeeperScript`)
 Cast `(AruinFollowerController as AruinUtilityScript)` from external quests or fragments:
 - `Recruit()` — Sets `AruinFollowState = 1`, teammate flag, relationship rank `>= 1`, grants `AruinSummonPower`, calls `EvaluatePackage()`.
 - `Dismiss()` — Sets `AruinFollowState = 0`, clears waiting/relax/teammate flags, calls `EvaluatePackage()`.
@@ -72,7 +87,10 @@ Cast `(AruinTenderQuest as AruinTenderControllerScript)` for v1.1 Tender Moments
 - `RefreshFollowDistanceFromMCM()` / `GrantSummonSpellFromMCM()` — Instant package evaluation & summon power grant (with `0x00AC1F` fallback).
 - `ApplyWarmthBuff()` / `CastHealOnPlayer()` / `DeliverLetter(Int aiStage)` / `ReceiveGift(Int aiGiftCode)` / `UpdatePreHeatFlag()`.
 
-## 5. Romance, Tender Moments & SKSE ModEvent Hooks
+Cast `(AruinOathkeeperQuest as AruinOathkeeperScript)` for Vanguard Tank progression:
+- `RefreshFromMCM()` / `RefreshAll(bool abNotifyRankUp, bool abShowStatus)` / `EnsureStarterShieldOnce()`.
+
+## 6. Romance, Tender Moments & SKSE ModEvent Hooks
 - **Self-Contained Marriage:** Stage 4 vows add Aruin to vanilla `PlayerMarriedFaction` (`000C6472`) + Relationship Rank `4`.
 - **v1.1 Tender Moments (224 Voiced Lines across 5 Modules):** Linked inside `AruinRomRoot` via 4 voiced sub-hubs (`AruinTM_Hub_CheckIn`, `AruinTM_Hub_Gestures`, `AruinTM_Hub_Vignettes`, `AruinTM_Hub_Gifts`), `AruinTM_HealCare`, `AruinTM_LetterS1`–`S4`, `AruinTM_LowHPIdle`, and 20 Morning-After greetings prepended above the 18 existing `AruinRadHello` lines (unbroken 38-node PNAM chain).
 - **PNAM-Layered Caring Variants:** 42 lines (Stages 1–4) prepended above Stage 0 across 7 topics (`AruinRadHello`, `AruinRadGoodbye`, `AruinRadBleedOut`, `AruinRadIdle`, `AruinLocIdleTopic`, `AruinTalkCheckIn`, `AruinRadCombatToNormal`) using explicit `PNAM = 00000000` on every logical topic head and per-tier `Random End = 1`.
@@ -80,6 +98,6 @@ Cast `(AruinTenderQuest as AruinTenderControllerScript)` for v1.1 Tender Moments
   - Outbound: `"Aruin_StartHeatScene"` pushing `(PlayerRef, AruinRef)` (listened to by `Aruin_SexLab.esp` / `Aruin_OStim.esp`)
   - Return: 4-arg `"Aruin_EndHeatScene"` (`SendModEvent("Aruin_EndHeatScene")`)
 
-## 6. Voice & Audio Pipeline Specs
+## 7. Voice & Audio Pipeline Specs
 - **Model & Format:** ElevenLabs `eleven_v4_turbo`, `pcm_24000`, Voice ID `A48Y4xFQ2YpCgXhLXguK` (`stability: 0.50–0.52`, `similarity_boost: 0.75`, `style: 0.20–0.25`; intimate Tender Moments scenes use `stability: 0.55`, `style: 0.18`)
 - **Mastering & Packing:** `-2.5 dB` high-shelf @ `5.5 kHz`, `-19.5 dBFS` active RMS, `-3.5 dBFS` soft-knee ceiling -> `xwmaencode.exe -b 48000` + `LipGenerator.exe` (16 kHz mono WAV) -> FUZE v1 `.fuz`.

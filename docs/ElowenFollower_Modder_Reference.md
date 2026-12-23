@@ -11,9 +11,10 @@ You are free to dissect, patch, translate, or build add-ons on top of `ElowenFol
 - **Voice Folder:** `Sound\Voice\ElowenFollower.esp\ElowenVoiceType\` (2,654 core `.fuz` lines)
 - **Combat Style & Summon Power:** `ElowenCombatStyle` (`xx024A1E`) · `ElowenSummonPower` (`xx01F7A1`)
 - **FaceGen & Slot 31 Wig Hair Parts:** `00005900.nif` / `00005900.dds` · Standalone Hair HDPT `ElowenHair` (`xx024A1D`) + Extra Parts `ElowenHairHL1` (`xx024A1B`) & `ElowenHairHL2` (`xx024A1C`). *(Keep `00005900.nif` read-only so Creation Kit auto-FaceGen never overwrites her custom RaceMenu sculpt.)*
-- **Optional ESL Bridges & Dungeon Patches:**
+- **Optional ESL Bridges, Translation & Dungeon Patches:**
   - `Elowen_SexLab.esp` (SexLab ESL bridge; zero master dependency on `ElowenFollower.esp`)
   - `Elowen_OStim.esp` (OStim Standalone 7.x ESL bridge; zero master dependency — `Skyrim.esm` only)
+  - `ElowenFollower_DE.esp` (German subtitles, UI & MCM ESL patch — HEDR 1.70, 0 plugin slots, 2,829 strings, 0 `NPC_` overrides, works on Skyrim 1.5.97 & 1.6.x without BEES; all English `.fuz` voices stay untouched)
   - `ElowenFollower_Patch_HammetDungeon01.esp`
   - `ElowenFollower_Patch_Maelstrom.esp`
   - `ElowenFollower_Patch_Vominheim.esp`

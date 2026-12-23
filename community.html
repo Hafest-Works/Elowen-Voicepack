@@ -1,56 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Community Project &amp; Modder Resources — Elowen, Aruin &amp; Cousin Banter</title>
-<meta name="description" content="Open-source Community Project &amp; Modder Resources for Elowen Voicepack, ElowenFollower.esp, AruinFollower.esp, and AruinElowenBanter.esp — open permissions, creator toolkit, globals, FormIDs, ModEvents, Papyrus APIs, audio specs, and downloadable reference docs." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css" />
-<link rel="stylesheet" href="css/resources.css" />
-<style>
-  /* Lightweight scoped helpers for merged Community Project + Modder Resources layout */
-  .cp-jump-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin: 0.9rem 0 0;
-  }
-  .cp-jump-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.42rem 0.85rem;
-    border-radius: 999px;
-    border: 1px solid rgba(212, 175, 106, 0.35);
-    background: rgba(212, 175, 106, 0.08);
-    color: #f0d290;
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-  }
-  .cp-jump-pill:hover {
-    background: rgba(212, 175, 106, 0.2);
-    border-color: rgba(212, 175, 106, 0.65);
-    transform: translateY(-1px);
-  }
-  .cp-voice-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    width: 100%;
-  }
-  .cp-voice-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Project &amp; Modder Resources — Elowen, Aruin &amp; Cousin Banter</title>
+  <meta name="description" content="Open-source Community Project &amp; Modder Resources for Elowen Voicepack, ElowenFollower.esp, AruinFollower.esp, and AruinElowenBanter.esp — open permissions, creator toolkit, globals, FormIDs, ModEvents, Papyrus APIs, audio specs, and downloadable reference docs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/resources.css" />
+  <style>
+    /* Lightweight scoped helpers for merged Community Project + Modder Resources layout */
+    .cp-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 0.9rem 0 0;
+    }
+    .cp-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.35);
+      background: rgba(212, 175, 106, 0.08);
+      color: #f0d290;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .cp-jump-pill:hover {
+      background: rgba(212, 175, 106, 0.2);
+      border-color: rgba(212, 175, 106, 0.65);
+      transform: translateY(-1px);
+    }
+    .cp-voice-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      width: 100%;
+    }
+    .cp-voice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+  </style>
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -100,7 +100,7 @@
       <div class="manifesto-quote">
         <div class="manifesto-slogan">OPEN SOURCE: Take what you need, build something greater.</div>
         <p class="manifesto-lead">
-          Everything I created across the Elowen Voicepack, Elowen Follower, Aruin Follower, and the Cousin Banter Patch—all voice files, custom Papyrus scripts, Traveler Growth &amp; Tender Moments systems, dialogue patches, FOMODs, and MCM configs—is completely open for anyone to dissect, remix, translate, patch, or use in their own mods without asking first.
+          Everything I created across the Elowen Voicepack, Elowen Follower, Aruin Follower, and the Cousin Banter Patch—all voice files, custom Papyrus scripts, Traveler Growth, Oathkeeper Tank &amp; Tender Moments systems, localization ESLs, dialogue patches, FOMODs, and MCM configs—is completely open for anyone to dissect, remix, translate, patch, or use in their own mods without asking first.
         </p>
       </div>
       <div class="manifesto-note">
@@ -202,12 +202,12 @@
             </tr>
             <tr>
               <td><span class="plugin-code">Custom Scripts &amp; Configs</span></td>
-              <td class="mod-name">Standalone Papyrus controllers (Traveler Growth, Tender Moments, Follow Distance), zero-master MCM Helper JSON/quest setups, FOMOD XML installers, and SexLab / OStim ESL bridges</td>
+              <td class="mod-name">Standalone Papyrus controllers (Traveler Growth, Oathkeeper Vanguard Tank, Tender Moments, Follow Distance), zero-master MCM Helper JSON/quest setups, FOMOD XML installers, and SexLab / OStim ESL bridges</td>
               <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
             </tr>
             <tr>
               <td><span class="plugin-code">Patches &amp; ESP/ESL Files</span></td>
-              <td class="mod-name">Dialogue routing patches, follower plugins, modded dungeon add-ons, and the HEDR 1.71 ESL Cousin Banter patch</td>
+              <td class="mod-name">Dialogue routing patches, follower plugins, localization ESL patches (e.g. ElowenFollower_DE.esp), modded dungeon add-ons, and the HEDR 1.71 ESL Cousin Banter patch</td>
               <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
             </tr>
             <tr>
@@ -239,11 +239,11 @@
         </a>
         <a class="mr-doc-btn" href="docs/ElowenFollower_Modder_Reference.md" download>
           <span class="mr-doc-title">↓ ElowenFollower.esp Doc</span>
-          <span class="mr-doc-meta">Growth, Globals, ModEvents (.md)</span>
+          <span class="mr-doc-meta">Growth, DE ESL, ModEvents (.md)</span>
         </a>
         <a class="mr-doc-btn" href="docs/AruinFollower_Modder_Reference.md" download>
           <span class="mr-doc-title">↓ AruinFollower.esp Doc</span>
-          <span class="mr-doc-meta">Tender Moments, API, Stack (.md)</span>
+          <span class="mr-doc-meta">Oathkeeper, Tender Moments, API (.md)</span>
         </a>
         <a class="mr-doc-btn" href="docs/AruinElowenBanter_Modder_Reference.md" download>
           <span class="mr-doc-title">↓ AruinElowenBanter.esp Doc</span>
@@ -268,7 +268,7 @@
           <div>
             <div class="eyebrow">Standalone Follower · Standard ESP · 2,654 Core Lines</div>
             <h3>ElowenFollower.esp Reference</h3>
-            <p class="mr-panel-sub">Core identifiers, Traveler Growth &amp; Traits progression, Follow Distance stack, globals, quests, 15-control zero-master MCM, and SexLab/OStim ModEvents.</p>
+            <p class="mr-panel-sub">Core identifiers, Traveler Growth &amp; Traits progression, Follow Distance stack, optional German ESL (<code>ElowenFollower_DE.esp</code>), globals, quests, 15-control zero-master MCM, and SexLab/OStim ModEvents.</p>
           </div>
           <div class="mr-panel-actions">
             <button type="button" class="mr-action-btn" data-copy-target="copyElowenMd">Copy Full Reference</button>
@@ -279,7 +279,7 @@
         <div class="mr-facts-grid">
           <div class="mr-fact"><span class="mr-fact-lbl">Base Actor / Ref</span><span class="mr-fact-val">00ElowenFollower (xx005900) · ACHR xx00FB03</span></div>
           <div class="mr-fact"><span class="mr-fact-lbl">VoiceType &amp; Mask</span><span class="mr-fact-val">ElowenVoiceType (xx00FB08) · $00FFFFFF</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">Combat / Summon</span><span class="mr-fact-val">ElowenCombatStyle (xx024A1E) · Power xx01F7A1</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">Combat / DE ESL</span><span class="mr-fact-val">ElowenCombatStyle (xx024A1E) · ElowenFollower_DE.esp (HEDR 1.70)</span></div>
           <div class="mr-fact"><span class="mr-fact-lbl">SKSE ModEvents</span><span class="mr-fact-val">Elowen_StartHeatScene / EndHeatScene / ModdedLineSpoken</span></div>
         </div>
 
@@ -338,9 +338,10 @@ You are free to dissect, patch, translate, or build add-ons on top of `ElowenFol
 - **Voice Folder:** `Sound\Voice\ElowenFollower.esp\ElowenVoiceType\` (2,654 core `.fuz` lines)
 - **Combat Style &amp; Summon Power:** `ElowenCombatStyle` (`xx024A1E`) · `ElowenSummonPower` (`xx01F7A1`)
 - **FaceGen &amp; Slot 31 Wig Hair Parts:** `00005900.nif` / `00005900.dds` · Standalone Hair HDPT `ElowenHair` (`xx024A1D`) + Extra Parts `ElowenHairHL1` (`xx024A1B`) &amp; `ElowenHairHL2` (`xx024A1C`). *(Keep `00005900.nif` read-only so Creation Kit auto-FaceGen never overwrites her custom RaceMenu sculpt.)*
-- **Optional ESL Bridges &amp; Dungeon Patches:**
+- **Optional ESL Bridges, Translation &amp; Dungeon Patches:**
   - `Elowen_SexLab.esp` (SexLab ESL bridge; zero master dependency on `ElowenFollower.esp`)
   - `Elowen_OStim.esp` (OStim Standalone 7.x ESL bridge; zero master dependency — `Skyrim.esm` only)
+  - `ElowenFollower_DE.esp` (German subtitles, UI &amp; MCM ESL patch — HEDR 1.70, 0 plugin slots, 2,829 strings, 0 `NPC_` overrides, works on Skyrim 1.5.97 &amp; 1.6.x without BEES; all English `.fuz` voices stay untouched)
   - `ElowenFollower_Patch_HammetDungeon01.esp`
   - `ElowenFollower_Patch_Maelstrom.esp`
   - `ElowenFollower_Patch_Vominheim.esp`
@@ -419,7 +420,7 @@ Tracks unique spoken `ElowenRadiantIdle` lines in an O(1) bit-packed `Int[80]` a
           <div>
             <div class="eyebrow">Standalone Follower · Standard ESP · 707 Core Lines</div>
             <h3>AruinFollower.esp Reference</h3>
-            <p class="mr-panel-sub">Globals, FormIDs, 6-slot Follow Distance AI stack, Tender Moments controller, Keepsake Books, public Papyrus APIs, 10-control live MCM, and SexLab/OStim bridge ModEvents.</p>
+            <p class="mr-panel-sub">Globals, FormIDs, 6-slot Follow Distance AI stack, Oathkeeper Vanguard Tank controller, Tender Moments controller, Keepsake Books, public Papyrus APIs, 15-control live MCM, and SexLab/OStim bridge ModEvents.</p>
           </div>
           <div class="mr-panel-actions">
             <button type="button" class="mr-action-btn" data-copy-target="copyAruinMd">Copy Full Reference</button>
@@ -429,8 +430,8 @@ Tracks unique spoken `ElowenRadiantIdle` lines in an O(1) bit-packed `Int[80]` a
 
         <div class="mr-facts-grid">
           <div class="mr-fact"><span class="mr-fact-lbl">Base Actor / Ref</span><span class="mr-fact-val">00AruinFollower (xx000807) · ACHR xx00AC1D</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">VoiceType &amp; ID</span><span class="mr-fact-val">AruinVoiceType · A48Y4xFQ2YpCgXhLXguK</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">Tender Spells &amp; Books</span><span class="mr-fact-val">Warmth xx0269F7 · Heal xx0269F8 · Books xx0269F9–FC</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">Class / Combat Style</span><span class="mr-fact-val">AruinTankClass (xx000805) · AruinVanguardCombatStyle (xx026AE8)</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">Oathkeeper / Tender</span><span class="mr-fact-val">OathkeeperQuest xx026B11 · TenderQuest xx0269FD · Books xx0269F9–FC</span></div>
           <div class="mr-fact"><span class="mr-fact-lbl">SKSE ModEvents</span><span class="mr-fact-val">Aruin_StartHeatScene / Aruin_EndHeatScene</span></div>
         </div>
 
@@ -442,7 +443,7 @@ Tracks unique spoken `ElowenRadiantIdle` lines in an O(1) bit-packed `Int[80]` a
               <tr><td><code>AruinFollowState</code></td><td><code>xx02098D</code></td><td><code>0</code></td><td><code>0</code> Dismissed · <code>1</code> Following · <code>2</code> Waiting</td></tr>
               <tr><td><code>AruinRelaxGlobal</code></td><td><code>xx000803</code></td><td><code>0</code></td><td><code>0</code> Normal · <code>1</code> Relaxing / sandboxing</td></tr>
               <tr><td><code>AruinFollowDistance</code></td><td><code>xx0269E8</code></td><td><code>1</code></td><td><code>0</code> Close (72/144) · <code>1</code> Medium (128/256) · <code>2</code> Far (280/512) (MCM-wired)</td></tr>
-              <tr><td><code>AruinAffinity</code></td><td><code>xx000801</code></td><td><code>0</code></td><td><code>0</code>–<code>100</code> (<code>20</code> Friend · <code>35</code> Spark · <code>50</code> Confidant · <code>70</code> Court · <code>85</code> Eng · <code>95</code> Mar)</td></tr>
+              <tr><td><code>AruinAffinity</code></td><td><code>xx000801</code></td><td><code>0</code></td><td><code>0</code>–<code>100</code> (<code>20</code> Friend/Rank I · <code>35</code> Spark · <code>50</code> Confidant/Rank II · <code>70</code> Court · <code>80</code> Ally/Rank III · <code>85</code> Eng · <code>95</code> Mar · <code>100</code> Rank IV)</td></tr>
               <tr><td><code>AruinRomanceStage</code></td><td><code>xx0267A5</code></td><td><code>0</code></td><td><code>0</code> Friends · <code>1</code> Spark · <code>2</code> Courting · <code>3</code> Engaged · <code>4</code> Married</td></tr>
               <tr><td><code>AruinRomanceLockedOut</code></td><td><code>xx0267A6</code></td><td><code>0</code></td><td><code>0</code> Open · <code>1</code> Permanently locked out</td></tr>
               <tr><td><code>AruinLastCommentID</code></td><td><code>xx0267A7</code></td><td><code>0</code></td><td>Handoff ID from <code>AruinQAIdleTopic</code> to follow-up topic</td></tr>
@@ -454,6 +455,9 @@ Tracks unique spoken `ElowenRadiantIdle` lines in an O(1) bit-packed `Int[80]` a
               <tr><td><code>AruinWarmthEnabled</code> / <code>NextDay</code></td><td><code>xx0269EB</code> / <code>EC</code></td><td><code>1</code> / <code>0</code></td><td>Toggle (MCM-wired) &amp; 2h cooldown for <code>AruinWarmthSpell</code> (+10% Stamina/Magicka regen)</td></tr>
               <tr><td><code>AruinGiftNextDay</code> / <code>AutoTuckLetters</code></td><td><code>xx0269ED</code> / <code>EE</code></td><td><code>0</code> / <code>0</code></td><td>12h gift affinity cooldown &amp; optional sleep auto-tuck toggle (MCM-wired)</td></tr>
               <tr><td><code>AruinLetter1Given</code>–<code>4Given</code></td><td><code>xx0269EF</code>–<code>F2</code></td><td><code>0</code></td><td>Delivery flags for Keepsake Letters <code>AruinLetterStage1</code>–<code>4</code> (<code>xx0269F9</code>–<code>FC</code>)</td></tr>
+              <tr><td><code>AruinOath_Enabled</code></td><td><code>xx026ADD</code></td><td><code>1</code></td><td>Master toggle for platonic Oathkeeper Vanguard Tank progression (MCM-wired)</td></tr>
+              <tr><td><code>AruinOath_*On</code> (4 trait toggles)</td><td><code>xx026ADE</code>–<code>E1</code></td><td><code>1</code></td><td>MCM trait toggles: Bulwark (<code>DE</code>), Shieldbreaker (<code>DF</code>), Spellguard (<code>E0</code>), Hearthward (<code>E1</code>)</td></tr>
+              <tr><td><code>AruinOath_Rank</code> / <code>*Tier</code> / <code>ShieldGiven</code></td><td><code>xx026AE2</code>–<code>E7</code></td><td><code>0</code></td><td>Internal runtime tier globals gating custom <code>PRKR</code> perks + one-time existing-save Steel Shield flag</td></tr>
             </tbody>
           </table>
         </div>
@@ -465,8 +469,9 @@ Tracks unique spoken `ElowenRadiantIdle` lines in an O(1) bit-packed `Int[80]` a
             <tbody>
               <tr><td><code>AruinUtilityScript</code></td><td>Attached to <code>AruinFollowerController</code> (<code>xx000808</code>). Public methods: <code>Recruit()</code>, <code>Dismiss()</code>, <code>SetWait(bool)</code>, <code>SetRelaxState(bool)</code>, <code>OpenTrade()</code>, <code>StartFavor()</code>, <code>GrantSummonPower()</code>, <code>SetHomeHere()</code>, <code>ResetHome()</code>.</td></tr>
               <tr><td><code>AruinTenderControllerScript</code></td><td>Attached to <code>AruinTenderQuest</code> (<code>xx0269FD</code>, with <code>PlayerAlias</code> running <code>AruinTenderPlayerAliasScript</code>). Methods: <code>RefreshFollowDistanceFromMCM()</code>, <code>GrantSummonSpellFromMCM()</code>, <code>ApplyWarmthBuff()</code>, <code>CastHealOnPlayer()</code>, <code>DeliverLetter(int)</code>, <code>ReceiveGift(int)</code>.</td></tr>
+              <tr><td><code>AruinOathkeeperScript</code></td><td>Attached to <code>AruinOathkeeperQuest</code> (<code>xx026B11</code>, 32 props bound; <code>PlayerAlias</code> runs <code>AruinOathkeeperPlayerAliasScript</code>). Platonic Affinity progression (20/50/80/100) driving swappable Ability SPELs, 4 global-gated <code>PRKR</code> perks, <code>CloseWounds</code> unlock, and <code>RefreshFromMCM()</code>.</td></tr>
               <tr><td>6-Slot AI Package Stack</td><td>Top-to-bottom on <code>00AruinFollower</code>: <code>1. AruinCageHoldPackage</code> &rarr; <code>2. AruinRelaxPackage</code> &rarr; <code>3. AruinWaitPackage</code> &rarr; <code>4. AruinPkgFollowClose (xx0269F3)</code> &rarr; <code>5. AruinPkgFollowFar (xx0269F4)</code> &rarr; <code>6. AruinFollowPackage (xx020990)</code> (+ runtime <code>AruinHomeSandboxPackage</code> via <code>AruinAlias</code> / <code>AruinHomeLoc</code>).</td></tr>
-              <tr><td>Key Quests</td><td><code>AruinRescueQuest</code> (Stage 10 lead / Stage 40 recruited), <code>AruinTalkHub</code>, <code>AruinRadiantQuest</code> (38-node <code>AruinRadHello</code> PNAM chain + <code>AruinRadCombatToNormal xx0269D6</code>), <code>AruinLocationQuest xx026913</code>, <code>AruinQuestAwareness</code> (22 quests), <code>AruinRomanceQuest xx02698F</code>, <code>AruinTenderQuest xx0269FD</code>, <code>AruinMCMQuest xx0269E4</code> (10 controls + 2 buttons).</td></tr>
+              <tr><td>Key Quests</td><td><code>AruinRescueQuest</code> (Stage 10 lead / Stage 40 recruited), <code>AruinTalkHub</code>, <code>AruinRadiantQuest</code> (38-node <code>AruinRadHello</code> PNAM chain + <code>AruinRadCombatToNormal xx0269D6</code>), <code>AruinLocationQuest xx026913</code>, <code>AruinQuestAwareness</code> (22 quests), <code>AruinRomanceQuest xx02698F</code>, <code>AruinTenderQuest xx0269FD</code>, <code>AruinOathkeeperQuest xx026B11</code>, <code>AruinMCMQuest xx0269E4</code> (15 controls + 3 buttons).</td></tr>
             </tbody>
           </table>
         </div>
@@ -483,6 +488,7 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 - **Base Actor (`NPC_`):** `00AruinFollower` (`xx000807`) · Placed Ref (`ACHR`): `xx00AC1D`
 - **VoiceType:** `AruinVoiceType` (`xx000800`, ElevenLabs Voice ID: `A48Y4xFQ2YpCgXhLXguK`)
 - **Voice Folder:** `Sound\Voice\AruinFollower.esp\AruinVoiceType\` (707 standalone `.fuz` lines: 483 base + 224 Tender Moments)
+- **Class &amp; Combat Style:** `AruinTankClass` (`xx000805`: Heavy Armor 3, Block 3, One-Handed 2, Restoration 2, Two-Handed 1, Archery 1 | HP 3, SP 2, MP 1 | Bleedout 0.10) · `AruinVanguardCombatStyle` (`xx026AE8`: Offensive 0.72, Defensive 0.90, Group 0.85, Melee 2.40, Magic 0.85, Bash Power Attack 2.00, Fallback 0.10, Dueling off)
 - **FaceGen, Body Match &amp; Slot 31 Wig Hair Parts:** `00000807.nif` / `00000807.dds` · `QNAM` Skin Lighting RGB `(255, 244, 226)` · Weight `100` · Head Part `00KLH_MaleHeadHighElf` (+ bundled `.tri` morphs) · Standalone Hair HDPT `AruinHair` (`xx0269E7`) + Extra Parts `AruinHairHL1` (`xx0269E5`) &amp; `AruinHairHL2` (`xx0269E6`). *(Keep `00000807.nif` read-only and ensure all `BSDynamicTriShape` names match `PNAM` head parts 1:1 if resculpting.)*
 - **Default Home:** `WindhelmCandlehearthHallLocation` (Candlehearth Hall, Windhelm)
 - **Summon Power:** `AruinSummonPower` (`xx00AC1F`, Voice slot) / `AruinSummonEffect` (`xx00AC1E`)
@@ -502,7 +508,8 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 | `AruinQuestAwareness` | — | 22 quests (14 Main Quest + 8 Civil War; 176 paired lines; `TIF_AruinQA_Set` / `TIF_AruinQA_Reset`) |
 | `AruinRomanceQuest` | `xx02698F` | `AruinRomanceScript`, `AruinRomBranch` / `AruinRomRoot` (Stages 0–4 + Stage 3+ Heat Cycle) |
 | `AruinTenderQuest` | `xx0269FD` | v1.1 &quot;Tender Moments&quot; controller (`AruinTenderControllerScript` + `PlayerAlias` `AruinTenderPlayerAliasScript` for `OnSleepStop` &amp; MCM close refresh; `AruinTenderBranch` `xx0269FE`; 9 `TIF_AruinTM_*` fragments) |
-| `AruinMCMQuest` | `xx0269E4` | Zero-master MCM Helper quest (`MCM_ConfigBase` + `SKI_PlayerLoadGameAlias`, 10 live controls + 2 action buttons) |
+| `AruinOathkeeperQuest` | `xx026B11` | Platonic Affinity-driven Vanguard Tank progression (`AruinOathkeeperScript` [32 props] + `PlayerAlias` `AruinOathkeeperPlayerAliasScript` for load/MCM close refresh; 0 QDC conditions) |
+| `AruinMCMQuest` | `xx0269E4` | Zero-master MCM Helper quest (`MCM_ConfigBase` + `SKI_PlayerLoadGameAlias`, 15 live controls + 3 action buttons) |
 
 **6-Slot Base Actor AI Package Stack on `00AruinFollower` (Top-to-Bottom Priority):**
 1. `AruinCageHoldPackage` (`xx00FD52` — highest priority during rescue)
@@ -519,7 +526,7 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 | `AruinFollowState` | `xx02098D` | `0` | `0` = Dismissed, `1` = Following, `2` = Waiting |
 | `AruinRelaxGlobal` | `xx000803` | `0` | `0` = Normal following, `1` = Relaxing/sandboxing |
 | `AruinFollowDistance` | `xx0269E8` | `1` | `0` = Close (72/144), `1` = Medium (128/256), `2` = Far (280/512) (MCM-wired) |
-| `AruinAffinity` | `xx000801` | `0` | `0`–`100` scale (`20` Friend, `35` Romance Spark, `50` Confidant/Family Lore, `70` Courting, `85` Engaged, `95` Married) |
+| `AruinAffinity` | `xx000801` | `0` | `0`–`100` scale (`20` Friend/Rank I, `35` Romance Spark, `50` Confidant/Rank II, `70` Courting, `80` Ally/Rank III, `85` Engaged, `95` Married, `100` Rank IV) |
 | `AruinAffinityNextTalk` | `xx000802` | `0` | 6-hour conversation gain cooldown timestamp |
 | `AruinRomanceStage` | `xx0267A5` | `0` | `0` Friends, `1` Spark, `2` Courting, `3` Engaged, `4` Married |
 | `AruinRomanceLockedOut` | `xx0267A6` | `0` | `0` = Open, `1` = Permanently locked out |
@@ -535,8 +542,21 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 | `AruinGiftNextDay` | `xx0269ED` | `0` | 12-hour Small Gift Exchange affinity cooldown |
 | `AruinAutoTuckLetters` | `xx0269EE` | `0` | `0` = dialogue handoff only; `1` = also auto-tuck unread Keepsake Letters on sleep (MCM-wired) |
 | `AruinLetter1Given`–`4Given` | `xx0269EF`–`F2` | `0` | Delivery flags for Keepsake Letters `AruinLetterStage1`–`4` |
+| `AruinOath_Enabled` | `xx026ADD` | `1` | Master toggle for platonic Oathkeeper Vanguard Tank progression (MCM-wired) |
+| `AruinOath_BulwarkOn` / `ShieldbreakerOn` / `SpellguardOn` / `HearthwardOn` | `xx026ADE`–`E1` | `1` | Individual MCM toggles for all 4 Vanguard Tank traits |
+| `AruinOath_Rank` / `*Tier` / `ShieldGiven` | `xx026AE2`–`E7` | `0` | Internal runtime tier globals gating custom `PRKR` perks + one-time existing-save Steel Shield flag |
 
-## 4. Public Papyrus APIs (`AruinUtilityScript` &amp; `AruinTenderControllerScript`)
+## 4. Vanguard Tank &amp; Oathkeeper Progression (`AruinOathkeeperQuest`)
+100% platonic — reads strictly from `AruinAffinity` (`20 / 50 / 80 / 100`, independent of `AruinRomanceStage`), using swappable Ability SPELs + global-gated `PRKR` perks:
+- **Baseline Vanguard Foundation on `00AruinFollower`:** `AIDT` (`Foolhardy`, `Helps Friends and Allies`, Energy `50`, `Unaggressive`), `ACBS` offsets (`+50 HP / +25 SP / +25 MP`, `PC Level Mult 1.0`, min `10`, uncapped), `LightFoot`, `BlockRunner`, `PowerBashPerk`, `FastHealing`, and `1x ArmorSteelShield` (`00013955`) in `CNTO` (keeping `ArmorSteelNoHelmetOutfit` untouched for Slot 31 wigs/FaceGen). Existing saves can run `setlevel 1000,0,10,0` on Aruin once to recalculate his cached base class stats.
+- **4 Core Oathkeeper Ranks (`AruinOath_Rank01..04` + `AruinOath_RankMitigationPerk`):** Swappable Ability SPELs scaling up to `+300 HP / +175 SP / +110 MP / +200 Armor / +40% Magic Resist / +75% HP &amp; SP Regen`, plus `-5%..-20%` incoming damage and `+10%..+50%` melee damage.
+- **4 Toggleable 3-Tier Traits (Unlock at Affinity `20 / 50 / 80`):**
+  - **Bulwark** (`AruinTrait_BulwarkT1..T3` + `AruinTrait_BulwarkPerk`): Heavy Armor skill/rating, `Conditioning` (T2), `DeflectArrows` (T2), `TowerOfStrength` 50% stagger immunity (T3).
+  - **Shieldbreaker** (`AruinTrait_ShieldbreakerT1..T3` + `AruinTrait_ShieldbreakerPerk`): Block/1H/Stamina, ShieldWall &amp; DeadlyBash scaling, plus `Apply Bashing Spell` Armor-Sunder (`-60/-120` Armor 8s) + Stagger procs (`AruinShieldbreakerBashT2/T3`).
+  - **Spellguard** (`AruinTrait_SpellguardT1..T3` + `AruinTrait_SpellguardPerk`): Fire/Frost/Shock resist (`+10/+20/+30%`), incoming hostile spell reduction (`-10%/-15%/-20%`), and 50% `ElementalProtection` while blocking (T2+).
+  - **Hearthward** (`AruinTrait_HearthwardT1..T3`): Restoration skill, Magicka &amp; Regen, Carry Weight (`+50/+100/+150`), and dynamic `CloseWounds` combat self-heal unlock at Tier 2+.
+
+## 5. Public Papyrus APIs (`AruinUtilityScript`, `AruinTenderControllerScript` &amp; `AruinOathkeeperScript`)
 Cast `(AruinFollowerController as AruinUtilityScript)` from external quests or fragments:
 - `Recruit()` — Sets `AruinFollowState = 1`, teammate flag, relationship rank `&gt;= 1`, grants `AruinSummonPower`, calls `EvaluatePackage()`.
 - `Dismiss()` — Sets `AruinFollowState = 0`, clears waiting/relax/teammate flags, calls `EvaluatePackage()`.
@@ -547,7 +567,10 @@ Cast `(AruinTenderQuest as AruinTenderControllerScript)` for v1.1 Tender Moments
 - `RefreshFollowDistanceFromMCM()` / `GrantSummonSpellFromMCM()` — Instant package evaluation &amp; summon power grant (with `0x00AC1F` fallback).
 - `ApplyWarmthBuff()` / `CastHealOnPlayer()` / `DeliverLetter(Int aiStage)` / `ReceiveGift(Int aiGiftCode)` / `UpdatePreHeatFlag()`.
 
-## 5. Romance, Tender Moments &amp; SKSE ModEvent Hooks
+Cast `(AruinOathkeeperQuest as AruinOathkeeperScript)` for Vanguard Tank progression:
+- `RefreshFromMCM()` / `RefreshAll(bool abNotifyRankUp, bool abShowStatus)` / `EnsureStarterShieldOnce()`.
+
+## 6. Romance, Tender Moments &amp; SKSE ModEvent Hooks
 - **Self-Contained Marriage:** Stage 4 vows add Aruin to vanilla `PlayerMarriedFaction` (`000C6472`) + Relationship Rank `4`.
 - **v1.1 Tender Moments (224 Voiced Lines across 5 Modules):** Linked inside `AruinRomRoot` via 4 voiced sub-hubs (`AruinTM_Hub_CheckIn`, `AruinTM_Hub_Gestures`, `AruinTM_Hub_Vignettes`, `AruinTM_Hub_Gifts`), `AruinTM_HealCare`, `AruinTM_LetterS1`–`S4`, `AruinTM_LowHPIdle`, and 20 Morning-After greetings prepended above the 18 existing `AruinRadHello` lines (unbroken 38-node PNAM chain).
 - **PNAM-Layered Caring Variants:** 42 lines (Stages 1–4) prepended above Stage 0 across 7 topics (`AruinRadHello`, `AruinRadGoodbye`, `AruinRadBleedOut`, `AruinRadIdle`, `AruinLocIdleTopic`, `AruinTalkCheckIn`, `AruinRadCombatToNormal`) using explicit `PNAM = 00000000` on every logical topic head and per-tier `Random End = 1`.
@@ -555,7 +578,7 @@ Cast `(AruinTenderQuest as AruinTenderControllerScript)` for v1.1 Tender Moments
   - Outbound: `&quot;Aruin_StartHeatScene&quot;` pushing `(PlayerRef, AruinRef)` (listened to by `Aruin_SexLab.esp` / `Aruin_OStim.esp`)
   - Return: 4-arg `&quot;Aruin_EndHeatScene&quot;` (`SendModEvent(&quot;Aruin_EndHeatScene&quot;)`)
 
-## 6. Voice &amp; Audio Pipeline Specs
+## 7. Voice &amp; Audio Pipeline Specs
 - **Model &amp; Format:** ElevenLabs `eleven_v4_turbo`, `pcm_24000`, Voice ID `A48Y4xFQ2YpCgXhLXguK` (`stability: 0.50–0.52`, `similarity_boost: 0.75`, `style: 0.20–0.25`; intimate Tender Moments scenes use `stability: 0.55`, `style: 0.18`)
 - **Mastering &amp; Packing:** `-2.5 dB` high-shelf @ `5.5 kHz`, `-19.5 dBFS` active RMS, `-3.5 dBFS` soft-knee ceiling -&gt; `xwmaencode.exe -b 48000` + `LipGenerator.exe` (16 kHz mono WAV) -&gt; FUZE v1 `.fuz`.</pre>
         </details>
@@ -657,7 +680,7 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
           <div>
             <div class="eyebrow">Pipeline &amp; Engine Standards</div>
             <h3>Shared Audio, .fuz &amp; xEdit Rules</h3>
-            <p class="mr-panel-sub">Quick technical gotchas if you're generating matching voice lines, adding new dialogue topics, or building zero-master ESL add-ons.</p>
+            <p class="mr-panel-sub">Quick technical gotchas if you're generating matching voice lines, adding new dialogue topics, translating plugins, or building zero-master ESL add-ons.</p>
           </div>
           <div class="mr-panel-actions">
             <button type="button" class="mr-action-btn" data-copy-target="copySharedCheat">Copy Cheat Sheet</button>
@@ -673,6 +696,8 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
               <tr><td><strong>Skyrim SE PNAM Heads</strong></td><td>Always write an explicit <code>PNAM = 00000000</code> subrecord on the logical head INFO of every multi-INFO topic, and set <code>Random End = 1</code> on the last INFO of each conditioned priority tier so higher tiers never bleed downward.</td></tr>
               <tr><td><strong>ESL Plugin Detection (SKSE)</strong></td><td><code>Game.GetModByName()</code> always returns <code>255</code> for ESL plugins in <code>FE</code> slots—always check both <code>Game.GetModByName(name) != 255</code> and <code>Game.GetLightModByName(name) &gt;= 0 &amp;&amp; != 65535</code>.</td></tr>
               <tr><td><strong>Zero-Master OStim &amp; MCM Bridges</strong></td><td>Compile OStim Standalone 7.x bridges against the official <code>OThread.psc</code> header (default params bake into <code>.pex</code> bytecode) and never ship <code>OThread.psc</code>/<code>.pex</code>. For zero-master MCM Helper v2 quests, use <code>slider</code> / <code>toggle</code> for <code>GlobalValue</code> writes and <code>function</code> (not <code>functionName</code>) on <code>CallFunction</code> actions.</td></tr>
+              <tr><td><strong>UTF-8 Localization ESLs</strong></td><td>Launch SSEEdit with <code>-cp:utf-8</code> when building translation patches (e.g. <code>ElowenFollower_DE.esp</code>), flag as HEDR 1.70 ESL (zero slots, works on 1.5.97 &amp; 1.6.x without BEES), and avoid <code>NPC_</code> overrides so FaceGen, hair, and AI packages stay untouched.</td></tr>
+              <tr><td><strong>VMAD Script Properties (.pas)</strong></td><td>Never delete <code>Properties</code> on a VMAD <code>Script</code> struct in SSEEdit Pascal (it cannot be recreated via <code>Add()</code>). Clone a verified Script + Property template, keep slot 0 alive while adding properties, then walk backwards to prune any leftover/duplicate names.</td></tr>
               <tr><td><strong>TalkingActivator CTD Safety</strong></td><td>Always place <code>GetIsID</code> in slot 0 of <code>Quest Dialogue Conditions</code> on Start Game Enabled dialogue quests and strip any blank <code>GetWantBlocking</code> condition slots so activating TalkingActivators (like Alternate Start's Statue of Mara) never dereferences a null Actor.</td></tr>
               <tr><td><strong>Do Not Re-Compact Banter</strong></td><td><code>AruinElowenBanter.esp</code> has locked <code>.fuz</code> FormIDs across <code>00000032</code>–<code>00000A5F</code>. Append any new records at <code>0x000A60+</code> and regenerate <code>.seq</code> via SSEEdit <em>Other &rarr; Create SEQ File</em>.</td></tr>
             </tbody>
@@ -685,11 +710,13 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 - FUZ naming: truncate ONLY if len(QuestID) + len(TopicID) &gt; 25 -&gt; Quest[:10]_Topic[:15]_FORMID_N.fuz
 - FUZ FormID mask: $00000FFF (ESL: AruinElowenBanter.esp) | $00FFFFFF (ESP: ElowenFollower.esp, AruinFollower.esp)
 - Audio mastering: pcm_24000 -&gt; -2.5 dB shelf @ 5.5 kHz, -19.5 dBFS active RMS, -3.5 dBFS soft-knee ceiling -&gt; xwmaencode -b 48000
-- Lip-sync: 16-bit 16 kHz mono WAV + strip [tags] + normalize em-dashes to " - " -&gt; LipGenerator.exe (cwd=LIPGEN_DIR, single-threaded lock)
+- Lip-sync: 16-bit 16 kHz mono WAV + strip [tags] + normalize em-dashes to &quot; - &quot; -&gt; LipGenerator.exe (cwd=LIPGEN_DIR, single-threaded lock)
 - Skyrim SE PNAM head: always write explicit PNAM = 00000000 on logical head INFO + Random End = 1 per tier
 - SKSE ESL check: (Game.GetModByName(p) != 255) || (Game.GetLightModByName(p) &gt;= 0 &amp;&amp; Game.GetLightModByName(p) != 65535)
 - OStim 7.x bridges: compile against official OThread.psc (never ship OThread.psc/.pex); Skyrim.esm-only master
-- Zero-master MCM Helper v2: QUST binding MCM_ConfigBase + SKI_PlayerLoadGameAlias; use "toggle"/"slider" (not "switcher"/"enum") and "function" on CallFunction
+- Zero-master MCM Helper v2: QUST binding MCM_ConfigBase + SKI_PlayerLoadGameAlias; use &quot;toggle&quot;/&quot;slider&quot; (not &quot;switcher&quot;/&quot;enum&quot;) and &quot;function&quot; on CallFunction
+- UTF-8 Localization ESLs: launch SSEEdit with -cp:utf-8, HEDR 1.70 ESL (works on 1.5.97 &amp; 1.6.x without BEES), 0 NPC_ overrides so FaceGen/hair stay untouched
+- VMAD Script Properties in xEdit .pas: clone a verified Script + Object Property template, never let Properties drop to 0 elements, and prune leftover/duplicate names backwards
 - TalkingActivator CTD guard: GetIsID in Quest Dialogue Conditions slot 0; strip all stray GetWantBlocking slots
 - SSEEdit .pas SCEN topic path: Dialogue\DATA (translate all FormIDs via LoadOrderFormIDtoFileFormID)</pre>
         </details>
@@ -704,6 +731,6 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 
   <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
 
-<script src="js/resources.js"></script>
+  <script src="js/resources.js"></script>
 </body>
 </html>
