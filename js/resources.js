@@ -1,7 +1,8 @@
 /**
- * Hafest-Works Modder Resources — Tabs, Hash Deep-Links & Copy-to-Clipboard
+ * Hafest-Works Modder Resources — Tabs, Hash Deep-Links, Copy-to-Clipboard & Visit Tracker
  */
 (function () {
+  const VISIT_API_URL = "https://script.google.com/macros/s/AKfycbw5jgSbFaAK15qrjShDemlfkU8MNjKdIqTOsoW3EsUZVubldThzEcn5dTsR7H4S4S6ogA/exec";
   const tabBtns = document.querySelectorAll(".mr-tab-btn");
   const panels = document.querySelectorAll(".mr-panel");
 
@@ -81,4 +82,21 @@
       if (el) copyText(el.textContent || "", btn);
     });
   });
+
+  // Hidden Session Visit Tracker
+  (function trackVisit() {
+    if (!VISIT_API_URL) return;
+    const page = location.pathname || "/community.html";
+    const key = "elowen_visited_" + page;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch (_) {}
+    fetch(VISIT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "visit", page }),
+      keepalive: true,
+    }).catch(() => {});
+  })();
 })();

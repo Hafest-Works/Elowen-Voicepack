@@ -1,17 +1,16 @@
 /**
  * Aruin the Lilmothiit — Follower Page Interactive Logic
  * Handles:
- *  - Interactive Talk Hub Preview
- *  - Filterable 22-Quest Coverage (Main Quest + Civil War)
- *  - Copy-to-Clipboard for Beta Test Console Commands
- *  - Optional Live Download Tracker & Comments (Google Apps Script)
+ * - Interactive Talk Hub Preview
+ * - Filterable 22-Quest Coverage (Main Quest + Civil War)
+ * - Copy-to-Clipboard for Console Commands
+ * - Live Download Tracker, Community Comments & Hidden Visit Tracker (Google Apps Script)
  */
 (function () {
-  // Optional: Paste a dedicated Google Apps Script Web App URL for Aruin's
-  // own download counter & comments sheet (leave empty to keep Elowen's sheet separate).
-  const APPS_SCRIPT_URL = "";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5jgSbFaAK15qrjShDemlfkU8MNjKdIqTOsoW3EsUZVubldThzEcn5dTsR7H4S4S6ogA/exec";
+  const BOARD_KEY = "aruin";
   const COOLDOWN_MS = 30000;
-  const DOWNLOAD_STORAGE_KEY = "aruin_v10_dl_tracked";
+  const DOWNLOAD_STORAGE_KEY = "aruin_dl_tracked";
 
   // 1. Copy-to-Clipboard for Console Commands
   document.querySelectorAll(".ef-copy-btn").forEach((btn) => {
@@ -140,7 +139,7 @@
     });
   });
 
-  // 4. Optional Download Tracker & Comments (Google Apps Script)
+  // 4. Live Download Tracker & Community Comments (Google Apps Script)
   const downloadCountEls = document.querySelectorAll("[data-download-count]");
   const downloadLinks = document.querySelectorAll("[data-track-download]");
   const commentsListEl = document.getElementById("efCommentsList");
@@ -177,7 +176,7 @@
     if (len === 0) {
       const empty = document.createElement("div");
       empty.className = "ef-comments-empty";
-      empty.textContent = "No beta comments yet. Be the first to share feedback on Aruin v1.0!";
+      empty.textContent = "No comments yet. Be the first to share feedback on Aruin!";
       commentsListEl.appendChild(empty);
       return;
     }
@@ -193,7 +192,7 @@
       author.textContent = item.name || "Anonymous";
       const tag = document.createElement("span");
       tag.className = "ef-comment-tag";
-      tag.textContent = item.tag || "Aruin v1.0 Beta";
+      tag.textContent = item.tag || "General Feedback";
       authorWrap.appendChild(author);
       authorWrap.appendChild(tag);
       const dateEl = document.createElement("time");
@@ -216,17 +215,13 @@
   }
 
   async function loadLiveData() {
-    if (!APPS_SCRIPT_URL) {
-      downloadCountEls.forEach((el) => (el.textContent = "Beta"));
-      if (commentsCountEl) commentsCountEl.textContent = "Beta Hub";
-      if (commentsListEl) {
-        commentsListEl.innerHTML =
-          '<div class="ef-comments-empty">Beta comments for Aruin will appear here once connected in <code>js/aruin.js</code>. In the meantime, feel free to leave notes on the <a class="ef-inline-link" href="follower.html#followerComments">Elowen feedback board</a>!</div>';
-      }
-      return;
-    }
+    if (!APPS_SCRIPT_URL) return;
     try {
-      const res = await fetch(APPS_SCRIPT_URL, { method: "GET", cache: "no-store" });
+      const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
+      const res = await fetch(
+        `${APPS_SCRIPT_URL}${sep}action=comments&board=${BOARD_KEY}&_t=${Date.now()}`,
+        { method: "GET", cache: "no-store" }
+      );
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "Failed to load data.");
       updateDownloadDisplay(data.downloads);
@@ -250,7 +245,7 @@
       fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "download" }),
+        body: JSON.stringify({ action: "download", board: BOARD_KEY }),
         keepalive: true,
       })
         .then((r) => r.json())
@@ -267,7 +262,7 @@
     commentForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!APPS_SCRIPT_URL) {
-        setFeedback("Connect Aruin's Apps Script URL in js/aruin.js to enable direct posting here.", "error");
+        setFeedback("Comments endpoint is not configured.", "error");
         return;
       }
       const lastPost = Number(localStorage.getItem("aruin_last_comment_ts") || 0);
@@ -276,7 +271,7 @@
         return;
       }
       const name = (document.getElementById("efCommentName")?.value || "").trim();
-      const tag = (document.getElementById("efCommentTag")?.value || "Aruin v1.0 Beta").trim();
+      const tag = (document.getElementById("efCommentTag")?.value || "General Feedback").trim();
       const comment = (document.getElementById("efCommentText")?.value || "").trim();
       const website = (document.getElementById("efCommentWebsite")?.value || "").trim();
       if (name.length < 2) {
@@ -296,7 +291,14 @@
         const res = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "comment", name, tag, comment, website }),
+          body: JSON.stringify({
+            action: "comment",
+            board: BOARD_KEY,
+            name,
+            tag,
+            comment,
+            website,
+          }),
         });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Could not post comment.");
@@ -323,4 +325,21 @@
   }
 
   loadLiveData();
+
+  // 5. Hidden Session Visit Tracker (Main Visits Sheet)
+  (function trackVisit() {
+    if (!APPS_SCRIPT_URL) return;
+    const page = location.pathname || "/aruin.html";
+    const key = "elowen_visited_" + page;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch (_) {}
+    fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "visit", page }),
+      keepalive: true,
+    }).catch(() => {});
+  })();
 })();

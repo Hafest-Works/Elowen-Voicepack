@@ -1,11 +1,13 @@
 /**
- * Hafest-Works Landing Page — 4-Tile Video Controller
+ * Hafest-Works Landing Page — 4-Tile Video Controller & Visit Tracker
  * - Automatically fades in each tile's looping video once its media loads.
  * - Falls back silently to the tile's static poster image if a video file
  *   hasn't been uploaded to videos/ yet.
  * - Respects prefers-reduced-motion and provides a Pause/Play toggle.
+ * - Tracks session visits into the shared Google Sheet Visits tab.
  */
 (function () {
+  const VISIT_API_URL = "https://script.google.com/macros/s/AKfycbw5jgSbFaAK15qrjShDemlfkU8MNjKdIqTOsoW3EsUZVubldThzEcn5dTsR7H4S4S6ogA/exec";
   const tiles = document.querySelectorAll(".hub-tile");
   const toggleBtn = document.getElementById("hubMotionToggle");
   const reduceMotion =
@@ -71,4 +73,21 @@
       applyPlaybackState();
     });
   }
+
+  // Hidden Session Visit Tracker
+  (function trackVisit() {
+    if (!VISIT_API_URL) return;
+    const page = location.pathname || "/";
+    const key = "elowen_visited_" + page;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch (_) {}
+    fetch(VISIT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "visit", page }),
+      keepalive: true,
+    }).catch(() => {});
+  })();
 })();

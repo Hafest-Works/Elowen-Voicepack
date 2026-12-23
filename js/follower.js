@@ -1,17 +1,17 @@
 /**
  * Elowen the Lilmothiit — Follower Page Interactive Logic
  * Handles:
- *  - Talk Hub Preview
- *  - Filterable 22-Quest Coverage
- *  - Live Download Tracker (Google Apps Script)
- *  - Community Comments (Google Apps Script + Google Sheets)
+ * - Talk Hub Preview
+ * - Filterable 22-Quest Coverage
+ * - Live Download Tracker (Google Apps Script)
+ * - Community Comments (Google Apps Script + Google Sheets)
+ * - Hidden Session Visit Tracker (Main Visits Sheet)
  */
 (function () {
-  // =========================================================================
-  // CONFIGURATION: Paste your deployed Google Apps Script Web App URL below
-  // (ends in /exec). Leave empty until deployed to see setup hint.
-  // =========================================================================
+  // Elowen's existing comments & downloads Web App URL (kept untouched so all prior comments stay intact)
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9zPlNKlg3xngV-NPO1KSazy4cJ02x7n1LsVbbrnkavoIyLpHuWrGl8d8naZWLJDeveQ/exec";
+  // Main Hub Apps Script URL (for unified site-wide Visits tab)
+  const VISIT_API_URL = "https://script.google.com/macros/s/AKfycbw5jgSbFaAK15qrjShDemlfkU8MNjKdIqTOsoW3EsUZVubldThzEcn5dTsR7H4S4S6ogA/exec";
 
   const COOLDOWN_MS = 30000; // 30s client-side cooldown between comments
   const DOWNLOAD_STORAGE_KEY = "elowen_v14_dl_tracked";
@@ -166,7 +166,7 @@
     if (!Array.isArray(comments) || comments.length === 0) {
       const empty = document.createElement("div");
       empty.className = "ef-comments-empty";
-      empty.textContent = "No comments yet. Be the first to share feedback on Elowen v1.4!";
+      empty.textContent = "No comments yet. Be the first to share feedback on Elowen!";
       commentsListEl.appendChild(empty);
       return;
     }
@@ -187,7 +187,7 @@
 
       const tag = document.createElement("span");
       tag.className = "ef-comment-tag";
-      tag.textContent = item.tag || "v1.4 Public Beta";
+      tag.textContent = item.tag || "General Feedback";
 
       authorWrap.appendChild(author);
       authorWrap.appendChild(tag);
@@ -237,13 +237,11 @@
   function trackDownloadClick() {
     if (!APPS_SCRIPT_URL) return;
 
-    // Avoid inflating count on repeated double-clicks in the same session
     try {
       if (sessionStorage.getItem(DOWNLOAD_STORAGE_KEY) === "1") return;
       sessionStorage.setItem(DOWNLOAD_STORAGE_KEY, "1");
     } catch (_) {}
 
-    // Optimistic UI update
     if (typeof currentDownloads === "number") {
       updateDownloadDisplay(currentDownloads + 1);
     }
@@ -284,7 +282,7 @@
       }
 
       const name = (document.getElementById("efCommentName")?.value || "").trim();
-      const tag = (document.getElementById("efCommentTag")?.value || "v1.4 Public Beta").trim();
+      const tag = (document.getElementById("efCommentTag")?.value || "General Feedback").trim();
       const comment = (document.getElementById("efCommentText")?.value || "").trim();
       const website = (document.getElementById("efCommentWebsite")?.value || "").trim();
 
@@ -341,4 +339,23 @@
   }
 
   loadLiveData();
+
+  // -------------------------------------------------------------------------
+  // 4. Hidden Session Visit Tracker (Main Visits Sheet)
+  // -------------------------------------------------------------------------
+  (function trackVisit() {
+    if (!VISIT_API_URL) return;
+    const page = location.pathname || "/follower.html";
+    const key = "elowen_visited_" + page;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch (_) {}
+    fetch(VISIT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "visit", page }),
+      keepalive: true,
+    }).catch(() => {});
+  })();
 })();

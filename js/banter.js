@@ -1,10 +1,13 @@
 /**
  * Elowen & Aruin — Cousin Banter Patch Interactive Logic
  * Handles:
- *  - Interactive Two-Speaker Banter Preview
- *  - Copy-to-Clipboard for Beta Test Console Commands
+ * - Interactive Two-Speaker Banter Preview
+ * - Copy-to-Clipboard for Console Commands
+ * - Hidden Session Visit Tracker (Main Visits Sheet)
  */
 (function () {
+  const VISIT_API_URL = "https://script.google.com/macros/s/AKfycbw5jgSbFaAK15qrjShDemlfkU8MNjKdIqTOsoW3EsUZVubldThzEcn5dTsR7H4S4S6ogA/exec";
+
   // 1. Copy-to-Clipboard for Console Commands
   document.querySelectorAll(".ef-copy-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -192,4 +195,21 @@
       renderExchange(entry);
     });
   });
+
+  // 3. Hidden Session Visit Tracker
+  (function trackVisit() {
+    if (!VISIT_API_URL) return;
+    const page = location.pathname || "/banter.html";
+    const key = "elowen_visited_" + page;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch (_) {}
+    fetch(VISIT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "visit", page }),
+      keepalive: true,
+    }).catch(() => {});
+  })();
 })();
