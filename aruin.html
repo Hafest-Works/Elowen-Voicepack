@@ -122,6 +122,54 @@
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
+    <!-- UPCOMING PATCH: PLAYER NAME REQUEST -->
+    <section class="ef-panel-card" id="nameRequest" aria-label="Request Your Character Name">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Upcoming Patch · Custom Player Names</div>
+          <h2>Have Aruin Call You by Name <span class="ef-count-pill" id="efNameRequestCount">Open</span></h2>
+          <p class="ef-copy">In an upcoming update, Aruin will be able to call your character by name—automatically recognizing your character or letting you pick anytime from a clean MCM Helper dropdown. Request your name below so we can build the voice bank around the names players actually use (female, male, gender-neutral, lore names, and pet names are all welcome).</p>
+        </div>
+        <span class="sync-badge">Google Sheets Sync</span>
+      </div>
+
+      <form class="ef-comment-form" id="efNameRequestForm" novalidate>
+        <div class="ef-comment-form-row">
+          <div class="ef-field">
+            <label for="efNameRequestInput">Requested Name *</label>
+            <input type="text" id="efNameRequestInput" name="requestedName" placeholder="e.g. Elena, Marcus, Rowan, Astrid..." maxlength="40" required />
+          </div>
+          <div class="ef-field">
+            <label for="efNameRequestType">Type</label>
+            <select id="efNameRequestType" name="nameType">
+              <option value="Character Name">Character Name</option>
+              <option value="Pet Name / Title">Pet Name / Title</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ef-hp" aria-hidden="true">
+          <label for="efNameRequestWebsite">Website</label>
+          <input type="text" id="efNameRequestWebsite" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="ef-field">
+          <label for="efNameRequestPronounce">Pronunciation Hint (Optional)</label>
+          <input type="text" id="efNameRequestPronounce" name="pronunciation" placeholder="e.g. eh-LAY-nuh — helpful for fantasy or uncommon names" maxlength="80" />
+        </div>
+
+        <div class="ef-comment-actions">
+          <button type="submit" class="ef-download-btn ef-download-sm" id="efNameRequestSubmit">Request Name</button>
+          <div class="ef-feedback" id="efNameRequestFeedback" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <p class="ef-note">Duplicate requests count as votes—the most requested names will go in first, with more added in follow-up patches.</p>
+      <p class="ef-note" id="efNameRequestPopular" style="display: none;"></p>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
     <!-- THREADS OF THE NORTH STORY, LORE & AFTERCARE SHOWCASE -->
     <section class="ef-panel-card" id="threadsOfTheNorth" aria-label="Threads of the North Expansion">
       <div class="ef-section-head">

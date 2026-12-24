@@ -4,7 +4,7 @@
  * - Interactive Talk Hub Preview
  * - Filterable 22-Quest Coverage (Main Quest + Civil War)
  * - Copy-to-Clipboard for Console Commands
- * - Live Download Tracker, Community Comments & Hidden Visit Tracker (Google Apps Script)
+ * - Live Download Tracker, Community Comments, Player Name Requests & Hidden Visit Tracker (Google Apps Script)
  */
 (function () {
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5jgSbFaAK15qrjShDemlfkU8MNjKdIqTOsoW3EsUZVubldThzEcn5dTsR7H4S4S6ogA/exec";
@@ -342,4 +342,175 @@
       keepalive: true,
     }).catch(() => {});
   })();
+
+  // 6. Upcoming Patch: Player Name Request Form (Google Apps Script)
+  const nameReqForm = document.getElementById("efNameRequestForm");
+  const nameReqInput = document.getElementById("efNameRequestInput");
+  const nameReqType = document.getElementById("efNameRequestType");
+  const nameReqPronounce = document.getElementById("efNameRequestPronounce");
+  const nameReqWebsite = document.getElementById("efNameRequestWebsite");
+  const nameReqSubmit = document.getElementById("efNameRequestSubmit");
+  const nameReqFeedback = document.getElementById("efNameRequestFeedback");
+  const nameReqCountEl = document.getElementById("efNameRequestCount");
+  const nameReqPopularEl = document.getElementById("efNameRequestPopular");
+
+  const NAME_REQ_COOLDOWN_MS = 10000;
+  const NAME_REQ_VOTED_KEY = "aruin_requested_names_v1";
+
+  function setNameReqFeedback(msg, type) {
+    if (!nameReqFeedback) return;
+    nameReqFeedback.textContent = msg;
+    nameReqFeedback.className = "ef-feedback" + (type ? " ef-feedback-" + type : "");
+  }
+
+  function getVotedNameKeys() {
+    try {
+      const raw = localStorage.getItem(NAME_REQ_VOTED_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveVotedNameKey(key) {
+    try {
+      const list = getVotedNameKeys();
+      if (!list.includes(key)) {
+        list.push(key);
+        localStorage.setItem(NAME_REQ_VOTED_KEY, JSON.stringify(list.slice(-100)));
+      }
+    } catch (_) {}
+  }
+
+  function renderNameRequestsSummary(data) {
+    const names = Array.isArray(data && data.names) ? data.names : [];
+    const count = names.length;
+
+    if (nameReqCountEl) {
+      if (count === 0) {
+        nameReqCountEl.textContent = "Open";
+      } else {
+        nameReqCountEl.textContent = count + (count === 1 ? " Name" : " Names");
+      }
+    }
+
+    if (nameReqPopularEl) {
+      if (count === 0) {
+        nameReqPopularEl.style.display = "none";
+        nameReqPopularEl.textContent = "";
+      } else {
+        const top = names.slice(0, 10).map((item) => {
+          const votes = Number(item.votes) || 1;
+          return votes > 1 ? `${item.name} (${votes})` : item.name;
+        });
+        nameReqPopularEl.textContent = "Most requested so far: " + top.join(", ") + (count > 10 ? " ..." : "");
+        nameReqPopularEl.style.display = "";
+      }
+    }
+  }
+
+  async function loadNameRequests() {
+    if (!APPS_SCRIPT_URL || !nameReqForm) return;
+    try {
+      const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
+      const res = await fetch(
+        `${APPS_SCRIPT_URL}${sep}action=name_requests&_t=${Date.now()}`,
+        { method: "GET", cache: "no-store" }
+      );
+      const data = await res.json();
+      if (data && data.ok) {
+        renderNameRequestsSummary(data);
+      }
+    } catch (_) {
+      // Non-blocking: form stays usable even if initial summary fetch fails
+    }
+  }
+
+  if (nameReqForm) {
+    nameReqForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!APPS_SCRIPT_URL) {
+        setNameReqFeedback("Name request endpoint is not configured.", "error");
+        return;
+      }
+
+      const lastReq = Number(localStorage.getItem("aruin_last_name_req_ts") || 0);
+      if (Date.now() - lastReq < NAME_REQ_COOLDOWN_MS) {
+        setNameReqFeedback("Please wait a few seconds before submitting another name.", "error");
+        return;
+      }
+
+      const requestedName = (nameReqInput ? nameReqInput.value : "").trim().replace(/\s+/g, " ");
+      const nameType = (nameReqType ? nameReqType.value : "Character Name").trim();
+      const pronunciation = (nameReqPronounce ? nameReqPronounce.value : "").trim().replace(/\s+/g, " ");
+      const website = (nameReqWebsite ? nameReqWebsite.value : "").trim();
+
+      if (requestedName.length < 2) {
+        setNameReqFeedback("Please enter a name (at least 2 characters).", "error");
+        return;
+      }
+      if (requestedName.length > 40) {
+        setNameReqFeedback("Please keep the requested name under 40 characters.", "error");
+        return;
+      }
+
+      const voteKey = requestedName.toLowerCase() + "|" + nameType.toLowerCase();
+      if (getVotedNameKeys().includes(voteKey)) {
+        setNameReqFeedback(`You already requested "${requestedName}" — feel free to suggest another name!`, "error");
+        return;
+      }
+
+      if (nameReqSubmit) {
+        nameReqSubmit.disabled = true;
+        nameReqSubmit.textContent = "Sending...";
+      }
+      setNameReqFeedback("", "");
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "name_request",
+            requestedName,
+            nameType,
+            pronunciation,
+            website,
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Could not submit name request.");
+
+        try {
+          localStorage.setItem("aruin_last_name_req_ts", String(Date.now()));
+        } catch (_) {}
+        saveVotedNameKey(voteKey);
+
+        nameReqForm.reset();
+        const displayName = data.name || requestedName;
+        if (data.duplicate) {
+          setNameReqFeedback(
+            `Thanks! Added your vote for "${displayName}" (now at ${data.votes} requests).`,
+            "success"
+          );
+        } else {
+          setNameReqFeedback(
+            `Thanks! "${displayName}" has been added to the request list.`,
+            "success"
+          );
+        }
+        await loadNameRequests();
+      } catch (err) {
+        setNameReqFeedback(err.message || "Error submitting request. Please try again.", "error");
+      } finally {
+        if (nameReqSubmit) {
+          nameReqSubmit.disabled = false;
+          nameReqSubmit.textContent = "Request Name";
+        }
+      }
+    });
+
+    loadNameRequests();
+  }
 })();
