@@ -12,6 +12,8 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 - **Voice Folders (2,607 `.fuz` files total):**
   - `Sound\Voice\AruinElowenBanter.esp\AruinVoiceType\` (1,314 files)
   - `Sound\Voice\AruinElowenBanter.esp\ElowenVoiceType\` (1,293 files)
+- **Optional German Localization ESL:**
+  - `AruinElowenBanter_DE.esp` (HEDR 1.71 ESL, 0 plugin slots, 2,612 audited strings, 2,608 overrides, 0 `NPC_`/`SCEN` overrides, 0 SSEEdit errors across 2,642 records; requires BEES on Skyrim 1.5.97; all English `.fuz` voices stay untouched)
 
 ## 2. Quests & Papyrus Scripts
 | Quest EditorID | Priority | Attached Script (on `PlayerAlias`) | Purpose |
@@ -49,4 +51,5 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 1. **`.fuz` Filename Truncation Rule:** Truncate ONLY when `len(QuestID) + len(TopicID) > 25` -> `Quest[:10]_Topic[:15]_FORMID_RespNum.fuz`. When `<= 25`, keep the full prefix. Mask FormID with `$00000FFF` (ESL) or `$00FFFFFF` (non-ESL).
 2. **Skyrim SE `PNAM` Head Rule:** Always write an explicit `PNAM = 00000000` subrecord on the logical head INFO of every multi-INFO topic (missing `PNAM` on an appended INFO causes Skyrim SE to push it to the bottom).
 3. **xEdit `.pas` `SCEN` Dialogue Action Path:** In SSEEdit 4.1.5+, scene topic links live at `Dialogue\DATA` (not bare `DATA`), and written FormIDs in `CTDA` / `PNAM` must be converted via `LoadOrderFormIDtoFileFormID()` so master indices never swap.
-4. **Always Regenerate `.seq`:** After adding or editing Start Game Enabled quests or dialogue topics, run SSEEdit **Other -> Create SEQ File** and include `Seq\AruinElowenBanter.seq`.
+4. **Pure-String ESL Local FormIDs:** On `0xFE` light plugins, extract the 3-hex-digit local offset (`00000xxx`) via string slicing in JvInterpreter to avoid 32-bit signed integer overflow when exporting/injecting translation CSVs.
+5. **Always Regenerate `.seq`:** After adding or editing Start Game Enabled quests or dialogue topics, run SSEEdit **Other -> Create SEQ File** and include `Seq\AruinElowenBanter.seq`.
