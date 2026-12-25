@@ -1,4 +1,4 @@
-# Elowen Follower (`ElowenFollower.esp`) — Modder Reference
+# Elowen Follower (`ElowenFollower.esp`) — Modder Reference (v1.6.2)
 
 Open Source: *"Take what you need, build something greater."*
 You are free to dissect, patch, translate, or build add-ons on top of `ElowenFollower.esp`. Third-party visual assets remain under their original authors' permissions.
@@ -23,12 +23,12 @@ You are free to dissect, patch, translate, or build add-ons on top of `ElowenFol
 | Quest EditorID | Local FormID | Priority | Purpose & Scripts |
 | :--- | :--- | ---: | :--- |
 | `ElowenFollowerQuest` | — | 70 | Core standalone follower commands & 6-slot `ElowenAlias` package stack |
-| `ElowenQuestAwareness` | `xx01F7B2` | 65 | 22-quest commentary (14 Main Quest + 8 College) on `ElowenQAIdle` (`TIF_ElowenQA_Set`) |
+| `ElowenQuestAwareness` | `xx01F7B2` | 65 | 22-quest commentary (14 Main Quest + 8 College) on `ElowenQAIdle` (`TIF_ElowenQA_Set`; QDC gated on `ElowenVoiceQuiet == 0`) |
 | `ElowenRomance` | — | 62 | Romance 0–4 & Stage 3+ Heat Cycle (`ElowenRomanceController`, `ElowenHeatCycleScript`) |
 | `ElowenCore` | `xx01002F` | 60 | `ElowenHello` & `ElowenGoodbye` (gated on `ElowenFollowState == 1`, 1.0h cooldown) |
 | `ElowenTalkHub` | `xx01A63D` | 60 | `ElowenTalkBackstory`, `ElowenTalkBanter`, `ElowenTalkQuest`, `ElowenTalkExit` |
 | `ElowenProgressionQuest` | `xx024A69` | 55 | Traveler Growth & Traits (`ElowenProgressionScript`, `ElowenProgressionPlayerAlias`, `TIF_ElowenLocProgress` across 2,201 `ElowenRadiantIdle` INFOs) + MCM Follow Distance & Summon Power |
-| `ElowenRadiantQuest` | `xx00FB09` | 50 | `ElowenRadiantIdle` (2,201 vanilla location & radiant lines) |
+| `ElowenRadiantQuest` | `xx00FB09` | 50 | `ElowenRadiantIdle` (2,201 vanilla location & radiant lines; QDC gated on `ElowenVoiceQuiet == 0`) |
 | `ElowenMCMQuest` | `xx024A1A` | 50 | Zero-master MCM Helper quest (`MCM_ConfigBase` + `SKI_PlayerLoadGameAlias`, 15 live controls + 2 action buttons) |
 
 **6-Slot `ElowenAlias` AI Package Stack (Top-to-Bottom Priority):**
@@ -52,6 +52,7 @@ Use `xx` as the active load-order prefix of `ElowenFollower.esp` (or `ElowenFoll
 | `ElowenLastCommentID` | `xx01F7B1` | `0` | Handoff ID from `ElowenQAIdle` to `ElowenTalkQuest` follow-up |
 | `ElowenIdleChance` | `xx01F907` | `100` | Solo radiant/location chatter probability (`0`–`100`, MCM-wired) |
 | `ElowenQAEnabled` | `xx01F908` | `1` | Quest commentary toggle (`0` = Off, `1` = On, MCM-wired) |
+| `ElowenVoiceQuiet` | *(lookup by EDID)* | `0` | v1.6.2 Cross-Mod Speech Coordinator quiet gate (`0` = Free, `1` = Held by `AruinElowenBanter.esp` v1.2 while Aruin/Player speaks; stays `0` standalone) |
 | `ElowenHeatActive` | `xx01F909` | `0` | `1` while Stage 3+ Heat Cycle is active |
 | `ElowenHeatNextDay` | `xx01F90A` | `0` | Next scheduled heat cycle in-game day (`GameDaysPassed`) |
 | `ElowenHeatEnabled` | `xx01F90B` | `1` | Heat cycle master toggle (`0` = Off, `1` = On, MCM-wired) |
@@ -83,4 +84,4 @@ Tracks unique spoken `ElowenRadiantIdle` lines in an O(1) bit-packed `Int[80]` a
 - **ElevenLabs Public Voice:** `"Elowen"` (Voice ID: `3bMMFnv44fDwVPsFtKwZ`)
 - **Model & Format:** `eleven_v4_turbo`, `pcm_24000` (24 kHz 16-bit mono WAV)
 - **Voice Settings:** `stability: 0.45`, `similarity_boost: 0.75`, `style: 0.35` *(for loud/exclamatory lines, `stability: 0.50`, `style: 0.20` prevents top-end breakup)*
-- **Mastering & Packing:** `-2.5 dB` high-shelf @ `5.5 kHz`, `-19.5 dBFS` active-speech RMS, `-3.5 dBFS` soft-knee ceiling -> `xwmaencode.exe -b 48000` + `LipGenerator.exe` (16 kHz mono WAV, `[tags]` stripped) -> FUZE v1 `.fuz`.
+- **Mastering & Packing:** `-2.5 dB` high-shelf @ `5.5 kHz`, `-19.5 dBFS` active-speech RMS, `6 ms` lookahead envelope limiter @ `-1.5 dBFS` -> `xwmaencode.exe -b 48000` + `LipGenerator.exe` (16 kHz mono WAV, `[tags]` stripped) -> FUZE v1 `.fuz`.
