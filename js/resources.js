@@ -6,7 +6,8 @@
  *  - Hidden Session Visit Tracker
  */
 (function () {
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5jgSbFaAK15qrjShDemlfkU8MNjKdIqTOsoW3EsUZVubldThzEcn5dTsR7H4S4S6ogA/exec";
+  const TRANSLATIONS_API_URL = "https://script.google.com/macros/s/AKfycbwDRXu1YZTzQmDWjsng00FAi4AQq4VHwZC_4_NdVUinFOIRyI_47g7HedK5ri4NDN9uFw/exec";
+  const VISIT_API_URL = "https://script.google.com/macros/s/AKfycbw5jgSbFaAK15qrjShDemlfkU8MNjKdIqTOsoW3EsUZVubldThzEcn5dTsR7H4S4S6ogA/exec";
   const MAX_CSV_BYTES = 5 * 1024 * 1024; // 5 MB safety cap
   const UPLOAD_COOLDOWN_MS = 30000;
 
@@ -498,7 +499,7 @@
       showFeedback("Uploading your translation CSV to Google Drive...", "");
 
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
+        const res = await fetch(TRANSLATIONS_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload),
@@ -537,8 +538,8 @@
 
     // Optional: load newly approved community translations from Google Sheets
     const dynamicList = document.getElementById("trDynamicTranslations");
-    if (dynamicList && APPS_SCRIPT_URL) {
-      fetch(APPS_SCRIPT_URL + "?action=translations")
+    if (dynamicList && TRANSLATIONS_API_URL) {
+      fetch(TRANSLATIONS_API_URL + "?action=translations")
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
@@ -594,14 +595,14 @@
   // 4. Hidden Session Visit Tracker
   // =========================================================================
   (function trackVisit() {
-    if (!APPS_SCRIPT_URL) return;
+    if (!VISIT_API_URL) return;
     const page = location.pathname || "/community.html";
     const key = "elowen_visited_" + page;
     try {
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
     } catch (_) {}
-    fetch(APPS_SCRIPT_URL, {
+    fetch(VISIT_API_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: "visit", page }),
