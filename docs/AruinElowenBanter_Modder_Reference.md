@@ -7,7 +7,7 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 - **Plugin:** `AruinElowenBanter.esp`
 - **Header & Format:** **HEDR `1.71`** ESL-flagged plugin (**2,694 / 4,095** extended ESL record cap; requires **Backported Extended ESL Support / BEES** on Skyrim 1.5.97; native on Skyrim 1.6.1130+).
 - **Locked Base FormID Range:** `00000032` – `00000A5F` (v1.0/v1.1 base) + `00000A60+` (v1.2 Oswin, Family & Speech Coordinator). **Do NOT re-compact** if preserving existing `.fuz` audio — always append new records at the end.
-- **Masters:** `Skyrim.esm`, `Update.esm`, `Dawnguard.esm`, `HearthFires.esm`, `Dragonborn.esm`, `ElowenFollower.esp` (v1.6.2+), `AruinFollower.esp` (v1.3+).
+- **Masters:** `Skyrim.esm`, `Update.esm`, `Dawnguard.esm`, `HearthFires.esm`, `Dragonborn.esm`, `ElowenFollower.esp` (v1.6.2+ / v1.7), `AruinFollower.esp` (v1.3+).
 - **`.fuz` FormID Mask:** `$00000FFF` (ESL 12-bit mask).
 - **Voice Folders (2,622 `.fuz` files total):**
   - `Sound\Voice\AruinElowenBanter.esp\AruinVoiceType\` (**1,323** files)

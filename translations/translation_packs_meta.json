@@ -1,22 +1,22 @@
 {
-  "generated_utc": "2026-12-26 08:30 UTC",
+  "generated_utc": "2026-12-26 12:46 UTC",
   "encoding": "UTF-8 with BOM (utf-8-sig)",
   "packs": [
     {
       "stem": "ElowenFollower",
       "plugin": "ElowenFollower.esp",
       "display_name": "Elowen — Custom-Voiced Lilmothiit Follower",
-      "version": "1.6.2",
+      "version": "1.7",
       "hedr": "1.70",
       "filename": "ElowenFollower_Translation_Template.csv",
-      "file_size_kb": 747.6,
-      "total_rows": 2866,
-      "core_rows": 2866,
-      "dialogue_rows": 2748,
-      "ui_books_quests_rows": 77,
-      "mcm_rows": 41,
+      "file_size_kb": 804.3,
+      "total_rows": 3089,
+      "core_rows": 3089,
+      "dialogue_rows": 2945,
+      "ui_books_quests_rows": 92,
+      "mcm_rows": 52,
       "optional_namebank_rows": 0,
-      "esp_rows": 2825
+      "esp_rows": 3037
     },
     {
       "stem": "AruinFollower",
