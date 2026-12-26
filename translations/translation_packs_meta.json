@@ -1,0 +1,54 @@
+{
+  "generated_utc": "2026-12-26 08:30 UTC",
+  "encoding": "UTF-8 with BOM (utf-8-sig)",
+  "packs": [
+    {
+      "stem": "ElowenFollower",
+      "plugin": "ElowenFollower.esp",
+      "display_name": "Elowen — Custom-Voiced Lilmothiit Follower",
+      "version": "1.6.2",
+      "hedr": "1.70",
+      "filename": "ElowenFollower_Translation_Template.csv",
+      "file_size_kb": 747.6,
+      "total_rows": 2866,
+      "core_rows": 2866,
+      "dialogue_rows": 2748,
+      "ui_books_quests_rows": 77,
+      "mcm_rows": 41,
+      "optional_namebank_rows": 0,
+      "esp_rows": 2825
+    },
+    {
+      "stem": "AruinFollower",
+      "plugin": "AruinFollower.esp",
+      "display_name": "Aruin — Custom-Voiced Lilmothiit Follower",
+      "version": "1.3",
+      "hedr": "1.70",
+      "filename": "AruinFollower_Translation_Template.csv",
+      "file_size_kb": 873.4,
+      "total_rows": 3770,
+      "core_rows": 2856,
+      "dialogue_rows": 2631,
+      "ui_books_quests_rows": 105,
+      "mcm_rows": 120,
+      "optional_namebank_rows": 914,
+      "esp_rows": 3342
+    },
+    {
+      "stem": "AruinElowenBanter",
+      "plugin": "AruinElowenBanter.esp",
+      "display_name": "Elowen & Aruin — Cousin Banter Patch",
+      "version": "1.2",
+      "hedr": "1.71",
+      "filename": "AruinElowenBanter_Translation_Template.csv",
+      "file_size_kb": 596.3,
+      "total_rows": 2630,
+      "core_rows": 2630,
+      "dialogue_rows": 2623,
+      "ui_books_quests_rows": 7,
+      "mcm_rows": 0,
+      "optional_namebank_rows": 0,
+      "esp_rows": 2630
+    }
+  ]
+}

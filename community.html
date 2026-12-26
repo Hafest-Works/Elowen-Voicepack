@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Community Project &amp; Modder Resources — Elowen, Aruin &amp; Cousin Banter</title>
-  <meta name="description" content="Open-source Community Project &amp; Modder Resources for Elowen Voicepack (125k+ lines / 580+ plugins), ElowenFollower.esp v1.6.2 (2,654 lines), AruinFollower.esp v1.3 (2,796 lines), and AruinElowenBanter.esp v1.2 (2,622 lines) — 8,072 combined core lines, 8,192 German ESL strings, open permissions, creator toolkit, globals, FormIDs, ModEvents, Papyrus APIs, audio specs, and downloadable reference docs." />
+  <meta name="description" content="Open-source Community Project, Community Translations (.csv Download &amp; Upload Hub), and Modder Resources for Elowen Voicepack (125k+ lines / 580+ plugins), ElowenFollower.esp v1.6.2 (2,654 lines), AruinFollower.esp v1.3 (2,796 lines), and AruinElowenBanter.esp v1.2 (2,622 lines) — 8,072 combined core lines, 8,192 German ESL strings, open permissions, creator toolkit, globals, FormIDs, ModEvents, Papyrus APIs, audio specs, and downloadable reference docs." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -36,6 +36,11 @@
       background: rgba(212, 175, 106, 0.2);
       border-color: rgba(212, 175, 106, 0.65);
       transform: translateY(-1px);
+    }
+    .cp-jump-pill-accent {
+      background: rgba(212, 175, 106, 0.18);
+      border-color: rgba(235, 208, 150, 0.65);
+      color: #fff0cc;
     }
     .cp-voice-rows {
       display: flex;
@@ -73,11 +78,12 @@
           <img src="images/art/elowen-portrait.jpg" alt="Elowen" />
         </div>
         <div>
-          <div class="eyebrow">Open Permissions · Creator Toolkit · Modder Reference</div>
+          <div class="eyebrow">Open Permissions · Translations (.csv Hub) · Modder Reference</div>
           <h1>Community Project</h1>
-          <p class="hero-sub">Dissect it, remix it, patch it, or build something entirely new on top of Elowen, Aruin, and the Cousin Banter Patch—no permission gates.</p>
+          <p class="hero-sub">Dissect it, translate it, remix it, patch it, or build something entirely new on top of Elowen, Aruin, and the Cousin Banter Patch—no permission gates.</p>
           <div class="cp-jump-bar" aria-label="Page sections">
             <a class="cp-jump-pill" href="#manifesto">Open-Source Philosophy</a>
+            <a class="cp-jump-pill cp-jump-pill-accent" href="#translations">Translations (.csv Hub)</a>
             <a class="cp-jump-pill" href="#toolkit">Creator Toolkit</a>
             <a class="cp-jump-pill" href="#permissions">What You Can Reuse</a>
             <a class="cp-jump-pill" href="#docs">Downloadable Docs</a>
@@ -105,6 +111,260 @@
       </div>
       <div class="manifesto-note">
         <strong>Voice &amp; Credits Note:</strong> Elowen is voiced using the public <strong>"Elowen"</strong> voice model on ElevenLabs—named intentionally so fellow creators can easily find it and generate matching lines for their own projects. Huge thanks to the <strong>DBReV Pack Maker</strong> and framework authors who made this possible in the first place. Any bundled or referenced third-party assets (KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV, SPVS) remain under their original authors' permissions—see the full credit lists on <a href="follower.html#credits" style="color:#ebd096;">Elowen's page</a> and <a href="aruin.html#credits" style="color:#ebd096;">Aruin's page</a>.
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- SECTION 1.5: Community Translations Hub (Download .csv & Upload-Back) -->
+    <section id="translations" class="tr-section" aria-label="Community Translations Hub">
+      <div class="requests-header">
+        <div>
+          <div class="eyebrow">UTF-8 Spreadsheet Packs · No xEdit Needed · Credited Official FOMOD Option</div>
+          <h2>Community Translations Hub (.csv)</h2>
+          <p class="requests-sub">
+            Want to translate Elowen, Aruin, or Cousin Banter into Japanese, Russian, Chinese, Korean, French, Spanish, or any other language? Download a clean, context-tagged <code>.csv</code> pack below, translate in Google Sheets, Excel, or LibreOffice Calc, and upload it right back—if you don't want to maintain your own Nexus page, I'll compile it into a zero-slot ESL + localized MCM and bundle it straight into the official FOMOD with full credit to you!
+          </p>
+        </div>
+        <span class="sync-badge">UTF-8 BOM · Context-Tagged</span>
+      </div>
+
+      <div class="tr-intl-banner">
+        <strong>Translators worldwide welcome!</strong> 日本語・中文・Русский・한국어・Français・Español・Polski・Português — Every CSV includes <code>Speaker</code>, <code>Quest_Topic</code>, <code>Relationship_Tier</code> (Platonic vs. Stage 2 Courting vs. Stage 3–4 Married), and <code>Scene_Context</code> columns so you always know the exact tone and pronouns without opening an ESP.
+      </div>
+
+      <!-- 3 Download Cards -->
+      <div class="tr-pack-grid">
+        <article class="tr-pack-card">
+          <div>
+            <span class="tr-pack-tag">v1.6.2 · ESP + MCM</span>
+            <h3>ElowenFollower.esp</h3>
+            <p class="tr-pack-desc">All Elowen dialogue, dialogue menu prompts, quests, powers/effects, and her full SkyUI MCM Helper menu.</p>
+            <div class="tr-pack-stats">
+              <span class="tr-stat-chip">2,866 rows</span>
+              <span class="tr-stat-chip">41 MCM</span>
+              <span class="tr-stat-chip">748 KB</span>
+            </div>
+          </div>
+          <a class="tr-dl-btn" href="translations/ElowenFollower_Translation_Template.csv" download>
+            ↓ Download Elowen .csv
+          </a>
+        </article>
+
+        <article class="tr-pack-card">
+          <div>
+            <span class="tr-pack-tag">v1.3 · ESP + Letters + MCM</span>
+            <h3>AruinFollower.esp</h3>
+            <p class="tr-pack-desc">All Aruin dialogue, 10 handwritten letters/notes, 20 core pet names &amp; titles, and his 34-control MCM (plus 914 optional Name Bank rows neatly grouped at the bottom).</p>
+            <div class="tr-pack-stats">
+              <span class="tr-stat-chip">2,856 core</span>
+              <span class="tr-stat-chip">+914 opt. names</span>
+              <span class="tr-stat-chip">120 MCM</span>
+              <span class="tr-stat-chip">873 KB</span>
+            </div>
+          </div>
+          <a class="tr-dl-btn" href="translations/AruinFollower_Translation_Template.csv" download>
+            ↓ Download Aruin .csv
+          </a>
+        </article>
+
+        <article class="tr-pack-card">
+          <div>
+            <span class="tr-pack-tag">v1.2 · HEDR 1.71 ESL</span>
+            <h3>AruinElowenBanter.esp</h3>
+            <p class="tr-pack-desc">All 2,622 cousin banter lines (reunion, 1,061 locations, 120 road/tavern chats, Oswin &amp; 4-branch Family scenes) plus quest titles &amp; journal entries.</p>
+            <div class="tr-pack-stats">
+              <span class="tr-stat-chip">2,630 rows</span>
+              <span class="tr-stat-chip">1,323 A / 1,299 E</span>
+              <span class="tr-stat-chip">596 KB</span>
+            </div>
+          </div>
+          <a class="tr-dl-btn" href="translations/AruinElowenBanter_Translation_Template.csv" download>
+            ↓ Download Banter .csv
+          </a>
+        </article>
+      </div>
+
+      <div class="tr-readme-row">
+        <span>
+          All packs use <strong>UTF-8 with BOM</strong> (opens cleanly in Excel, Google Sheets &amp; LibreOffice Calc). Fill in only column H (<code>Translation</code>) and leave column A (<code>Key</code>) untouched.
+        </span>
+        <a class="mr-action-btn" href="translations/TRANSLATOR_README.txt" download>↓ Translator Guide (.txt)</a>
+      </div>
+
+      <details class="mr-copy-details" style="margin-top:0;">
+        <summary>Quick 3-Step Guide &amp; Character Tone Cheat Sheet (Pronouns, Stages &amp; HTML Tags)</summary>
+        <div class="tr-guide-grid">
+          <div>
+            <strong>1. How to Edit Cleanly</strong>
+            Open the <code>.csv</code> in Google Sheets, LibreOffice Calc, or Excel. Fill in ONLY the <code>Translation</code> column (col H). Never edit <code>Key</code> (col A). Leave optional rows blank if you want them to stay English (like Aruin's optional Character Name Bank at the bottom).
+          </div>
+          <div>
+            <strong>2. Keep Tags &amp; Placeholders</strong>
+            Keep <code>{0}</code> in MCM slider labels (e.g. <code>{0} days</code>) and HTML tags in handwritten letters (<code>&lt;font&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;p&gt;</code>) verbatim—translate only the readable text between tags. All English <code>.fuz</code> voice audio stays untouched.
+          </div>
+          <div>
+            <strong>3. Voices &amp; Relationship Register</strong>
+            <strong>Elowen (~250, elder cousin):</strong> breezy, witty, playful, casual with Aruin.<br />
+            <strong>Aruin (~200, younger cousin):</strong> warm, steady, protective; grandmother is alive (present tense).<br />
+            <strong>Stage 2 (Courting):</strong> warm without spouse pet names; <strong>Stage 3–4:</strong> engaged/married intimacy.
+          </div>
+        </div>
+      </details>
+
+      <!-- Upload-Back Form + Existing Translations -->
+      <div class="tr-two-col">
+        <!-- Left: Upload-Back Form -->
+        <div class="tr-card">
+          <h3>Upload Completed Translation (.csv)</h3>
+          <p class="tr-card-sub">
+            Finished translating a pack (or even a partial work-in-progress)? Upload your <code>.csv</code> right here! Your file is validated instantly in your browser and sent directly to Hafest for ESL compilation, error-checking, and credited FOMOD inclusion.
+          </p>
+
+          <form id="translationUploadForm" class="tr-form" novalidate>
+            <div class="tr-form-row">
+              <div class="tr-field">
+                <label for="trPlugin">Plugin / Mod *</label>
+                <select id="trPlugin" name="plugin" required>
+                  <option value="ElowenFollower">ElowenFollower.esp (v1.6.2)</option>
+                  <option value="AruinFollower">AruinFollower.esp (v1.3)</option>
+                  <option value="AruinElowenBanter">AruinElowenBanter.esp (v1.2)</option>
+                </select>
+              </div>
+              <div class="tr-field">
+                <label for="trLanguage">Target Language *</label>
+                <select id="trLanguage" name="language" required>
+                  <option value="JP">Japanese / 日本語 (JP)</option>
+                  <option value="RU">Russian / Русский (RU)</option>
+                  <option value="CHS">Chinese Simplified / 简体中文 (CHS)</option>
+                  <option value="CHT">Chinese Traditional / 繁體中文 (CHT)</option>
+                  <option value="KO">Korean / 한국어 (KO)</option>
+                  <option value="FR">French / Français (FR)</option>
+                  <option value="ES">Spanish / Español (ES)</option>
+                  <option value="PL">Polish / Polski (PL)</option>
+                  <option value="PTBR">Portuguese (BR) / Português (PTBR)</option>
+                  <option value="IT">Italian / Italiano (IT)</option>
+                  <option value="TR">Turkish / Türkçe (TR)</option>
+                  <option value="UK">Ukrainian / Українська (UK)</option>
+                  <option value="CS">Czech / Čeština (CS)</option>
+                  <option value="DE">German / Deutsch (DE - Edits/Fixes)</option>
+                  <option value="OTHER">Other Language...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tr-field" id="trCustomLangWrap" hidden>
+              <label for="trCustomLang">Specify Language Name &amp; Code *</label>
+              <input type="text" id="trCustomLang" name="customLang" placeholder="e.g. Dutch (NL) or Hungarian (HU)" maxlength="50" />
+            </div>
+
+            <div class="tr-form-row">
+              <div class="tr-field">
+                <label for="trCreditName">Preferred Credit Name / Handle *</label>
+                <input type="text" id="trCreditName" name="creditName" placeholder="e.g. Your Nexus username" maxlength="80" required />
+              </div>
+              <div class="tr-field">
+                <label for="trCreditUrl">Credit Link (Optional)</label>
+                <input type="url" id="trCreditUrl" name="creditUrl" placeholder="https://www.nexusmods.com/profile/..." maxlength="260" />
+              </div>
+            </div>
+
+            <div class="tr-field">
+              <label for="trDistPref">How would you like it published?</label>
+              <select id="trDistPref" name="distributionPref">
+                <option value="Bundle into Official FOMOD (with Credit)">Include inside the Official FOMOD installer (with full credit to me)</option>
+                <option value="Host Own Nexus Page (Link Only)">I'll publish my own Nexus page (please link it here too)</option>
+                <option value="Either / Open Source">Either is fine — feel free to bundle it in the official FOMOD!</option>
+              </select>
+            </div>
+
+            <div class="tr-field">
+              <label for="trCsvFile">Completed Translation File (.csv) *</label>
+              <label class="tr-dropzone" for="trCsvFile" id="trDropzone">
+                <span class="tr-dropzone-title" id="trDropTitle">Choose or drag your completed .csv file here</span>
+                <span class="tr-dropzone-hint" id="trDropHint">UTF-8 CSV (or Excel/Sheets CSV) · Max 5 MB · Instant column check</span>
+              </label>
+              <input type="file" id="trCsvFile" class="tr-file-input" accept=".csv,.tsv,text/csv,text/plain" />
+            </div>
+
+            <div id="trPreviewBox" class="tr-preview-box" hidden></div>
+
+            <div class="tr-hp" aria-hidden="true">
+              <label for="trWebsite">Website</label>
+              <input type="text" id="trWebsite" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="tr-field">
+              <label for="trNotes">Notes for Hafest (Optional)</label>
+              <textarea id="trNotes" name="notes" rows="2" maxlength="800" placeholder="e.g. Partial translation (dialogue done, MCM coming soon), naming conventions, or special credit note..."></textarea>
+            </div>
+
+            <div class="tr-submit-row">
+              <button type="submit" id="trSubmitBtn" class="tr-submit-btn">Upload Translation CSV</button>
+              <div id="trFeedback" class="tr-feedback" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Official & Existing Community Translations -->
+        <div class="tr-card">
+          <h3>Available &amp; Community Translations</h3>
+          <p class="tr-card-sub">
+            Built-in official localizations plus standalone Nexus translations crafted by the community!
+          </p>
+
+          <div class="tr-list">
+            <div class="tr-lang-item">
+              <div class="tr-lang-top">
+                <span class="tr-lang-title">German / Deutsch (DE) — Full Suite</span>
+                <span class="tr-lang-badge is-official">In Official FOMOD</span>
+              </div>
+              <p class="tr-lang-desc">
+                Built right into all three FOMOD installers as zero-slot ESLs (<code>ElowenFollower_DE.esp</code>, <code>AruinFollower_DE.esp</code> &amp; <code>AruinElowenBanter_DE.esp</code> — 8,192 audited strings, 10 keepsakes, hand-crafted <em>Kosenamen</em> &amp; German MCMs).
+              </p>
+            </div>
+
+            <div class="tr-lang-item">
+              <div class="tr-lang-top">
+                <span class="tr-lang-title">Russian / Русский (RU) — Elowen &amp; Aruin</span>
+                <span class="tr-lang-badge">Community · Nexus</span>
+              </div>
+              <p class="tr-lang-desc">
+                Standalone Russian translations created by <strong>JonSolyris</strong> on Nexus Mods.
+              </p>
+              <div class="tr-lang-links">
+                <a class="tr-lang-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204353" target="_blank" rel="noopener noreferrer">Elowen RU ↗</a>
+                <a class="tr-lang-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204358" target="_blank" rel="noopener noreferrer">Aruin RU ↗</a>
+              </div>
+            </div>
+
+            <div class="tr-lang-item">
+              <div class="tr-lang-top">
+                <span class="tr-lang-title">Simplified Chinese / 简体中文 (CHS) — SPVS</span>
+                <span class="tr-lang-badge">Community · Nexus</span>
+              </div>
+              <p class="tr-lang-desc">
+                Community Simplified Chinese localization for the Elowen Smart Player Voice System (SPVS). Follower CSV packs above are open for CHS translators too!
+              </p>
+              <div class="tr-lang-links">
+                <a class="tr-lang-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/202846" target="_blank" rel="noopener noreferrer">Elowen SPVS CHS ↗</a>
+              </div>
+            </div>
+
+            <div class="tr-lang-item">
+              <div class="tr-lang-top">
+                <span class="tr-lang-title">Japanese / 日本語 (JP) — Translators Welcome!</span>
+                <span class="tr-lang-badge">Open · CSV Ready</span>
+              </div>
+              <p class="tr-lang-desc">
+                All 3 UTF-8 CSV packs above include Speaker &amp; Relationship Tier tags for natural Japanese pronouns and register (敬語・タメ口・恋人). Upload here to be bundled into the official FOMOD with full credit—or link your own release!
+              </p>
+            </div>
+
+            <!-- Auto-populated from Google Sheets once new submissions are marked "In FOMOD" or "Linked" -->
+            <div id="trDynamicTranslations" class="tr-list"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -207,7 +467,7 @@
             </tr>
             <tr>
               <td><span class="plugin-code">Patches &amp; ESP/ESL Files</span></td>
-              <td class="mod-name">Dialogue routing patches, follower plugins, the complete German localization ESL trilogy (<code>ElowenFollower_DE.esp</code>, <code>AruinFollower_DE.esp</code> &amp; <code>AruinElowenBanter_DE.esp</code> — <strong>8,192 audited strings</strong>), modded dungeon add-ons, and the HEDR 1.71 ESL Cousin Banter patch</td>
+              <td class="mod-name">Dialogue routing patches, follower plugins, the complete German localization ESL trilogy (<code>ElowenFollower_DE.esp</code>, <code>AruinFollower_DE.esp</code> &amp; <code>AruinElowenBanter_DE.esp</code> — <strong>8,192 audited strings</strong>), downloadable Community Translation CSV packs, modded dungeon add-ons, and the HEDR 1.71 ESL Cousin Banter patch</td>
               <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
             </tr>
             <tr>
@@ -329,7 +589,7 @@ You are free to dissect, patch, translate, or build add-ons on top of `ElowenFol
 | `ElowenFollowerQuest` | — | 70 | Core standalone follower commands &amp; 6-slot `ElowenAlias` package stack |
 | `ElowenQuestAwareness` | `xx01F7B2` | 65 | 22-quest commentary (14 Main Quest + 8 College) on `ElowenQAIdle` (`TIF_ElowenQA_Set`; QDC gated on `ElowenVoiceQuiet == 0`) |
 | `ElowenRomance` | — | 62 | Romance 0–4 &amp; Stage 3+ Heat Cycle (`ElowenRomanceController`, `ElowenHeatCycleScript`) |
-| `ElowenCore` | `xx01002F` | 60 | `ElowenHello` &amp; `ElowenGoodbye` (gated on `ElowenFollowState == 1`, 1.0h cooldown) |
+| `ElowenCore` | `xx01002F` | 60 | `ElowenHello` &amp; `ElowenGoodbye` (Random rotation, 4.0h cooldown, `GetRandomPercent &lt;= 35`) |
 | `ElowenTalkHub` | `xx01A63D` | 60 | `ElowenTalkBackstory`, `ElowenTalkBanter`, `ElowenTalkQuest`, `ElowenTalkExit` |
 | `ElowenProgressionQuest` | `xx024A69` | 55 | Traveler Growth &amp; Traits (`ElowenProgressionScript`, `ElowenProgressionPlayerAlias`, `TIF_ElowenLocProgress` across 2,201 `ElowenRadiantIdle` INFOs) + MCM Follow Distance &amp; Summon Power |
 | `ElowenRadiantQuest` | `xx00FB09` | 50 | `ElowenRadiantIdle` (2,201 vanilla location &amp; radiant lines; QDC gated on `ElowenVoiceQuiet == 0`) |
@@ -654,7 +914,7 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 
     <footer>
       <a class="top-btn" href="#top">↑ Back to Top</a>
-      <div>Hafest-Works · Open Source Community Project &amp; Modder Resources</div>
+      <div>Hafest-Works · Open Source Community Project, Translations &amp; Modder Resources</div>
     </footer>
   </div>
 

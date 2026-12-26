@@ -133,11 +133,17 @@
         <span class="sync-badge">Google Sheets Sync</span>
       </div>
 
+      <p class="ef-note" style="margin-top:0; margin-bottom:0.9rem; padding:0.65rem 0.85rem; border-radius:8px; border:1px solid rgba(212, 175, 106, 0.25); background:rgba(212, 175, 106, 0.06);">
+        <strong>International players welcome!</strong> You can submit character names in Japanese, Chinese, Korean, Cyrillic, or any non-Latin script—just add a Romanized pronunciation hint below (e.g. <em>沈丹燃 → Shen Danran</em>, <em>さくら → Sakura</em>, <em>Алёна → Alyona</em>) so Aruin pronounces it cleanly!
+        <br />
+        <span style="opacity:0.88;">日本語・中文・Русский・한국어での名前リクエストも大歓迎です！（発音のローマ字ヒントを添えてください）</span>
+      </p>
+
       <form class="ef-comment-form" id="efNameRequestForm" novalidate>
         <div class="ef-comment-form-row">
           <div class="ef-field">
             <label for="efNameRequestInput">Requested Name *</label>
-            <input type="text" id="efNameRequestInput" name="requestedName" placeholder="e.g. Elena, Marcus, Rowan, Astrid..." maxlength="40" required />
+            <input type="text" id="efNameRequestInput" name="requestedName" placeholder="e.g. Elena, Marcus, Sakura / さくら, 沈丹燃..." maxlength="40" required />
           </div>
           <div class="ef-field">
             <label for="efNameRequestType">Type</label>
@@ -154,8 +160,8 @@
         </div>
 
         <div class="ef-field">
-          <label for="efNameRequestPronounce">Pronunciation Hint (Optional)</label>
-          <input type="text" id="efNameRequestPronounce" name="pronunciation" placeholder="e.g. eh-LAY-nuh — helpful for fantasy or uncommon names" maxlength="80" />
+          <label for="efNameRequestPronounce">Pronunciation Hint (Optional — helpful for fantasy or non-Latin names)</label>
+          <input type="text" id="efNameRequestPronounce" name="pronunciation" placeholder="e.g. eh-LAY-nuh, sah-KOO-rah, Shen Dan-ran" maxlength="80" />
         </div>
 
         <div class="ef-comment-actions">
@@ -699,7 +705,7 @@
         <h2>Optional Add-Ons</h2>
         <p class="ef-copy">Aruin's installer keeps everything clean and lets you pick what fits your load order:</p>
         <ul class="ef-list">
-          <li><strong>German / Deutsch Subtitles, Keepsakes, UI &amp; MCM (Optional ESL):</strong> Full German translation across all 2,734 audited strings—subtitles, dialogue prompts, all 6 Keepsake Letters + 4 Pack Notes, hand-translated German <em>Kosenamen</em>, and the full 34-control German MCM (0 plugin slots, works on Skyrim 1.5.97 &amp; 1.6.x) while keeping English voice acting &amp; lip-sync intact.</li>
+          <li><strong>German / Deutsch Subtitles, Keepsakes, UI &amp; MCM (Optional ESL):</strong> Full German translation across all 2,734 audited strings—subtitles, dialogue prompts, all 6 Keepsake Letters + 4 Pack Notes, hand-translated German <em>Kosenamen</em>, and the full 34-control German MCM (0 plugin slots, works on Skyrim 1.5.97 &amp; 1.6.x) while keeping English voice acting &amp; lip-sync intact. Want to translate Aruin into another language? Grab the clean <code>.csv</code> pack on the <a class="ef-inline-link" href="community.html#translations">Community Translations Hub</a>!</li>
           <li><strong>Fade-to-Black (Built-In):</strong> Works completely standalone with zero extra mods required.</li>
           <li><strong>SexLab &amp; OStim Standalone 7.2+ Integration (Optional ESL):</strong> Auto-detects SexLab or OStim in the installer—connecting Aruin's Stage 3+ Heat Cycle AND (on OStim 7.2+) 20 clothed affectionate dialogue gestures cleanly without touching the main plugin.</li>
           <li><strong>Cousin Banter Patch v1.2 (Separate Download):</strong> Pair Aruin with <a class="ef-inline-link" href="follower.html">Elowen v1.6.2</a> for a voiced reunion quest, 2,622 banter lines (including Oswin &amp; 4-branch Family scenes), and the 8-second Speech Coordinator on the <a class="ef-inline-link" href="banter.html">Cousin Banter tab</a>.</li>
