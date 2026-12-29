@@ -4,13 +4,132 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aruin the Lilmothiit — Standalone Skyrim SE Follower</title>
-  <meta name="description" content="Download Aruin Custom-Voiced Lilmothiit Follower on Nexus Mods for Skyrim Special Edition — standalone vanguard tank with 2,796 voiced lines, his own caravan steed &amp; saddlebags, 323 voiced player/pet names, cozy hearth routines, reactive caretaking &amp; family awareness, an organic personal story with 10 readable keepsakes, platonic Oathkeeper tank progression, a full 4-stage Romance &amp; Marriage arc, 34-control MCM, optional German ESL, SexLab &amp; OStim 7.2+ gestures, and optional Cousin Banter with Elowen." />
+  <meta name="description" content="Download Aruin Custom-Voiced Lilmothiit Follower v1.3.2 on Nexus Mods for Skyrim Special Edition — standalone vanguard tank with 2,800 v4.1-mastered voiced lines, his own caravan steed &amp; saddlebags, 325 voiced player/pet names (searchable online), cozy hearth routines, reactive caretaking &amp; family awareness, an organic personal story with 10 readable keepsakes, platonic Oathkeeper tank progression, a full 4-stage Romance &amp; Marriage arc, 34-control MCM, optional German ESL, SexLab &amp; OStim 7.2+ gestures, and optional Cousin Banter with Elowen." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/follower.css" />
   <link rel="stylesheet" href="css/voice-player.css" />
+  <style>
+    .an-search-box {
+      margin: 0 0 1.25rem;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 106, 0.28);
+      background: rgba(14, 13, 20, 0.65);
+    }
+    .an-search-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+    .an-input-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      display: flex;
+      align-items: center;
+    }
+    .an-input-wrap input {
+      width: 100%;
+      padding: 0.62rem 2.2rem 0.62rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 106, 0.32);
+      background: rgba(20, 18, 28, 0.9);
+      color: #f4ece0;
+      font-size: 0.92rem;
+    }
+    .an-input-wrap input:focus {
+      outline: none;
+      border-color: rgba(240, 210, 144, 0.8);
+    }
+    .an-clear-btn {
+      position: absolute;
+      right: 0.45rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(212, 175, 106, 0.18);
+      color: #f0d290;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .an-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .an-filter-btn {
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.3);
+      background: rgba(212, 175, 106, 0.06);
+      color: #e6d8bd;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .an-filter-btn.active,
+    .an-filter-btn:hover {
+      background: rgba(212, 175, 106, 0.22);
+      border-color: rgba(240, 210, 144, 0.7);
+      color: #fff2d6;
+    }
+    .an-status {
+      font-size: 0.84rem;
+      color: rgba(235, 227, 212, 0.84);
+      margin-bottom: 0.65rem;
+    }
+    .an-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      max-height: 185px;
+      overflow-y: auto;
+      padding: 0.35rem 0.2rem;
+    }
+    .an-chip {
+      display: inline-block;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #efe4cf;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 106, 0.22);
+    }
+    .an-chip.is-pet {
+      color: #fff0cc;
+      background: rgba(212, 175, 106, 0.18);
+      border-color: rgba(240, 210, 144, 0.48);
+    }
+    .an-empty {
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      border: 1px dashed rgba(212, 175, 106, 0.45);
+      background: rgba(212, 175, 106, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .an-empty[hidden] {
+      display: none;
+    }
+    .an-empty p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #f4e6c8;
+    }
+  </style>
 </head>
 <body id="top">
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -39,7 +158,7 @@
         <div class="credit-info">
           <div class="credit-header">
             <span class="credit-title">Aruin the Lilmothiit</span>
-            <span class="credit-numbers">v1.3 · Nexus Mods · FOMOD</span>
+            <span class="credit-numbers">v1.3.2 · Nexus Mods · FOMOD</span>
           </div>
           <div class="credit-meta-row">
             <div class="credit-meta">Custom-voiced Skyrim SE follower by Hafest · Live on Nexus Mods</div>
@@ -67,7 +186,7 @@
     <section class="ef-card ef-page-hero" aria-label="Aruin the Lilmothiit Hero">
       <div class="ef-banner">
         <img src="images/art/aruin-follower-header.jpg" onerror="this.onerror=null;this.src='images/art/hero-banner.jpg';" alt="Aruin the Lilmothiit — Custom-Voiced Follower" />
-        <span class="ef-badge">v1.3 Live on Nexus Mods · FOMOD</span>
+        <span class="ef-badge">v1.3.2 Live on Nexus Mods · FOMOD</span>
       </div>
 
       <div class="ef-body">
@@ -75,7 +194,7 @@
           <div>
             <div class="eyebrow ef-eyebrow">The Elder Scrolls V: Skyrim Special Edition</div>
             <h1>Aruin the Lilmothiit</h1>
-            <p class="ef-subtitle">A warm, grounded, stalwart vanguard tank newly arrived in Skyrim. Find his starting lead outside Windhelm and travel together with <strong>2,796 standalone voiced lines</strong>, his own caravan steed &amp; mobile saddlebags, <strong>323 voiced player &amp; pet names</strong>, cozy hearth routines, reactive caretaking &amp; family awareness, small morning rituals, personal conversations he remembers later, an organic travel-driven story with 10 readable keepsakes, platonic Oathkeeper tank progression, a full 4-stage Romance &amp; Marriage arc, 34-control MCM, optional German ESL (2,734 strings), and optional SexLab &amp; OStim 7.2+ integration.</p>
+            <p class="ef-subtitle">A warm, grounded, stalwart vanguard tank newly arrived in Skyrim. Find his starting lead outside Windhelm and travel together with <strong>2,800 standalone voiced lines</strong> (mastered to v4.1 -17.0 dBFS), his own caravan steed &amp; mobile saddlebags, <strong>325 voiced player &amp; pet names</strong> (searchable below!), cozy hearth routines, reactive caretaking &amp; family awareness, small morning rituals, personal conversations he remembers later, an organic travel-driven story with 10 readable keepsakes, platonic Oathkeeper tank progression, a full 4-stage Romance &amp; Marriage arc, 34-control MCM, optional German ESL (2,734 strings), and optional SexLab &amp; OStim 7.2+ integration.</p>
           </div>
           <div class="ef-actions">
             <a
@@ -85,19 +204,19 @@
               rel="noopener noreferrer"
             >
               <span>Download on Nexus Mods</span>
-              <span class="ef-meta">Aruin Custom-Voiced Lilmothiit Follower</span>
+              <span class="ef-meta">Aruin Custom-Voiced Lilmothiit Follower v1.3.2</span>
             </a>
-            <a class="ef-secondary-btn" href="#talkHub">Listen to Voice Previews ↓</a>
+            <a class="ef-secondary-btn" href="#nameRequest">Check Covered Names (325) ↓</a>
           </div>
         </div>
 
         <div class="ef-stats-row">
           <div class="ef-stat">
-            <span class="ef-stat-val">2,796</span>
+            <span class="ef-stat-val">2,800</span>
             <span class="ef-stat-lbl">Custom Voiced Lines</span>
           </div>
           <div class="ef-stat ef-stat-highlight">
-            <span class="ef-stat-val">323 Names</span>
+            <span class="ef-stat-val">325 Names</span>
             <span class="ef-stat-lbl">Voiced Player &amp; Pet Names</span>
           </div>
           <div class="ef-stat">
@@ -122,19 +241,40 @@
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <!-- WAVE 1 LIVE / WAVE 2 PLAYER NAME REQUEST -->
-    <section class="ef-panel-card" id="nameRequest" aria-label="Request Your Character Name">
+    <!-- COVERED NAMES SEARCH + WAVE 2 PLAYER NAME REQUEST -->
+    <section class="ef-panel-card" id="nameRequest" aria-label="Search Covered Names and Request Your Character Name">
       <div class="ef-section-head">
         <div>
-          <div class="eyebrow ef-eyebrow">Wave 1 Live in v1.3 (323 Names) · Request for Wave 2</div>
-          <h2>Have Aruin Call You by Name <span class="ef-count-pill" id="efNameRequestCount">Open</span></h2>
-          <p class="ef-copy"><strong>Wave 1 is now live!</strong> Aruin can speak <strong>20 affectionate pet names &amp; titles</strong> (with hand-translated German <em>Kosenamen</em>) plus <strong>303 character names</strong> in both normal and softer intimate tones, with automatic name detection and 6 A–Z dropdowns in MCM. Don't see your character's name yet? Submit it below for <strong>Wave 2</strong>!</p>
+          <div class="eyebrow ef-eyebrow">325 Voiced Names Live in v1.3.2 · Searchable Directory + Wave 2 Requests</div>
+          <h2>Have Aruin Call You by Name <span class="ef-count-pill" id="efNameRequestCount">325 Covered</span></h2>
+          <p class="ef-copy">Aruin speaks <strong>20 affectionate pet names &amp; titles</strong> (with hand-translated German <em>Kosenamen</em>) plus <strong>305 character names</strong> (incl. Judith &amp; Mio in v1.3.2) in both normal and softer intimate tones, with automatic name detection and 6 A–Z dropdowns in MCM. Search below to check if your character's name is already covered!</p>
         </div>
         <span class="sync-badge">Google Sheets Sync</span>
       </div>
 
+      <!-- INSTANT COVERED NAMES SEARCH WIDGET -->
+      <div class="an-search-box" id="coveredNamesDirectory" aria-label="Search Aruin's 325 covered names">
+        <div class="an-search-top">
+          <div class="an-input-wrap">
+            <input type="search" id="aruinNameSearch" placeholder="Check if Aruin already voices your name (e.g. Elena, Judith, Mio, Darling)..." autocomplete="off" />
+            <button type="button" class="an-clear-btn" id="aruinNameClear" aria-label="Clear name search" title="Clear">✕</button>
+          </div>
+          <div class="an-filter-group" role="group" aria-label="Filter covered names">
+            <button type="button" class="an-filter-btn active" data-an-filter="all" aria-pressed="true">All (325)</button>
+            <button type="button" class="an-filter-btn" data-an-filter="char" aria-pressed="false">Character Names (305)</button>
+            <button type="button" class="an-filter-btn" data-an-filter="pet" aria-pressed="false">Pet Names &amp; Titles (20)</button>
+          </div>
+        </div>
+        <div class="an-status" id="aruinNameStatus" aria-live="polite">Loading 325 covered names...</div>
+        <div class="an-grid" id="aruinNameGrid"></div>
+        <div class="an-empty" id="aruinNameEmpty" hidden>
+          <p>No match for "<strong id="aruinNameEmptyQuery"></strong>" in the 325 covered names yet — submit it in the <strong>Request Name</strong> form right below to add it to Wave 2!</p>
+          <button type="button" class="ef-download-btn ef-download-sm" id="aruinNamePrefillBtn">Request This Name ↓</button>
+        </div>
+      </div>
+
       <p class="ef-note" style="margin-top:0; margin-bottom:0.9rem; padding:0.65rem 0.85rem; border-radius:8px; border:1px solid rgba(212, 175, 106, 0.25); background:rgba(212, 175, 106, 0.06);">
-        <strong>International players welcome!</strong> You can submit character names in Japanese, Chinese, Korean, Cyrillic, or any non-Latin script—just add a Romanized pronunciation hint below (e.g. <em>沈丹燃 → Shen Danran</em>, <em>さくら → Sakura</em>, <em>Алёна → Alyona</em>) so Aruin pronounces it cleanly!
+        <strong>Don't see your name above? Request it for Wave 2!</strong> International players welcome—you can submit character names in Japanese, Chinese, Korean, Cyrillic, or any non-Latin script; just add a Romanized pronunciation hint below (e.g. <em>沈丹燃 → Shen Danran</em>, <em>さくら → Sakura</em>, <em>Алёна → Alyona</em>) so Aruin pronounces it cleanly!
         <br />
         <span style="opacity:0.88;">日本語・中文・Русский・한국어での名前リクエストも大歓迎です！（発音のローマ字ヒントを添えてください）</span>
       </p>
@@ -194,7 +334,7 @@
             <span class="ef-credit-tag">Inn &amp; Home</span>
           </div>
           <span class="ef-credit-author">Slot-Safe Wardrobe · Inn Habits · Daily Meals</span>
-          <p class="ef-credit-desc">Passive-by-default Hearth Wardrobe swaps only Body/Hands/Feet/Shield (never Slot 31 wigs) at inns &amp; homes, optional MCM-toggleable inn sleep habits, plus daily 0-weight travel &amp; hearth meal favors.</p>
+          <p class="ef-credit-desc">Passive-by-default Hearth Wardrobe swaps only Body/Hands/Feet/Shield (never Slot 31 wigs) at inns &amp; homes with instant exterior road-gear re-equip, optional MCM-toggleable inn sleep habits, plus daily 0-weight travel &amp; hearth meal favors.</p>
         </article>
 
         <article class="ef-credit-item">
@@ -203,7 +343,7 @@
             <span class="ef-credit-tag">Mount &amp; Mini-Quest</span>
           </div>
           <span class="ef-credit-author">Optional Reunion · Auto-Mount · Unlimited Storage</span>
-          <p class="ef-credit-desc">After a couple of days traveling together, an optional mini-quest lets you reunite Aruin with his trusty caravan horse—adding auto-mount with combat-dismount safety, mobile saddlebags, and earnable riding trust.</p>
+          <p class="ef-credit-desc">After a couple of days traveling together, an optional mini-quest lets you reunite Aruin with his trusty caravan horse—adding auto-mount with combat-dismount safety, player-owned mobile saddlebags (never steals-flagged), and earnable riding trust.</p>
         </article>
 
         <article class="ef-credit-item">
@@ -217,11 +357,11 @@
 
         <article class="ef-credit-item">
           <div class="ef-credit-top">
-            <span class="ef-credit-name">Morning Surprises, Bond &amp; 323 Names</span>
+            <span class="ef-credit-name">Morning Surprises, Bond &amp; 325 Names</span>
             <span class="ef-credit-tag">Personal Memory</span>
           </div>
-          <span class="ef-credit-author">Readable Notes · Callbacks · 646 Name Clips</span>
-          <p class="ef-credit-desc">Occasional small morning surprises tucked into your pack after resting (including 4 handwritten notes), "Get to Know You" talks Aruin remembers later, and 323 voiced player &amp; pet names.</p>
+          <span class="ef-credit-author">Readable Notes · Callbacks · 650 Name Clips</span>
+          <p class="ef-credit-desc">Occasional small morning surprises tucked into your pack after resting (including 4 handwritten notes), "Get to Know You" talks Aruin remembers later, and 325 voiced player &amp; pet names.</p>
         </article>
       </div>
     </section>
@@ -337,8 +477,8 @@
       <div class="ef-section-head">
         <div>
           <div class="eyebrow ef-eyebrow">Optional Crossover Add-On</div>
-          <h2>Traveling with Elowen Too? Get the Cousin Banter Patch v1.2</h2>
-          <p class="ef-copy">Aruin is 100% standalone on his own—no other follower mods required. Add his elder cousin <a class="ef-inline-link" href="follower.html">Elowen v1.7</a> plus the optional <a class="ef-inline-link" href="banter.html">Cousin Banter Patch v1.2</a> and unlock a rich crossover layer:</p>
+          <h2>Traveling with Elowen Too? Get the Cousin Banter Patch v1.2.1</h2>
+          <p class="ef-copy">Aruin is 100% standalone on his own—no other follower mods required. Add his elder cousin <a class="ef-inline-link" href="follower.html">Elowen v1.7.1</a> plus the optional <a class="ef-inline-link" href="banter.html">Cousin Banter Patch v1.2.1</a> and unlock a rich crossover layer:</p>
         </div>
         <a class="ef-download-btn ef-download-sm" href="banter.html">
           <span>Explore Cousin Banter →</span>
@@ -352,7 +492,7 @@
         </div>
         <div class="ef-extra-tile">
           <h3>8-Second Speech Coordinator</h3>
-          <p>Aruin v1.3 includes built-in quiet-gate support so Cousin Banter v1.2 automatically keeps an 8-second breathing buffer between Aruin and Elowen—zero overlapping idle lines.</p>
+          <p>Aruin v1.3.2 includes built-in quiet-gate support so Cousin Banter v1.2.1 automatically keeps an 8-second breathing buffer between Aruin and Elowen—zero overlapping idle lines.</p>
         </div>
         <div class="ef-extra-tile">
           <h3>2,622 Back-and-Forth Lines</h3>
@@ -363,7 +503,7 @@
 
     <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <!-- INTERACTIVE TALK HUB PREVIEW (SPOILER-FREE — CONFIDANT SECRET REMOVED) -->
+    <!-- INTERACTIVE TALK HUB PREVIEW (SPOILER-FREE) -->
     <section class="ef-panel-card ef-talk-hub" id="talkHub" data-voice-page="aruin" aria-label="Interactive Talk Hub Preview">
       <div class="ef-section-head">
         <div>
@@ -468,9 +608,9 @@
         <div class="eyebrow ef-eyebrow">What's Included</div>
         <h2>Follower Features</h2>
         <ul class="ef-list">
-          <li><strong>2,796 Custom Voiced Lines (Standalone):</strong> Full lip-sync across his intro quest, city &amp; interior reactions, 22 quests, personal story &amp; lore, cozy hearth routines, caravan steed, caretaking &amp; family awareness, memory callbacks, and 646 Name/Pet-Name clips.</li>
+          <li><strong>2,800 Custom Voiced Lines (v4.1 Mastered):</strong> Full lip-sync across his intro quest, city &amp; interior reactions, 22 quests, personal story &amp; lore, cozy hearth routines, caravan steed, caretaking &amp; family awareness, memory callbacks, and 650 Name/Pet-Name clips—all mastered to -17.0 dBFS.</li>
           <li><strong>Vanguard Tank &amp; Oathkeeper Progression:</strong> Brave frontline sword-and-shield AI, active shield-bash interrupts, Light Foot, Fast Healing, and 100% platonic Affinity-driven progression across 4 ranks and 4 customizable traits (Bulwark, Shieldbreaker, Spellguard, Hearthward).</li>
-          <li><strong>Caravan Steed, Cozy Hearth &amp; Family Awareness:</strong> Optional horse reunion with auto-mount &amp; unlimited saddlebags; passive-by-default Hearth Wardrobe &amp; inn habits; daily 0-weight meal favors; reactive weather/exhaustion/weight check-ins; and adopted kids, pets &amp; Hearthfire manor awareness.</li>
+          <li><strong>Caravan Steed, Cozy Hearth &amp; Family Awareness:</strong> Optional horse reunion with auto-mount &amp; player-owned unlimited saddlebags; passive-by-default Hearth Wardrobe (with instant exterior road-gear re-equip) &amp; inn habits; daily 0-weight meal favors; reactive weather/exhaustion/weight check-ins; and adopted kids, pets &amp; Hearthfire manor awareness.</li>
           <li><strong>Romance, Marriage, Fireside &amp; Aftercare:</strong> Optional 4-stage arc growing through Courting, Engagement, and private Marriage vows—with emotional check-ins, affectionate gestures, 10 Fireside Evenings, 10 Quiet Hearth vignettes, 10 readable keepsakes, Stage 3+ Heat Cycle, and gentle aftercare.</li>
           <li><strong>34-Control MCM &amp; Slot 31 Wig Support:</strong> Adjust Follow Distance, Oathkeeper traits, Hearth toggles, steed options, Caretaking cooldown, 6 balanced Name/Pet-Name dropdowns, and OStim gesture duration in MCM Helper (optional — zero hard requirement).</li>
         </ul>
@@ -484,7 +624,7 @@
           <li><strong>German / Deutsch Subtitles, Keepsakes, UI &amp; MCM (Optional ESL):</strong> Full German translation across all 2,734 audited strings—subtitles, dialogue prompts, all 10 readable keepsakes, hand-translated German <em>Kosenamen</em>, and the full 34-control German MCM (0 plugin slots, works on Skyrim 1.5.97 &amp; 1.6.x) while keeping English voice acting &amp; lip-sync intact. Want to translate Aruin into another language? Grab the clean <code>.csv</code> pack on the <a class="ef-inline-link" href="community.html#translations">Community Translations Hub</a>!</li>
           <li><strong>Fade-to-Black (Built-In):</strong> Works completely standalone with zero extra mods required.</li>
           <li><strong>SexLab &amp; OStim Standalone 7.2+ Integration (Optional ESL):</strong> Auto-detects SexLab or OStim in the installer—connecting Aruin's Stage 3+ Heat Cycle AND (on OStim 7.2+) 20 clothed affectionate dialogue gestures cleanly without touching the main plugin.</li>
-          <li><strong>Cousin Banter Patch v1.2 (Separate Download):</strong> Pair Aruin with <a class="ef-inline-link" href="follower.html">Elowen v1.7</a> for a dynamic reunion, 2,622 banter lines, and the 8-second Speech Coordinator on the <a class="ef-inline-link" href="banter.html">Cousin Banter tab</a>.</li>
+          <li><strong>Cousin Banter Patch v1.2.1 (Separate Download):</strong> Pair Aruin with <a class="ef-inline-link" href="follower.html">Elowen v1.7.1</a> for a dynamic reunion, 2,622 banter lines, and the 8-second Speech Coordinator on the <a class="ef-inline-link" href="banter.html">Cousin Banter tab</a>.</li>
         </ul>
         <p class="ef-note">Aruin uses no tail physics assets, so he does not require HDT-SMP or FSMP.</p>
       </article>
@@ -507,7 +647,7 @@
         <summary>
           <div class="ef-beta-summary-text">
             <span class="ef-beta-summary-title">Console Commands for Testing &amp; Troubleshooting (Mild Spoilers — Click to Expand)</span>
-            <span class="ef-beta-summary-sub">Activate v1.3 quests on upgraded saves, skip the Windhelm notice if obscured by city mods, refresh tank stats, or check affinity/romance.</span>
+            <span class="ef-beta-summary-sub">Activate v1.3+ quests on upgraded saves, skip the Windhelm notice if obscured by city mods, refresh tank stats, or check affinity/romance.</span>
           </div>
           <span class="ef-beta-chevron" aria-hidden="true">&#9662;</span>
         </summary>
@@ -519,7 +659,7 @@
           </div>
 
           <div class="ef-cmd-group">
-            <div class="ef-cmd-group-title">1. v1.3 Mid-Save Startup &amp; Checks</div>
+            <div class="ef-cmd-group-title">1. v1.3+ Mid-Save Startup &amp; Checks</div>
             <div class="ef-cmd-list">
               <div class="ef-cmd-row">
                 <div class="ef-cmd-code">startquest AruinCozyQuest</div>
@@ -538,7 +678,7 @@
               </div>
               <div class="ef-cmd-row">
                 <div class="ef-cmd-code">startquest AruinBondQuest</div>
-                <div class="ef-cmd-desc">Activates morning pack rituals, personal callbacks, and the 323-entry Name/Pet-Name system.</div>
+                <div class="ef-cmd-desc">Activates morning pack rituals, personal callbacks, and the 325-entry Name/Pet-Name system.</div>
                 <button type="button" class="ef-copy-btn" data-copy="startquest AruinBondQuest">Copy</button>
               </div>
               <div class="ef-cmd-row">
@@ -580,7 +720,7 @@
               </div>
               <div class="ef-cmd-row">
                 <div class="ef-cmd-code">getglobalvalue AruinPlayerNameID</div>
-                <div class="ef-cmd-desc">Shows your active voiced Name/Pet-Name ID (<code>1</code>–<code>20</code> Pet/Titles, <code>101</code>–<code>403</code> Character Names).</div>
+                <div class="ef-cmd-desc">Shows your active voiced Name/Pet-Name ID (<code>1</code>–<code>20</code> Pet/Titles, <code>101</code>–<code>405</code> Character Names).</div>
                 <button type="button" class="ef-copy-btn" data-copy="getglobalvalue AruinPlayerNameID">Copy</button>
               </div>
               <div class="ef-cmd-row">
@@ -670,7 +810,7 @@
       </div>
 
       <ol class="ef-steps">
-        <li>Download <strong>Aruin Custom-Voiced Lilmothiit Follower</strong> from <a class="ef-inline-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204280" data-track-download target="_blank" rel="noopener noreferrer">Nexus Mods</a> with your mod manager (MO2 / Vortex) or manually.</li>
+        <li>Download <strong>Aruin Custom-Voiced Lilmothiit Follower v1.3.2</strong> from <a class="ef-inline-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204280" data-track-download target="_blank" rel="noopener noreferrer">Nexus Mods</a> with your mod manager (MO2 / Vortex) or manually.</li>
         <li>Open the FOMOD installer in <strong>Mod Organizer 2</strong> or <strong>Vortex</strong>.</li>
         <li>Choose between <strong>Fade-to-Black</strong>, <strong>SexLab Integration</strong>, or <strong>OStim Standalone 7.2+ Integration</strong>, pick <strong>English</strong> or <strong>German (Subtitles, UI &amp; MCM ESL)</strong>, and click <strong>Install</strong>.</li>
         <li>Enable Aruin in your mod manager and launch Skyrim SE. Look for a notice near the campfire outside <strong>Windhelm</strong> to start his intro quest (or travel with <a class="ef-inline-link" href="follower.html">Elowen</a> + the <a class="ef-inline-link" href="banter.html">Cousin Banter Patch</a> to find him naturally).</li>
@@ -702,7 +842,7 @@
             <label for="efCommentTag">Category</label>
             <select id="efCommentTag" name="tag">
               <option value="General Feedback">General Feedback</option>
-              <option value="v1.3 Cozy / Steed / Names Feedback">v1.3 Cozy / Steed / Names Feedback</option>
+              <option value="v1.3.2 Cozy / Steed / Names Feedback">v1.3.2 Cozy / Steed / Names Feedback</option>
               <option value="Threads of the North Feedback">Threads of the North Feedback</option>
               <option value="Combat / Oathkeeper Feedback">Combat / Oathkeeper Feedback</option>
               <option value="Tender Moments / OStim Feedback">Tender Moments / OStim Feedback</option>
@@ -750,6 +890,7 @@
   <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
 
   <script src="js/aruin.js"></script>
+  <script src="js/aruin-names.js"></script>
   <script src="js/audio-previews.js"></script>
   <script src="js/voice-player.js"></script>
 </body>

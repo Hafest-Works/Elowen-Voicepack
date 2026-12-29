@@ -1,19 +1,18 @@
 /**
  * Hafest-Works Community Project & Modder Resources
  * Handles:
- *  - Modder Reference Tabs, Hash Deep-Links & Copy-to-Clipboard
- *  - Community Translations CSV Pre-Flight Validator, Base64 Upload-Back & Approved List
- *  - Hidden Session Visit Tracker
+ * - Modder Reference Tabs, Hash Deep-Links & Copy-to-Clipboard
+ * - Community Translations CSV Pre-Flight Validator, Base64 Upload-Back & Approved List
+ * - Non-Blocking Translation CSV Download Tracker
+ * - Hidden Session Visit Tracker
  */
 (function () {
   const TRANSLATIONS_API_URL = "https://script.google.com/macros/s/AKfycbwDRXu1YZTzQmDWjsng00FAi4AQq4VHwZC_4_NdVUinFOIRyI_47g7HedK5ri4NDN9uFw/exec";
   const VISIT_API_URL = "https://script.google.com/macros/s/AKfycbw5jgSbFaAK15qrjShDemlfkU8MNjKdIqTOsoW3EsUZVubldThzEcn5dTsR7H4S4S6ogA/exec";
-  const MAX_CSV_BYTES = 5 * 1024 * 1024; // 5 MB safety cap
+  const MAX_CSV_BYTES = 5 * 1024 * 1024;
   const UPLOAD_COOLDOWN_MS = 30000;
 
-  // =========================================================================
   // 1. Modder Reference Tabs & Hash Deep-Links
-  // =========================================================================
   const tabBtns = document.querySelectorAll(".mr-tab-btn");
   const panels = document.querySelectorAll(".mr-panel");
 
@@ -46,9 +45,7 @@
     setTab(hashMap[window.location.hash]);
   }
 
-  // =========================================================================
   // 2. Copy-to-Clipboard
-  // =========================================================================
   function copyText(text, btn) {
     const done = () => {
       const orig = btn.textContent;
@@ -95,9 +92,7 @@
     });
   });
 
-  // =========================================================================
   // 3. Community Translations — Client-Side CSV Inspector & Upload-Back Hub
-  // =========================================================================
   const form = document.getElementById("translationUploadForm");
   if (form) {
     const pluginSelect = document.getElementById("trPlugin");
@@ -118,7 +113,7 @@
     const feedbackEl = document.getElementById("trFeedback");
 
     let selectedFile = null;
-    let parsedFileState = null; // { base64, filename, sizeBytes, valid, stats }
+    let parsedFileState = null;
     let lastUploadTime = 0;
 
     function showFeedback(msg, kind) {
@@ -146,7 +141,6 @@
       });
     }
 
-    // Minimal RFC-4180 CSV parser supporting quoted multi-line cells (for Books/Letters)
     function parseCsvRows(text, delim) {
       const rows = [];
       let row = [];
@@ -181,15 +175,10 @@
           } else if (ch === "\r" || ch === "\n") {
             row.push(field);
             field = "";
-            if (row.length > 1 || row[0].trim() !== "") {
-              rows.push(row);
-            }
+            if (row.length > 1 || row[0].trim() !== "") rows.push(row);
             row = [];
-            if (ch === "\r" && i + 1 < len && text[i + 1] === "\n") {
-              i += 2;
-            } else {
-              i += 1;
-            }
+            if (ch === "\r" && i + 1 < len && text[i + 1] === "\n") i += 2;
+            else i += 1;
           } else {
             field += ch;
             i += 1;
@@ -215,16 +204,11 @@
 
     function decodeCsvForPreview(buf) {
       const bytes = new Uint8Array(buf);
-      // Detect UTF-16 BOM (Excel "Unicode Text") vs UTF-8
       if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
-        try {
-          return new TextDecoder("utf-16le").decode(bytes);
-        } catch (_) {}
+        try { return new TextDecoder("utf-16le").decode(bytes); } catch (_) {}
       }
       if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
-        try {
-          return new TextDecoder("utf-16be").decode(bytes);
-        } catch (_) {}
+        try { return new TextDecoder("utf-16be").decode(bytes); } catch (_) {}
       }
       return new TextDecoder("utf-8", { fatal: false }).decode(bytes);
     }
@@ -250,12 +234,10 @@
       selectedFile = null;
       parsedFileState = null;
       showFeedback("", "");
-
       if (!file) {
         if (previewBox) previewBox.hidden = true;
         return;
       }
-
       const nameLower = file.name.toLowerCase();
       if (!nameLower.endsWith(".csv") && !nameLower.endsWith(".tsv") && !nameLower.endsWith(".txt")) {
         showPreview("Please select a .csv file downloaded from the templates above.", "err");
@@ -269,7 +251,6 @@
         showPreview("File is larger than the 5 MB limit (" + (file.size / 1048576).toFixed(2) + " MB). Make sure you saved as CSV (not .xlsx).", "err");
         return;
       }
-
       if (dropTitle) dropTitle.textContent = file.name;
       if (dropHint) dropHint.textContent = (file.size / 1024).toFixed(1) + " KB · Checking columns & translation coverage...";
 
@@ -290,9 +271,7 @@
           }
 
           const colMap = {};
-          rows[0].forEach((h, idx) => {
-            colMap[h.trim().toLowerCase()] = idx;
-          });
+          rows[0].forEach((h, idx) => { colMap[h.trim().toLowerCase()] = idx; });
 
           const keyIdx = colMap["key"];
           const transIdx = colMap["translation"];
@@ -300,19 +279,11 @@
           const catIdx = colMap["category"];
 
           if (keyIdx === undefined || transIdx === undefined) {
-            showPreview(
-              "Missing required 'Key' or 'Translation' column. Please use one of the official template CSVs above without renaming the header columns.",
-              "err"
-            );
+            showPreview("Missing required 'Key' or 'Translation' column. Please use one of the official template CSVs above without renaming the header columns.", "err");
             return;
           }
 
-          let totalCore = 0;
-          let translatedCore = 0;
-          let totalOpt = 0;
-          let translatedOpt = 0;
-          let validKeyRows = 0;
-
+          let totalCore = 0, translatedCore = 0, totalOpt = 0, translatedOpt = 0, validKeyRows = 0;
           for (let r = 1; r < rows.length; r++) {
             const cols = rows[r];
             const k = (cols[keyIdx] || "").trim();
@@ -324,7 +295,6 @@
             const isOpt = cat === "Custom Name Bank (Optional)";
             if (isOpt) totalOpt++;
             else totalCore++;
-
             if (trn && (trn !== src || k.startsWith("MCM|"))) {
               if (isOpt) translatedOpt++;
               else translatedCore++;
@@ -343,45 +313,21 @@
             pluginSelect.value = detectedPlugin;
           }
 
-          const b64 = arrayBufferToBase64(buf);
           selectedFile = file;
           parsedFileState = {
-            base64: b64,
+            base64: arrayBufferToBase64(buf),
             filename: file.name,
             sizeBytes: file.size,
             valid: totalTranslated > 0,
-            stats: {
-              totalRows: totalCore + totalOpt,
-              totalCore,
-              translatedCore,
-              totalOpt,
-              translatedOpt,
-              corePct,
-              detectedPlugin,
-            },
+            stats: { totalRows: totalCore + totalOpt, totalCore, translatedCore, totalOpt, translatedOpt, corePct, detectedPlugin },
           };
 
-          if (dropHint) {
-            dropHint.textContent = (file.size / 1024).toFixed(1) + " KB · Ready to upload";
-          }
-
+          if (dropHint) dropHint.textContent = (file.size / 1024).toFixed(1) + " KB · Ready to upload";
           if (totalTranslated === 0) {
-            showPreview(
-              "Template verified (" + totalCore.toLocaleString() + " core rows), but the 'Translation' column is currently empty. Fill in your translations before uploading!",
-              "warn"
-            );
+            showPreview("Template verified (" + totalCore.toLocaleString() + " core rows), but the 'Translation' column is currently empty. Fill in your translations before uploading!", "warn");
           } else {
-            let msg =
-              "CSV Verified! Core coverage: " +
-              translatedCore.toLocaleString() +
-              " / " +
-              totalCore.toLocaleString() +
-              " (" +
-              corePct +
-              "%)";
-            if (totalOpt > 0) {
-              msg += " · Optional Name Bank: " + translatedOpt + " / " + totalOpt;
-            }
+            let msg = "CSV Verified! Core coverage: " + translatedCore.toLocaleString() + " / " + totalCore.toLocaleString() + " (" + corePct + "%)";
+            if (totalOpt > 0) msg += " · Optional Name Bank: " + translatedOpt + " / " + totalOpt;
             if (detectedPlugin && pluginSelect && pluginSelect.value !== detectedPlugin) {
               msg += " — Note: CSV looks like " + detectedPlugin + " (check Plugin selector above).";
               showPreview(msg, "warn");
@@ -393,96 +339,48 @@
           showPreview("Error reading CSV file: " + (err && err.message ? err.message : String(err)), "err");
         }
       };
-      reader.onerror = () => {
-        showPreview("Could not read that file from disk. Please try selecting it again.", "err");
-      };
+      reader.onerror = () => showPreview("Could not read that file from disk. Please try selecting it again.", "err");
       reader.readAsArrayBuffer(file);
     }
 
-    if (pluginSelect) {
-      pluginSelect.addEventListener("change", () => {
-        pluginSelect.dataset.userTouched = "1";
-      });
-    }
-
-    if (fileInput) {
-      fileInput.addEventListener("change", () => {
-        inspectSelectedFile(fileInput.files && fileInput.files[0] ? fileInput.files[0] : null);
-      });
-    }
+    if (pluginSelect) pluginSelect.addEventListener("change", () => { pluginSelect.dataset.userTouched = "1"; });
+    if (fileInput) fileInput.addEventListener("change", () => inspectSelectedFile(fileInput.files && fileInput.files[0] ? fileInput.files[0] : null));
 
     if (dropzone && fileInput) {
-      ["dragenter", "dragover"].forEach((ev) => {
-        dropzone.addEventListener(ev, (e) => {
-          e.preventDefault();
-          dropzone.classList.add("is-dragover");
-        });
-      });
-      ["dragleave", "drop"].forEach((ev) => {
-        dropzone.addEventListener(ev, (e) => {
-          e.preventDefault();
-          dropzone.classList.remove("is-dragover");
-        });
-      });
+      ["dragenter", "dragover"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("is-dragover"); }));
+      ["dragleave", "drop"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove("is-dragover"); }));
       dropzone.addEventListener("drop", (e) => {
         const dt = e.dataTransfer;
-        if (dt && dt.files && dt.files[0]) {
-          inspectSelectedFile(dt.files[0]);
-        }
+        if (dt && dt.files && dt.files[0]) inspectSelectedFile(dt.files[0]);
       });
     }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       showFeedback("", "");
-
-      if (hpInput && hpInput.value.trim() !== "") {
-        showFeedback("Thanks! Submission received.", "ok");
-        return;
-      }
-
+      if (hpInput && hpInput.value.trim() !== "") { showFeedback("Thanks! Submission received.", "ok"); return; }
       const now = Date.now();
-      if (now - lastUploadTime < UPLOAD_COOLDOWN_MS) {
-        showFeedback("Please wait a few seconds before uploading another file.", "err");
-        return;
-      }
-
+      if (now - lastUploadTime < UPLOAD_COOLDOWN_MS) { showFeedback("Please wait a few seconds before uploading another file.", "err"); return; }
       const creditName = creditInput ? creditInput.value.trim() : "";
-      if (!creditName) {
-        showFeedback("Please enter the translator name or Nexus handle you'd like credited.", "err");
-        if (creditInput) creditInput.focus();
-        return;
-      }
+      if (!creditName) { showFeedback("Please enter the translator name or Nexus handle you'd like credited.", "err"); if (creditInput) creditInput.focus(); return; }
 
       const langVal = langSelect ? langSelect.value : "";
       let langCode = langVal;
       let langLabel = langSelect ? langSelect.options[langSelect.selectedIndex].text : "";
       if (langVal === "OTHER") {
         const custom = customLangInput ? customLangInput.value.trim() : "";
-        if (!custom) {
-          showFeedback("Please specify your language name / code.", "err");
-          if (customLangInput) customLangInput.focus();
-          return;
-        }
+        if (!custom) { showFeedback("Please specify your language name / code.", "err"); if (customLangInput) customLangInput.focus(); return; }
         langLabel = custom;
         langCode = custom.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 8).toUpperCase() || "CUSTOM";
       }
 
-      if (!selectedFile || !parsedFileState) {
-        showFeedback("Please choose your translated .csv file first.", "err");
-        return;
-      }
-      if (!parsedFileState.valid) {
-        showFeedback("Your CSV doesn't have any filled rows in the 'Translation' column yet.", "err");
-        return;
-      }
+      if (!selectedFile || !parsedFileState) { showFeedback("Please choose your translated .csv file first.", "err"); return; }
+      if (!parsedFileState.valid) { showFeedback("Your CSV doesn't have any filled rows in the 'Translation' column yet.", "err"); return; }
 
       const payload = {
         action: "upload_translation",
         plugin: pluginSelect ? pluginSelect.value : "ElowenFollower",
-        langCode,
-        language: langLabel,
-        creditName,
+        langCode, language: langLabel, creditName,
         creditUrl: urlInput ? urlInput.value.trim() : "",
         distributionPref: prefSelect ? prefSelect.value : "Bundle into Official FOMOD (with Credit)",
         notes: notesInput ? notesInput.value.trim() : "",
@@ -492,10 +390,7 @@
         website: hpInput ? hpInput.value : "",
       };
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Uploading CSV...";
-      }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Uploading CSV..."; }
       showFeedback("Uploading your translation CSV to Google Drive...", "");
 
       try {
@@ -505,15 +400,9 @@
           body: JSON.stringify(payload),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.ok === false || data.error) {
-          throw new Error(data.error || "Upload failed (HTTP " + res.status + ").");
-        }
+        if (!res.ok || data.ok === false || data.error) throw new Error(data.error || "Upload failed (HTTP " + res.status + ").");
         lastUploadTime = Date.now();
-        showFeedback(
-          data.message ||
-            "Thank you! Your translation CSV was uploaded cleanly. Hafest will audit, compile the ESL + MCM, and include it with full credit!",
-          "ok"
-        );
+        showFeedback(data.message || "Thank you! Your translation CSV was uploaded cleanly. Hafest will audit, compile the ESL + MCM, and include it with full credit!", "ok");
         form.reset();
         selectedFile = null;
         parsedFileState = null;
@@ -522,21 +411,12 @@
         if (dropHint) dropHint.textContent = "UTF-8 CSV (or Excel/Sheets CSV) · Max 5 MB · Instant column check";
         if (previewBox) previewBox.hidden = true;
       } catch (err) {
-        showFeedback(
-          "Upload hiccup: " +
-            (err && err.message ? err.message : "Network error") +
-            " — please try again, or send the CSV via Nexus Mods DM!",
-          "err"
-        );
+        showFeedback("Upload hiccup: " + (err && err.message ? err.message : "Network error") + " — please try again, or send the CSV via Nexus Mods DM!", "err");
       } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Upload Translation CSV";
-        }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Upload Translation CSV"; }
       }
     });
 
-    // Optional: load newly approved community translations from Google Sheets
     const dynamicList = document.getElementById("trDynamicTranslations");
     if (dynamicList && TRANSLATIONS_API_URL) {
       fetch(TRANSLATIONS_API_URL + "?action=translations")
@@ -546,31 +426,21 @@
           data.items.forEach((item) => {
             const card = document.createElement("div");
             card.className = "tr-lang-item";
-
             const top = document.createElement("div");
             top.className = "tr-lang-top";
-
             const title = document.createElement("span");
             title.className = "tr-lang-title";
             title.textContent = (item.language || item.langCode || "Community") + " — " + (item.plugin || "");
-
             const badge = document.createElement("span");
             badge.className = "tr-lang-badge" + (item.status === "In FOMOD" ? " is-official" : "");
             badge.textContent = item.status || "Community";
-
             top.appendChild(title);
             top.appendChild(badge);
             card.appendChild(top);
-
             const desc = document.createElement("p");
             desc.className = "tr-lang-desc";
-            desc.textContent =
-              "Translated by " +
-              (item.creditName || "Community Translator") +
-              (item.coverage ? " (" + item.coverage + ")" : "") +
-              ".";
+            desc.textContent = "Translated by " + (item.creditName || "Community Translator") + (item.coverage ? " (" + item.coverage + ")" : "") + ".";
             card.appendChild(desc);
-
             if (item.creditUrl && /^https?:\/\//i.test(item.creditUrl)) {
               const links = document.createElement("div");
               links.className = "tr-lang-links";
@@ -583,7 +453,6 @@
               links.appendChild(a);
               card.appendChild(links);
             }
-
             dynamicList.appendChild(card);
           });
         })
@@ -591,9 +460,32 @@
     }
   }
 
-  // =========================================================================
-  // 4. Hidden Session Visit Tracker
-  // =========================================================================
+  // 4. Non-Blocking Translation CSV Download Tracker
+  document.querySelectorAll('a[href$=".csv"], a[download$=".csv"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!VISIT_API_URL) return;
+      const href = (link.getAttribute("href") || "").toLowerCase();
+      let target = "csv_other";
+      if (href.includes("banter")) target = "csv_banter";
+      else if (href.includes("aruin")) target = "csv_aruin";
+      else if (href.includes("elowen")) target = "csv_elowen";
+      const body = JSON.stringify({ action: "download", target });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(VISIT_API_URL, new Blob([body], { type: "text/plain;charset=utf-8" }));
+          return;
+        }
+      } catch (_) {}
+      fetch(VISIT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body,
+        keepalive: true,
+      }).catch(() => {});
+    });
+  });
+
+  // 5. Hidden Session Visit Tracker
   (function trackVisit() {
     if (!VISIT_API_URL) return;
     const page = location.pathname || "/community.html";
