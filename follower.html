@@ -1,761 +1,763 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elowen the Lilmothiit — Standalone Skyrim SE Follower</title>
-  <meta name="description" content="Download Elowen Custom-Voiced Lilmothiit Follower v1.7.1 on Nexus Mods for Skyrim Special Edition — silvery-white fox tail (HDT-SMP physics OR optional static tail with no FSMP/XPMSSE required), 2,814 v4.1-mastered voiced lines, evolving personal depth &amp; keepsake notes, strong moral convictions, romance-aware combat &amp; morning check-ins, cozy hearth wardrobe &amp; charm-warmed herbal teas (with Survival Mode warmth), Traveler Growth &amp; Traits (10 ranks + 6 traits), 18-control MCM, optional German ESL (3,041 strings), full Romance &amp; Marriage arc, optional SexLab &amp; OStim Standalone support, 22-quest commentary, and optional Cousin Banter with Aruin." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/follower.css" />
-  <link rel="stylesheet" href="css/voice-player.css" />
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Elowen the Lilmothiit — Standalone Skyrim SE Follower</title>
+ <meta name="description" content="Download Elowen Custom-Voiced Lilmothiit Follower v1.7.1 on Nexus Mods for Skyrim Special Edition — silvery-white fox tail (HDT-SMP physics OR optional static tail with no FSMP/XPMSSE required), 2,814 v4.1-mastered voiced lines, evolving personal depth &amp; keepsake notes, strong moral convictions, romance-aware combat &amp; morning check-ins, cozy hearth wardrobe &amp; charm-warmed herbal teas (with Survival Mode warmth), Traveler Growth &amp; Traits (10 ranks + 6 traits), 18-control MCM, optional German ESL (3,041 strings), full Romance &amp; Marriage arc, optional SexLab &amp; OStim Standalone support, 22-quest commentary, and optional Cousin Banter with Aruin." />
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="css/styles.css" />
+ <link rel="stylesheet" href="css/nav-wrap.css" />
+ <link rel="stylesheet" href="css/follower.css" />
+ <link rel="stylesheet" href="css/voice-player.css" />
 </head>
 <body id="top">
-  <div class="bg-canvas" aria-hidden="true"></div>
-  <div class="bg-scrim" aria-hidden="true"></div>
-
-  <div class="container">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="voicepack.html">Voicepack</a>
-      <a class="nav-link active" href="follower.html">Elowen</a>
-      <a class="nav-link" href="aruin.html">Aruin</a>
-      <a class="nav-link" href="banter.html">Cousin Banter</a>
-      <a class="nav-link" href="updates.html">Updates</a>
-      <a class="nav-link" href="community.html">Community Project</a>
-    </nav>
-
-    <div class="top-bar" aria-label="Support Elowen">
-      <div class="credit-tracker">
-        <div class="credit-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-            <line x1="12" y1="19" x2="12" y2="22"></line>
-          </svg>
-        </div>
-        <div class="credit-info">
-          <div class="credit-header">
-            <span class="credit-title">Elowen the Lilmothiit</span>
-            <span class="credit-numbers">v1.7.1 · Nexus Mods · FOMOD</span>
-          </div>
-          <div class="credit-meta-row">
-            <div class="credit-meta">Custom-voiced Skyrim SE follower by Hafest · Live on Nexus Mods</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="donate-actions">
-        <a class="donate-btn" href="https://www.paypal.com/donate/?hosted_button_id=B4MXQ6BTLYYMU" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
-          </svg>
-          Donate via PayPal
-        </a>
-        <a class="donate-btn kofi-btn" href="https://ko-fi.com/hafestworks" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
-          </svg>
-          Support on Ko-fi
-        </a>
-      </div>
-    </div>
-
-    <!-- HERO SECTION -->
-    <section class="ef-card ef-page-hero" aria-label="Elowen the Lilmothiit Hero">
-      <div class="ef-banner">
-        <img src="images/art/elowen-follower-header.jpg" alt="Elowen the Lilmothiit — Custom-Voiced Follower" />
-        <span class="ef-badge">v1.7.1 Live on Nexus Mods · FOMOD</span>
-      </div>
-
-      <div class="ef-body">
-        <div class="ef-header-row">
-          <div>
-            <div class="eyebrow ef-eyebrow">The Elder Scrolls V: Skyrim Special Edition</div>
-            <h1>Elowen the Lilmothiit</h1>
-            <p class="ef-subtitle">A quick-witted, carefree traveler waiting in the College of Winterhold's Arcanaeum—featuring <strong>2,814 standalone voiced lines</strong> (mastered to v4.1 -17.0 dBFS), her silvery-white fox tail (with both <strong>HDT-SMP physics</strong> and an optional <strong>Static Tail</strong> in the FOMOD), an evolving personal story with handwritten keepsake notes, strong reactions to certain irreversible choices, romance-aware combat &amp; morning check-ins, cozy hearth routines with charm-warmed herbal teas (with Survival Mode warmth), exploration-driven Traveler Growth &amp; Traits, an 18-control MCM Helper menu, optional German ESL (3,041 strings), full Romance &amp; Marriage arc, optional SexLab &amp; OStim Standalone support, 22-quest commentary, and optional modded dungeon patches.</p>
-          </div>
-          <div class="ef-actions">
-            <a
-              class="ef-download-btn"
-              href="https://www.nexusmods.com/skyrimspecialedition/mods/204283" data-track-download
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Download on Nexus Mods</span>
-              <span class="ef-meta">Elowen Custom-Voiced Lilmothiit Follower v1.7.1</span>
-            </a>
-            <a class="ef-secondary-btn" href="#talkHub">Listen to Voice Previews ↓</a>
-          </div>
-        </div>
-
-        <div class="ef-stats-row">
-          <div class="ef-stat">
-            <span class="ef-stat-val">2,814</span>
-            <span class="ef-stat-lbl">Custom Voiced Lines</span>
-          </div>
-          <div class="ef-stat ef-stat-highlight">
-            <span class="ef-stat-val">Physics / Static</span>
-            <span class="ef-stat-lbl">Silvery-White Fox Tail</span>
-          </div>
-          <div class="ef-stat">
-            <span class="ef-stat-val">10 Ranks · 6 Traits</span>
-            <span class="ef-stat-lbl">Traveler Growth</span>
-          </div>
-          <div class="ef-stat">
-            <span class="ef-stat-val">4 Keepsakes</span>
-            <span class="ef-stat-lbl">Handwritten Notes</span>
-          </div>
-          <div class="ef-stat">
-            <span class="ef-stat-val">EN &amp; DE</span>
-            <span class="ef-stat-lbl">Optional German ESL</span>
-          </div>
-          <div class="ef-stat">
-            <span class="ef-stat-val">MCM Helper</span>
-            <span class="ef-stat-lbl">18 Live Controls</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- NEW IN v1.7 / v1.7.1: ELOWEN SPOTLIGHT WAVE SHOWCASE (SPOILER-FREE) -->
-    <section class="ef-panel-card" id="spotlightV17" aria-label="New in v1.7.1 Elowen Spotlight Wave">
-      <div class="ef-section-head">
-        <div>
-          <div class="eyebrow ef-eyebrow">Live in v1.7.1 · +160 Voiced Lines · Audio v4.1 &amp; Static Tail · Spoiler-Free Overview</div>
-          <h2>Elowen Spotlight Wave — Depth, Reactivity, Cozy Hearth &amp; Tail Overhaul</h2>
-          <p class="ef-copy">Version 1.7.1 pairs the Spotlight Wave story &amp; cozy additions with v4.1 transparent audio mastering (-17.0 dBFS), a silvery-white fox tail recolor, an optional Pelvis-weighted Static Tail for non-FSMP load orders, and exterior hearth-outfit polish.</p>
-        </div>
-        <span class="sync-badge">v1.7.1 Live</span>
-      </div>
-
-      <div class="ef-credits-grid">
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Evolving Personal Depth</span>
-            <span class="ef-credit-tag">Multi-Tier Arc</span>
-          </div>
-          <span class="ef-credit-author">62 Voiced Lines · 4 Keepsake Notes</span>
-          <p class="ef-credit-desc">A new personal conversation branch under <em>"Let's talk."</em> that opens up as your bond grows. Early on she keeps things breezy and guarded—stick around long enough and you'll earn real answers and 4 readable handwritten notes along the way.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Strong Moral Convictions</span>
-            <span class="ef-credit-tag">Reactive Choices</span>
-          </div>
-          <span class="ef-credit-author">32 Voiced Lines · Interactive Follow-Ups</span>
-          <p class="ef-credit-desc">Elowen isn't the lecturing type over everyday politics or guild business, and she won't walk out on you. Cross one of her rare personal lines with an irreversible choice, though, and the jokes stop completely—opening honest follow-up conversations.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Caring Variants &amp; Mornings</span>
-            <span class="ef-credit-tag">Relationship-Aware</span>
-          </div>
-          <span class="ef-credit-author">48 New Lines · Audio v4.1 (-17.0 dBFS)</span>
-          <p class="ef-credit-desc">Adds relationship-aware greetings, goodbyes, post-combat check-ins, protective combat callouts, and warm morning-after greetings when resting at inns or player homes—all mastered to balanced v4.1 -17.0 dBFS audio levels.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Cozy Hearth &amp; Static Tail</span>
-            <span class="ef-credit-tag">v1.7.1 Polish</span>
-          </div>
-          <span class="ef-credit-author">Silvery-White Tail · Physics OR Static · Daily Tea</span>
-          <p class="ef-credit-desc">Silvery-white fox tail recolor with a new FOMOD option for a Pelvis-weighted Static Tail (zero FSMP/XPMSSE needed), slot-safe Hearth Wardrobe with instant exterior road-gear re-equip, MCM-toggleable inn sleep habits, and daily 0-weight charm-warmed herbal teas with Survival Mode warmth.</p>
-        </article>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- TRAVELER GROWTH & TRAITS SHOWCASE -->
-    <section class="ef-panel-card" id="travelerGrowth" aria-label="Traveler Growth and Traits Progression">
-      <div class="ef-section-head">
-        <div>
-          <div class="eyebrow ef-eyebrow">Exploration-Driven Progression</div>
-          <h2>Traveler Growth &amp; Traits</h2>
-          <p class="ef-copy">Elowen gets sharper and stronger naturally as she travels with you. Every unique place she comments on counts toward <strong>10 Traveler Ranks</strong> (boosting her health, stamina, magicka, armor, magic resist, and weapon damage) and unlocks <strong>6 three-tier traits</strong> based on where you adventure together—each individually toggleable anytime in MCM Helper.</p>
-        </div>
-        <span class="sync-badge">MCM Toggleable</span>
-      </div>
-
-      <div class="ef-credits-grid">
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Shadowblade</span>
-            <span class="ef-credit-tag">Dungeons &amp; Ruins</span>
-          </div>
-          <span class="ef-credit-author">Daggers · 3 Tiers</span>
-          <p class="ef-credit-desc">Boosts One-Handed skill and dagger damage, adds critical strikes, doubles sneak-attack damage, and inflicts bleeding wounds on hit.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Fox-Footed</span>
-            <span class="ef-credit-tag">Dungeons &amp; Ruins</span>
-          </div>
-          <span class="ef-credit-author">Stealth &amp; Agility · 3 Tiers</span>
-          <p class="ef-credit-desc">Builds on her Light Foot trap-avoidance with stronger Sneak, up to 100% Muffle, extra evasion armor, sneak-attack bonuses, and +10% movement speed.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Sharpshooter</span>
-            <span class="ef-credit-tag">Wilderness &amp; Holds</span>
-          </div>
-          <span class="ef-credit-author">Bows · 3 Tiers</span>
-          <p class="ef-credit-desc">Upgrades Archery and bow damage, adds crippling slow arrows, and grants a 35% stagger chance on arrow impact.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Road-Smart</span>
-            <span class="ef-credit-tag">Wilderness &amp; Holds</span>
-          </div>
-          <span class="ef-credit-author">Survival &amp; Pack · 3 Tiers</span>
-          <p class="ef-credit-desc">Expands her carry weight by up to +150, boosts Stamina &amp; Health recovery on the road, and adds up to +25% Magic Resistance.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Nimble Fingers</span>
-            <span class="ef-credit-tag">Cities &amp; Interiors</span>
-          </div>
-          <span class="ef-credit-author">Lockpicking · 3 Tiers</span>
-          <p class="ef-credit-desc">Scales her Favor lockpicking from Apprentice up to Expert locks, keeps 5 spare lockpicks on hand, and unlocks a Tier 3 Master Lock Helper power (quest-key safe).</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Old-Tome Dabbler</span>
-            <span class="ef-credit-tag">Cities &amp; Interiors</span>
-          </div>
-          <span class="ef-credit-author">Utility Magic · 3 Tiers</span>
-          <p class="ef-credit-desc">Teaches Fast Healing, Stoneflesh, Ebonyflesh, and Ice Spike alongside a larger Magicka pool, faster regen, and +25% stronger spells.</p>
-        </article>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- COUSIN BANTER PATCH EXTRAS CALLOUT (SPOILER-FREE) -->
-    <section class="ef-panel-card ef-banter-callout" id="banterExtras" aria-label="Extras with the Cousin Banter Patch">
-      <div class="ef-section-head">
-        <div>
-          <div class="eyebrow ef-eyebrow">Optional Crossover Add-On</div>
-          <h2>Traveling with Aruin Too? Get the Cousin Banter Patch v1.2.1</h2>
-          <p class="ef-copy">Elowen works completely standalone, but if you also install her cousin <a class="ef-inline-link" href="aruin.html">Aruin v1.3.2</a> and the lightweight <a class="ef-inline-link" href="banter.html">Cousin Banter Patch v1.2.1</a>, she unlocks a whole extra layer of story, dialogue, and clean chatter coordination:</p>
-        </div>
-        <a class="ef-download-btn ef-download-sm" href="banter.html">
-          <span>Explore Cousin Banter →</span>
-        </a>
-      </div>
-
-      <div class="ef-banter-extras-grid">
-        <div class="ef-extra-tile">
-          <h3>Organic Reunion &amp; Crossovers</h3>
-          <p>Travel with Elowen to discover a natural lead toward Aruin, reunite the cousins in-game, and unlock reactive crossover moments as your journey and home life grow.</p>
-        </div>
-        <div class="ef-extra-tile">
-          <h3>8-Second Speech Coordinator</h3>
-          <p>Elowen v1.7.1 includes built-in quiet-gate support (zero new masters) so Cousin Banter v1.2.1 automatically holds an 8-second breathing buffer between Elowen and Aruin—no overlapping idle chatter.</p>
-        </div>
-        <div class="ef-extra-tile">
-          <h3>2,622 Back-and-Forth Lines</h3>
-          <p>Unlocks playful cousin chatter across 1,061 Skyrim &amp; Solstheim locations plus 120 road, tavern, and dungeon conversations—without replacing any of Elowen's solo lines.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- INTERACTIVE TALK HUB PREVIEW (DEFAULT = SPOILER-FREE BACKSTORY) -->
-    <section class="ef-panel-card ef-talk-hub" id="talkHub" data-voice-page="elowen" aria-label="Interactive Talk Hub Preview">
-      <div class="ef-section-head">
-        <div>
-          <div class="eyebrow ef-eyebrow">Spoiler-Free Voice Preview</div>
-          <h2>Elowen's Talk Hub</h2>
-          <p class="ef-copy">Click any prompt below to hear Elowen's voice and casual personality on the road (all deeper story lines are left for you to discover in-game).</p>
-        </div>
-        <span class="sync-badge">Fully Voiced · Lip-Synced</span>
-      </div>
-
-      <div class="ef-talk-layout">
-        <div class="ef-talk-topics" role="tablist" aria-label="Dialogue topics">
-          <button type="button" class="ef-topic-btn active" role="tab" aria-selected="true" data-topic="backstory">
-            <span class="ef-topic-tag">Backstory</span>
-            "Tell me a bit about where you come from."
-          </button>
-          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="checkin">
-            <span class="ef-topic-tag">Friendship</span>
-            "Just checking in — how are you holding up?"
-          </button>
-          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="skyrim">
-            <span class="ef-topic-tag">Skyrim</span>
-            "What do you make of Skyrim so far?"
-          </button>
-          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="banter">
-            <span class="ef-topic-tag">Banter</span>
-            "Got a moment? I could use a distraction."
-          </button>
-          <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="quest">
-            <span class="ef-topic-tag">Quest Awareness</span>
-            "Any thoughts on what we're dealing with right now?"
-          </button>
-        </div>
-
-        <div class="ef-talk-stage" aria-live="polite">
-          <div class="ef-speaker-row">
-            <span class="ef-speaker-name">Elowen</span>
-            <span class="ef-speaker-meta" id="talkMeta">Backstory · Personal Lore</span>
-          </div>
-          <blockquote class="ef-dialogue-quote" id="talkQuote">
-            "People always expect some grand, tragic origin story. Honestly? I just wander, read, nap, and wait for something interesting to happen."
-          </blockquote>
-          <p class="ef-dialogue-note" id="talkNote">
-            From Elowen's Talk Hub personal backstory conversations.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- FILTERABLE QUEST COVERAGE (22 QUESTS) -->
-    <section class="ef-panel-card ef-quests-section" id="questCoverage" aria-label="Filterable Quest Coverage">
-      <div class="ef-section-head">
-        <div>
-          <div class="eyebrow ef-eyebrow">Reactive Commentary</div>
-          <h2>Quest Coverage <span class="ef-count-pill" id="questVisibleCount">22 Quests</span></h2>
-          <p class="ef-copy">Elowen comments naturally while each quest is underway and after you finish it—plus surprise v1.7 reactivity on select moral choices across Skyrim.</p>
-        </div>
-
-        <div class="ef-filter-bar" role="group" aria-label="Filter quests by questline">
-          <button type="button" class="ef-filter-btn active" data-filter="all">All (22)</button>
-          <button type="button" class="ef-filter-btn" data-filter="mq">Main Quest (14)</button>
-          <button type="button" class="ef-filter-btn" data-filter="mg">College of Winterhold (8)</button>
-        </div>
-      </div>
-
-      <div class="ef-quest-grid" id="questGrid">
-        <!-- Main Quest (14) -->
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ103</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Bleak Falls Barrow</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ104</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Dragon Rising</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ105</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Way of the Voice</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ105Ustengrav</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Horn of Jurgen Windcaller</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ106</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">A Blade in the Dark</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ201</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Diplomatic Immunity</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ202</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">A Cornered Rat</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ203</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Alduin's Wall</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ204</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Throat of the World</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ205</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Elder Knowledge</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ206</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Alduin's Bane</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ301</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Fallen</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ305</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Dragonslayer</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQPaarthurnax</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Paarthurnax</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-
-        <!-- College of Winterhold (8) -->
-        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG01</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">First Lessons</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG02</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Under Saarthal</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG03</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Hitting the Books</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG04</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Good Intentions</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG05</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Revealing the Unseen</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG06</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Containment</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG07</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">The Staff of Magnus</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-        <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG08</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">The Eye of Magnus</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- 3-STAGE ROADMAP -->
-    <section class="ef-panel-card ef-roadmap-section" id="roadmap" aria-label="Development Roadmap">
-      <div class="eyebrow ef-eyebrow">Development Plan</div>
-      <h2>3-Stage Roadmap</h2>
-      <p class="ef-copy">Where Elowen stands today and what's coming next as her story grows.</p>
-
-      <div class="ef-roadmap-grid">
-        <article class="ef-stage-card">
-          <div class="ef-stage-header">
-            <span class="ef-stage-num">Stage 01</span>
-            <span class="ef-status-pill ef-status-live">Completed</span>
-          </div>
-          <h3>Core, Friendship, Growth &amp; Romance</h3>
-          <p>Custom-voiced follower with her animated fox tail, Traveler Growth &amp; Traits (10 ranks + 6 traits), 22-quest commentary, full 4-stage romance &amp; Heat Cycle (SexLab, OStim Standalone, or Fade-to-Black), Slot 31 wig support, and 3 optional modded dungeon add-ons.</p>
-        </article>
-
-        <article class="ef-stage-card ef-stage-live">
-          <div class="ef-stage-header">
-            <span class="ef-stage-num">Stage 02</span>
-            <span class="ef-status-pill ef-status-live">Live Now (v1.7.1)</span>
-          </div>
-          <h3>Spotlight Wave, Cozy Hearth, Static Tail &amp; German ESL</h3>
-          <p>Evolving Personal Depth Arc + 4 handwritten Keepsake Notes, strong reactivity to select irreversible choices, Romance Caring Variants &amp; Morning-After Greetings, slot-safe Hearth Wardrobe &amp; inn habits, daily charm-warmed herbal teas (with Survival Mode warmth), silvery-white fox tail recolor + optional Pelvis-weighted Static Tail (no FSMP/XPMSSE required), v4.1 -17.0 dBFS audio mastering, 18-control MCM Helper menu, full German ESL (3,041 strings), and Speech Coordinator support for <a class="ef-inline-link" href="banter.html">Cousin Banter v1.2.1</a>.</p>
-        </article>
-
-        <article class="ef-stage-card ef-stage-future">
-          <div class="ef-stage-header">
-            <span class="ef-stage-num">Stage 03</span>
-            <span class="ef-status-pill ef-status-plan">Planned</span>
-          </div>
-          <h3>Future Updates — DLC Quests &amp; Crossovers</h3>
-          <p>Dawnguard &amp; Dragonborn quest commentary, voiced player name-calling expansion, and future companion crossover banter.</p>
-        </article>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- FEATURES + OPTIONAL FOMOD ADDONS -->
-    <section class="ef-section-grid" aria-label="Core Features and Optional Addons">
-      <article class="ef-panel-card">
-        <div class="eyebrow ef-eyebrow">What's Included</div>
-        <h2>Follower Features</h2>
-        <ul class="ef-list">
-          <li><strong>2,814 Custom Voiced Lines (v4.1 Mastered):</strong> Full lip-sync across radiant &amp; location commentary, 22-quest reactions, her evolving personal arc, moral reactivity, romance-aware combat &amp; morning check-ins, and cozy hearth chats—all mastered to -17.0 dBFS.</li>
-          <li><strong>Silvery-White Fox Tail (Physics or Static):</strong> Fresh silvery-white fur recolor matching Elowen's silver hair, with a FOMOD choice between her animated HDT-SMP physics tail or a lightweight Pelvis-weighted static tail (zero FSMP/XPMSSE required).</li>
-          <li><strong>Personal Depth &amp; Keepsake Notes:</strong> Get to know the person behind the quick wit over time, earn 4 readable handwritten notes, and discover how she reacts when tough choices cross her personal lines.</li>
-          <li><strong>Cozy Hearth Wardrobe &amp; Daily Travel Brews:</strong> Passive-by-default inn/home wardrobe (never touches Slot 31 wigs or her fox tail, with instant exterior re-equip), MCM-toggleable inn sleep habits, and daily 0-weight charm-warmed herbal teas in the Potions tab with built-in Survival Mode warmth.</li>
-          <li><strong>Traveler Growth, Romance &amp; 18-Control MCM:</strong> Scales across 10 Traveler Ranks and 6 traits as you explore, plus a 4-stage Romance &amp; Marriage arc with private voiced vows, Stage 3+ Heat Cycle, 3-tier Follow Distance, Summon Power, and an optional 18-control MCM Helper menu.</li>
-        </ul>
-      </article>
-
-      <article class="ef-panel-card">
-        <div class="eyebrow ef-eyebrow">Included in the Installer</div>
-        <h2>Optional Add-Ons</h2>
-        <p class="ef-copy">The installer automatically checks your load order and lets you pick any optional extras you want:</p>
-        <ul class="ef-list">
-          <li><strong>Fox Tail Physics Choice (Animated HDT-SMP vs. Static Tail):</strong> Keep Elowen's animated FSMP physics tail (default) or choose the Pelvis-weighted Static Tail if you don't run FSMP/XPMSSE.</li>
-          <li><strong>German / Deutsch Subtitles, Notes, UI &amp; MCM (Optional ESL):</strong> Full German translation across all 3,041 audited strings—subtitles, 4 Keepsake Notes, herbal teas, dialogue prompts, quests, spells, perks, and the 18-control German MCM (0 plugin slots, works on Skyrim 1.5.97 &amp; 1.6.x) while keeping all English voice acting &amp; lip-sync intact. Want to translate Elowen into another language? Grab the updated 3,089-row <code>.csv</code> pack on the <a class="ef-inline-link" href="community.html#translations">Community Translations Hub</a>!</li>
-          <li><strong>SexLab &amp; OStim Standalone Integration (Optional ESL):</strong> Connects Elowen's intimate heat-cycle scenes directly to SexLab or OStim Standalone—or stick with the built-in Fade-to-Black with no extra mods required.</li>
-          <li><strong>Modded Dungeon Packs:</strong> Optional ESL commentary patches for <strong>Hammet's Dungeon Pack 1</strong>, <strong>Maelstrom</strong>, and <strong>Vominheim</strong>.</li>
-          <li><strong>Cousin Banter Patch v1.2.1 (Separate Download):</strong> Pair Elowen with <a class="ef-inline-link" href="aruin.html">Aruin v1.3.2</a> for a dynamic reunion, 2,622 banter lines, and the 8-second Speech Coordinator on the <a class="ef-inline-link" href="banter.html">Cousin Banter tab</a>.</li>
-        </ul>
-        <p class="ef-note">Elowen's core mod always installs automatically—every add-on is completely optional.</p>
-      </article>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- CONSOLE COMMANDS DROPDOWN (MOVED LOWER & LABELED MILD SPOILERS) -->
-    <section class="ef-panel-card" id="betaConsole" aria-label="Console Commands Helper">
-      <div class="ef-section-head">
-        <div>
-          <div class="eyebrow ef-eyebrow">Optional Helper · Collapsed to Avoid Spoilers</div>
-          <h2>Quick Test &amp; Debug Console Commands</h2>
-          <p class="ef-copy">Upgrading an existing save to v1.7.1 or need quick debug commands? Expand the section below (contains quest names and mild mechanical spoilers).</p>
-        </div>
-        <span class="sync-badge">Console Helper</span>
-      </div>
-
-      <details class="ef-beta-dropdown">
-        <summary>
-          <div class="ef-beta-summary-text">
-            <span class="ef-beta-summary-title">Console Commands for Testing &amp; Troubleshooting (Mild Spoilers — Click to Expand)</span>
-            <span class="ef-beta-summary-sub">Start v1.7+ quests on older saves, check Affinity/Romance stages, or tweak Follow Distance &amp; Traveler Growth.</span>
-          </div>
-          <span class="ef-beta-chevron" aria-hidden="true">&#9662;</span>
-        </summary>
-
-        <div class="ef-beta-body">
-          <div class="ef-beta-callout">
-            <strong>Quick tip:</strong> Open the Skyrim console with <code>~</code> (US) or <code>^</code> (German).
-            After changing affinity or romance stage, <strong>close Elowen's dialogue and talk to her again</strong> so the new options show up.
-          </div>
-
-          <div class="ef-cmd-group">
-            <div class="ef-cmd-group-title">1. v1.7+ Mid-Save Startup &amp; Checks</div>
-            <div class="ef-cmd-list">
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">startquest ElowenCozyQuest</div>
-                <div class="ef-cmd-desc">Starts Elowen's Cozy Hearth, Sleep Habit, Morning-After, and Herbal Tea controller on an upgraded save.</div>
-                <button type="button" class="ef-copy-btn" data-copy="startquest ElowenCozyQuest">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">startquest ElowenDepthQuest</div>
-                <div class="ef-cmd-desc">Starts Elowen's Personal Depth Arc &amp; Keepsake Notes controller on an upgraded save.</div>
-                <button type="button" class="ef-copy-btn" data-copy="startquest ElowenDepthQuest">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">startquest ElowenAngerQuest</div>
-                <div class="ef-cmd-desc">Starts Elowen's Reactivity tracker on an upgraded save.</div>
-                <button type="button" class="ef-copy-btn" data-copy="startquest ElowenAngerQuest">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">setstage SKI_ConfigManagerInstance 1</div>
-                <div class="ef-cmd-desc">Forces MCM Helper / SkyUI to refresh Elowen's 18-control settings page right away without waiting.</div>
-                <button type="button" class="ef-copy-btn" data-copy="setstage SKI_ConfigManagerInstance 1">Copy</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="ef-cmd-group">
-            <div class="ef-cmd-group-title">2. Friendship, Romance &amp; Heat Cycle</div>
-            <div class="ef-cmd-list">
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">getglobalvalue ElowenAffinity</div>
-                <div class="ef-cmd-desc">Shows Elowen's current friendship score.</div>
-                <button type="button" class="ef-copy-btn" data-copy="getglobalvalue ElowenAffinity">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">set ElowenAffinity to 40</div>
-                <div class="ef-cmd-desc">Raises Elowen's friendship high enough to spark romance (wait 1 in-game hour for natural unlock).</div>
-                <button type="button" class="ef-copy-btn" data-copy="set ElowenAffinity to 40">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">getglobalvalue ElowenRomanceStage</div>
-                <div class="ef-cmd-desc">Checks romance stage: <strong>0</strong> = Friends, <strong>1</strong> = Spark, <strong>2</strong> = Courting, <strong>3</strong> = Engaged, <strong>4</strong> = Married.</div>
-                <button type="button" class="ef-copy-btn" data-copy="getglobalvalue ElowenRomanceStage">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">set ElowenRomanceLockedOut to 0</div>
-                <div class="ef-cmd-desc">Re-opens romance if you previously turned Elowen down and changed your mind.</div>
-                <button type="button" class="ef-copy-btn" data-copy="set ElowenRomanceLockedOut to 0">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">set ElowenHeatActive to 1</div>
-                <div class="ef-cmd-desc">Triggers Elowen's heat cycle right away (requires <strong>Stage 3 or 4</strong>).</div>
-                <button type="button" class="ef-copy-btn" data-copy="set ElowenHeatActive to 1">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">set ElowenHeatForceFTB to 1</div>
-                <div class="ef-cmd-desc">Forces Fade-to-Black even with a SexLab or OStim add-on installed (set back to <strong>0</strong> for framework scenes).</div>
-                <button type="button" class="ef-copy-btn" data-copy="set ElowenHeatForceFTB to 1">Copy</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="ef-cmd-group">
-            <div class="ef-cmd-group-title">3. Follow Distance, Traveler Growth &amp; Chatter</div>
-            <div class="ef-cmd-list">
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">set ElowenFollowDistance to 0</div>
-                <div class="ef-cmd-desc">Sets follow spacing: <strong>0</strong> = Close, <strong>1</strong> = Medium (Default), <strong>2</strong> = Far (also live in MCM Helper).</div>
-                <button type="button" class="ef-copy-btn" data-copy="set ElowenFollowDistance to 0">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">set ElowenIdleChance to 50</div>
-                <div class="ef-cmd-desc">Adjusts solo location/idle comment frequency (<code>0</code>–<code>100</code>; also in MCM Helper).</div>
-                <button type="button" class="ef-copy-btn" data-copy="set ElowenIdleChance to 50">Copy</button>
-              </div>
-              <div class="ef-cmd-row">
-                <div class="ef-cmd-code">startquest ElowenProgressionQuest</div>
-                <div class="ef-cmd-desc">Starts Elowen's Traveler Growth, Follow Distance, and MCM Summon controller cleanly on a pre-v1.6 save.</div>
-                <button type="button" class="ef-copy-btn" data-copy="startquest ElowenProgressionQuest">Copy</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- CREDITS & ASSETS USED (ELOWEN-SPECIFIC) -->
-    <section class="ef-panel-card" id="credits" aria-label="Elowen Credits and Assets Used">
-      <div class="eyebrow ef-eyebrow">Credits &amp; Thanks</div>
-      <h2>Assets Used for Elowen</h2>
-      <p class="ef-copy">Huge thanks to the talented mod authors whose assets and frameworks help bring Elowen to life:</p>
-
-      <div class="ef-credits-grid">
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">GR Inari EarsTails SMP</span>
-            <span class="ef-credit-tag">Fox Tail</span>
-          </div>
-          <span class="ef-credit-author">GR Inari Tails mod</span>
-          <p class="ef-credit-desc">Elowen's fox tail mesh and textures (recolored silvery-white, with an optional static Pelvis-weighted mesh in the FOMOD).</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">Faster HDT-SMP (FSMP)</span>
-            <span class="ef-credit-tag ef-credit-tag-opt">Optional</span>
-          </div>
-          <span class="ef-credit-author">HDT-SMP / FSMP Team</span>
-          <p class="ef-credit-desc">Powers the smooth movement of Elowen's animated fox tail—or choose the Static Tail option in the FOMOD to skip FSMP/XPMSSE.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">KS Hairdos SSE</span>
-            <span class="ef-credit-tag">Hair</span>
-          </div>
-          <span class="ef-credit-author">by Kalilies &amp; Stealthic</span>
-          <p class="ef-credit-desc">Hair meshes and bundled textures used for Elowen's silver hairstyle.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">High Poly Head</span>
-            <span class="ef-credit-tag">Head Mesh</span>
-          </div>
-          <span class="ef-credit-author">by KouLeifoh</span>
-          <p class="ef-credit-desc">High Poly Head mesh and morphs bundled for Elowen's face.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">RaceMenu</span>
-            <span class="ef-credit-tag">Sculpting</span>
-          </div>
-          <span class="ef-credit-author">by Expired</span>
-          <p class="ef-credit-desc">Used for face sculpting and exporting Elowen's custom head mesh.</p>
-        </article>
-
-        <article class="ef-credit-item">
-          <div class="ef-credit-top">
-            <span class="ef-credit-name">SKSE64, SexLab, OStim &amp; MCM Helper</span>
-            <span class="ef-credit-tag ef-credit-tag-opt">Optional</span>
-          </div>
-          <span class="ef-credit-author">Community Framework Authors</span>
-          <p class="ef-credit-desc">Optional support for SexLab / OStim Standalone intimate scene add-ons and the 18-control in-game settings menu.</p>
-        </article>
-      </div>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- INSTALLATION GUIDE -->
-    <section class="ef-panel-card ef-install-card" id="installGuide" aria-label="Installation Guide">
-      <div class="ef-section-head">
-        <div>
-          <div class="eyebrow ef-eyebrow">Nexus Mods Installation</div>
-          <h2>How to Install</h2>
-        </div>
-        <a
-          class="ef-download-btn ef-download-sm"
-          href="https://www.nexusmods.com/skyrimspecialedition/mods/204283" data-track-download
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>Download on Nexus Mods</span>
-        </a>
-      </div>
-
-      <ol class="ef-steps">
-        <li>Download <strong>Elowen Custom-Voiced Lilmothiit Follower v1.7.1</strong> from <a class="ef-inline-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204283" data-track-download target="_blank" rel="noopener noreferrer">Nexus Mods</a> with your mod manager (MO2 / Vortex) or manually.</li>
-        <li>Open the FOMOD installer in <strong>Mod Organizer 2</strong> or <strong>Vortex</strong>.</li>
-        <li>Choose <strong>Animated HDT-SMP Physics Tail</strong> or <strong>Static Tail (No FSMP/XPMSSE)</strong>, pick between <strong>Fade-to-Black</strong>, <strong>SexLab Integration</strong>, or <strong>OStim Standalone Integration</strong>, choose <strong>English</strong> or <strong>German (Subtitles, Notes, UI &amp; MCM ESL)</strong>, check any modded dungeon packs you use, and click <strong>Install</strong>.</li>
-        <li>Enable Elowen in your mod manager, launch Skyrim SE, and meet her in the <strong>Arcanaeum at the College of Winterhold</strong>.</li>
-        <li><strong>Updating an older save to v1.7.1?</strong> Safe to update mid-save! Check the collapsible Console Helper above if any newly added quest needs a quick kick-start on an existing save.</li>
-      </ol>
-      <p class="ef-note"><strong>Open Source:</strong> Released under <em>"opensource, take what you need, build something greater!"</em> — feel free to learn from, patch, or build on top of it. Need FormIDs, globals, or ModEvents? Check <a class="ef-inline-link" href="community.html#res-elowen">Elowen's Modder Reference</a> or <a class="ef-inline-link" href="docs/ElowenFollower_Modder_Reference.md" download>download the .md doc</a>.</p>
-    </section>
-
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
-
-    <!-- COMMUNITY COMMENTS SECTION -->
-    <section class="ef-panel-card ef-comments-section" id="followerComments" aria-label="Community Comments">
-      <div class="ef-section-head">
-        <div>
-          <div class="eyebrow ef-eyebrow">Community Feedback</div>
-          <h2>Comments &amp; Bug Reports <span class="ef-count-pill" id="efCommentsCount">Loading...</span></h2>
-          <p class="ef-copy">Share your experience with Elowen, report a bug, or suggest quests you'd like her to comment on next. No login required.</p>
-        </div>
-        <span class="sync-badge">Google Sheets Sync</span>
-      </div>
-
-      <form class="ef-comment-form" id="efCommentForm" novalidate>
-        <div class="ef-comment-form-row">
-          <div class="ef-field">
-            <label for="efCommentName">Your Name *</label>
-            <input type="text" id="efCommentName" name="name" placeholder="e.g. Dragonborn" maxlength="60" required />
-          </div>
-          <div class="ef-field">
-            <label for="efCommentTag">Category</label>
-            <select id="efCommentTag" name="tag">
-              <option value="General Feedback">General Feedback</option>
-              <option value="v1.7.1 Spotlight / Hearth / Tail Feedback">v1.7.1 Spotlight / Hearth / Tail Feedback</option>
-              <option value="Traveler Growth Feedback">Traveler Growth Feedback</option>
-              <option value="Romance / Marriage Feedback">Romance / Marriage Feedback</option>
-              <option value="German Translation Feedback">German Translation Feedback</option>
-              <option value="Cousin Banter Feedback">Cousin Banter Feedback</option>
-              <option value="Feedback / Suggestion">Feedback / Suggestion</option>
-              <option value="Bug Report">Bug Report</option>
-              <option value="Addon Patch">Addon Patch</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="ef-hp" aria-hidden="true">
-          <label for="efCommentWebsite">Website</label>
-          <input type="text" id="efCommentWebsite" name="website" tabindex="-1" autocomplete="off" />
-        </div>
-
-        <div class="ef-field">
-          <label for="efCommentText">Comment *</label>
-          <textarea id="efCommentText" name="comment" rows="4" maxlength="1500" placeholder="Leave a comment, share a favorite line, or report an issue..." required></textarea>
-        </div>
-
-        <div class="ef-comment-actions">
-          <button type="submit" class="ef-download-btn ef-download-sm" id="efCommentSubmit">Post Comment</button>
-          <div class="ef-feedback" id="efCommentFeedback" role="status" aria-live="polite"></div>
-        </div>
-      </form>
-
-      <div class="ef-comments-list" id="efCommentsList">
-        <div class="ef-comments-empty">Loading comments...</div>
-      </div>
-    </section>
-
-    <footer>
-      <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
-      <a class="top-btn" href="#top">↑ Back to Top</a>
-      <div>
-        Elowen the Lilmothiit · Hafest-Works ·
-        <a class="ef-inline-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204283" data-track-download target="_blank" rel="noopener noreferrer">Download on Nexus Mods</a> ·
-        <a class="ef-inline-link" href="banter.html">Cousin Banter Patch</a>
-      </div>
-    </footer>
-  </div>
-
-  <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
-
-  <script src="js/follower.js"></script>
-  <script src="js/audio-previews.js"></script>
-  <script src="js/voice-player.js"></script>
-  <script>
-    document.querySelectorAll('.ef-copy-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var cmd = btn.getAttribute('data-copy');
-        if (!cmd) return;
-        var markCopied = function () {
-          var orig = btn.textContent;
-          btn.textContent = 'Copied!';
-          btn.classList.add('copied');
-          setTimeout(function () {
-            btn.textContent = orig;
-            btn.classList.remove('copied');
-          }, 1500);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(cmd).then(markCopied).catch(function () {
-            var ta = document.createElement('textarea');
-            ta.value = cmd;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            markCopied();
-          });
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = cmd;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          markCopied();
-        }
-      });
-    });
-  </script>
+ <div class="bg-canvas" aria-hidden="true"></div>
+ <div class="bg-scrim" aria-hidden="true"></div>
+
+ <div class="container">
+ <nav class="site-nav" aria-label="Main navigation">
+ <a class="nav-link" href="index.html">Home</a>
+ <a class="nav-link" href="voicepack.html">Voicepack</a>
+ <a class="nav-link" href="anomimice.html">AnomiMIce's Additions</a>
+ <a class="nav-link active" href="follower.html">Elowen</a>
+ <a class="nav-link" href="aruin.html">Aruin</a>
+ <a class="nav-link" href="banter.html">Cousin Banter</a>
+ <a class="nav-link" href="updates.html">Updates</a>
+ <a class="nav-link" href="community.html">Community Project</a>
+ </nav>
+
+ <div class="top-bar" aria-label="Support Elowen">
+ <div class="credit-tracker">
+ <div class="credit-icon" aria-hidden="true">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+ <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+ <line x1="12" y1="19" x2="12" y2="22"></line>
+ </svg>
+ </div>
+ <div class="credit-info">
+ <div class="credit-header">
+ <span class="credit-title">Elowen the Lilmothiit</span>
+ <span class="credit-numbers">v1.7.1 · Nexus Mods · FOMOD</span>
+ </div>
+ <div class="credit-meta-row">
+ <div class="credit-meta">Custom-voiced Skyrim SE follower by Hafest · Live on Nexus Mods</div>
+ </div>
+ </div>
+ </div>
+
+ <div class="donate-actions">
+ <a class="donate-btn" href="https://www.paypal.com/donate/?hosted_button_id=B4MXQ6BTLYYMU" target="_blank" rel="noopener noreferrer">
+ <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+ <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+ </svg>
+ Donate via PayPal
+ </a>
+ <a class="donate-btn kofi-btn" href="https://ko-fi.com/hafestworks" target="_blank" rel="noopener noreferrer">
+ <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+ <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
+ </svg>
+ Support on Ko-fi
+ </a>
+ </div>
+ </div>
+
+ <!-- HERO SECTION -->
+ <section class="ef-card ef-page-hero" aria-label="Elowen the Lilmothiit Hero">
+ <div class="ef-banner">
+ <img src="images/art/elowen-follower-header.jpg" alt="Elowen the Lilmothiit — Custom-Voiced Follower" />
+ <span class="ef-badge">v1.7.1 Live on Nexus Mods · FOMOD</span>
+ </div>
+
+ <div class="ef-body">
+ <div class="ef-header-row">
+ <div>
+ <div class="eyebrow ef-eyebrow">The Elder Scrolls V: Skyrim Special Edition</div>
+ <h1>Elowen the Lilmothiit</h1>
+ <p class="ef-subtitle">A quick-witted, carefree traveler waiting in the College of Winterhold's Arcanaeum—featuring <strong>2,814 standalone voiced lines</strong> (mastered to v4.1 -17.0 dBFS), her silvery-white fox tail (with both <strong>HDT-SMP physics</strong> and an optional <strong>Static Tail</strong> in the FOMOD), an evolving personal story with handwritten keepsake notes, strong reactions to certain irreversible choices, romance-aware combat &amp; morning check-ins, cozy hearth routines with charm-warmed herbal teas (with Survival Mode warmth), exploration-driven Traveler Growth &amp; Traits, an 18-control MCM Helper menu, optional German ESL (3,041 strings), full Romance &amp; Marriage arc, optional SexLab &amp; OStim Standalone support, 22-quest commentary, and optional modded dungeon patches.</p>
+ </div>
+ <div class="ef-actions">
+ <a
+ class="ef-download-btn"
+ href="https://www.nexusmods.com/skyrimspecialedition/mods/204283" data-track-download
+ target="_blank"
+ rel="noopener noreferrer"
+ >
+ <span>Download on Nexus Mods</span>
+ <span class="ef-meta">Elowen Custom-Voiced Lilmothiit Follower v1.7.1</span>
+ </a>
+ <a class="ef-secondary-btn" href="#talkHub">Listen to Voice Previews ↓</a>
+ </div>
+ </div>
+
+ <div class="ef-stats-row">
+ <div class="ef-stat">
+ <span class="ef-stat-val">2,814</span>
+ <span class="ef-stat-lbl">Custom Voiced Lines</span>
+ </div>
+ <div class="ef-stat ef-stat-highlight">
+ <span class="ef-stat-val">Physics / Static</span>
+ <span class="ef-stat-lbl">Silvery-White Fox Tail</span>
+ </div>
+ <div class="ef-stat">
+ <span class="ef-stat-val">10 Ranks · 6 Traits</span>
+ <span class="ef-stat-lbl">Traveler Growth</span>
+ </div>
+ <div class="ef-stat">
+ <span class="ef-stat-val">4 Keepsakes</span>
+ <span class="ef-stat-lbl">Handwritten Notes</span>
+ </div>
+ <div class="ef-stat">
+ <span class="ef-stat-val">EN &amp; DE</span>
+ <span class="ef-stat-lbl">Optional German ESL</span>
+ </div>
+ <div class="ef-stat">
+ <span class="ef-stat-val">MCM Helper</span>
+ <span class="ef-stat-lbl">18 Live Controls</span>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- NEW IN v1.7 / v1.7.1: ELOWEN SPOTLIGHT WAVE SHOWCASE (SPOILER-FREE) -->
+ <section class="ef-panel-card" id="spotlightV17" aria-label="New in v1.7.1 Elowen Spotlight Wave">
+ <div class="ef-section-head">
+ <div>
+ <div class="eyebrow ef-eyebrow">Live in v1.7.1 · +160 Voiced Lines · Audio v4.1 &amp; Static Tail · Spoiler-Free Overview</div>
+ <h2>Elowen Spotlight Wave — Depth, Reactivity, Cozy Hearth &amp; Tail Overhaul</h2>
+ <p class="ef-copy">Version 1.7.1 pairs the Spotlight Wave story &amp; cozy additions with v4.1 transparent audio mastering (-17.0 dBFS), a silvery-white fox tail recolor, an optional Pelvis-weighted Static Tail for non-FSMP load orders, and exterior hearth-outfit polish.</p>
+ </div>
+ <span class="sync-badge">v1.7.1 Live</span>
+ </div>
+
+ <div class="ef-credits-grid">
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Evolving Personal Depth</span>
+ <span class="ef-credit-tag">Multi-Tier Arc</span>
+ </div>
+ <span class="ef-credit-author">62 Voiced Lines · 4 Keepsake Notes</span>
+ <p class="ef-credit-desc">A new personal conversation branch under <em>"Let's talk."</em> that opens up as your bond grows. Early on she keeps things breezy and guarded—stick around long enough and you'll earn real answers and 4 readable handwritten notes along the way.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Strong Moral Convictions</span>
+ <span class="ef-credit-tag">Reactive Choices</span>
+ </div>
+ <span class="ef-credit-author">32 Voiced Lines · Interactive Follow-Ups</span>
+ <p class="ef-credit-desc">Elowen isn't the lecturing type over everyday politics or guild business, and she won't walk out on you. Cross one of her rare personal lines with an irreversible choice, though, and the jokes stop completely—opening honest follow-up conversations.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Caring Variants &amp; Mornings</span>
+ <span class="ef-credit-tag">Relationship-Aware</span>
+ </div>
+ <span class="ef-credit-author">48 New Lines · Audio v4.1 (-17.0 dBFS)</span>
+ <p class="ef-credit-desc">Adds relationship-aware greetings, goodbyes, post-combat check-ins, protective combat callouts, and warm morning-after greetings when resting at inns or player homes—all mastered to balanced v4.1 -17.0 dBFS audio levels.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Cozy Hearth &amp; Static Tail</span>
+ <span class="ef-credit-tag">v1.7.1 Polish</span>
+ </div>
+ <span class="ef-credit-author">Silvery-White Tail · Physics OR Static · Daily Tea</span>
+ <p class="ef-credit-desc">Silvery-white fox tail recolor with a new FOMOD option for a Pelvis-weighted Static Tail (zero FSMP/XPMSSE needed), slot-safe Hearth Wardrobe with instant exterior road-gear re-equip, MCM-toggleable inn sleep habits, and daily 0-weight charm-warmed herbal teas with Survival Mode warmth.</p>
+ </article>
+ </div>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- TRAVELER GROWTH & TRAITS SHOWCASE -->
+ <section class="ef-panel-card" id="travelerGrowth" aria-label="Traveler Growth and Traits Progression">
+ <div class="ef-section-head">
+ <div>
+ <div class="eyebrow ef-eyebrow">Exploration-Driven Progression</div>
+ <h2>Traveler Growth &amp; Traits</h2>
+ <p class="ef-copy">Elowen gets sharper and stronger naturally as she travels with you. Every unique place she comments on counts toward <strong>10 Traveler Ranks</strong> (boosting her health, stamina, magicka, armor, magic resist, and weapon damage) and unlocks <strong>6 three-tier traits</strong> based on where you adventure together—each individually toggleable anytime in MCM Helper.</p>
+ </div>
+ <span class="sync-badge">MCM Toggleable</span>
+ </div>
+
+ <div class="ef-credits-grid">
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Shadowblade</span>
+ <span class="ef-credit-tag">Dungeons &amp; Ruins</span>
+ </div>
+ <span class="ef-credit-author">Daggers · 3 Tiers</span>
+ <p class="ef-credit-desc">Boosts One-Handed skill and dagger damage, adds critical strikes, doubles sneak-attack damage, and inflicts bleeding wounds on hit.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Fox-Footed</span>
+ <span class="ef-credit-tag">Dungeons &amp; Ruins</span>
+ </div>
+ <span class="ef-credit-author">Stealth &amp; Agility · 3 Tiers</span>
+ <p class="ef-credit-desc">Builds on her Light Foot trap-avoidance with stronger Sneak, up to 100% Muffle, extra evasion armor, sneak-attack bonuses, and +10% movement speed.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Sharpshooter</span>
+ <span class="ef-credit-tag">Wilderness &amp; Holds</span>
+ </div>
+ <span class="ef-credit-author">Bows · 3 Tiers</span>
+ <p class="ef-credit-desc">Upgrades Archery and bow damage, adds crippling slow arrows, and grants a 35% stagger chance on arrow impact.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Road-Smart</span>
+ <span class="ef-credit-tag">Wilderness &amp; Holds</span>
+ </div>
+ <span class="ef-credit-author">Survival &amp; Pack · 3 Tiers</span>
+ <p class="ef-credit-desc">Expands her carry weight by up to +150, boosts Stamina &amp; Health recovery on the road, and adds up to +25% Magic Resistance.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Nimble Fingers</span>
+ <span class="ef-credit-tag">Cities &amp; Interiors</span>
+ </div>
+ <span class="ef-credit-author">Lockpicking · 3 Tiers</span>
+ <p class="ef-credit-desc">Scales her Favor lockpicking from Apprentice up to Expert locks, keeps 5 spare lockpicks on hand, and unlocks a Tier 3 Master Lock Helper power (quest-key safe).</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Old-Tome Dabbler</span>
+ <span class="ef-credit-tag">Cities &amp; Interiors</span>
+ </div>
+ <span class="ef-credit-author">Utility Magic · 3 Tiers</span>
+ <p class="ef-credit-desc">Teaches Fast Healing, Stoneflesh, Ebonyflesh, and Ice Spike alongside a larger Magicka pool, faster regen, and +25% stronger spells.</p>
+ </article>
+ </div>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- COUSIN BANTER PATCH EXTRAS CALLOUT (SPOILER-FREE) -->
+ <section class="ef-panel-card ef-banter-callout" id="banterExtras" aria-label="Extras with the Cousin Banter Patch">
+ <div class="ef-section-head">
+ <div>
+ <div class="eyebrow ef-eyebrow">Optional Crossover Add-On</div>
+ <h2>Traveling with Aruin Too? Get the Cousin Banter Patch v1.2.1</h2>
+ <p class="ef-copy">Elowen works completely standalone, but if you also install her cousin <a class="ef-inline-link" href="aruin.html">Aruin v1.3.2</a> and the lightweight <a class="ef-inline-link" href="banter.html">Cousin Banter Patch v1.2.1</a>, she unlocks a whole extra layer of story, dialogue, and clean chatter coordination:</p>
+ </div>
+ <a class="ef-download-btn ef-download-sm" href="banter.html">
+ <span>Explore Cousin Banter →</span>
+ </a>
+ </div>
+
+ <div class="ef-banter-extras-grid">
+ <div class="ef-extra-tile">
+ <h3>Organic Reunion &amp; Crossovers</h3>
+ <p>Travel with Elowen to discover a natural lead toward Aruin, reunite the cousins in-game, and unlock reactive crossover moments as your journey and home life grow.</p>
+ </div>
+ <div class="ef-extra-tile">
+ <h3>8-Second Speech Coordinator</h3>
+ <p>Elowen v1.7.1 includes built-in quiet-gate support (zero new masters) so Cousin Banter v1.2.1 automatically holds an 8-second breathing buffer between Elowen and Aruin—no overlapping idle chatter.</p>
+ </div>
+ <div class="ef-extra-tile">
+ <h3>2,622 Back-and-Forth Lines</h3>
+ <p>Unlocks playful cousin chatter across 1,061 Skyrim &amp; Solstheim locations plus 120 road, tavern, and dungeon conversations—without replacing any of Elowen's solo lines.</p>
+ </div>
+ </div>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- INTERACTIVE TALK HUB PREVIEW (DEFAULT = SPOILER-FREE BACKSTORY) -->
+ <section class="ef-panel-card ef-talk-hub" id="talkHub" data-voice-page="elowen" aria-label="Interactive Talk Hub Preview">
+ <div class="ef-section-head">
+ <div>
+ <div class="eyebrow ef-eyebrow">Spoiler-Free Voice Preview</div>
+ <h2>Elowen's Talk Hub</h2>
+ <p class="ef-copy">Click any prompt below to hear Elowen's voice and casual personality on the road (all deeper story lines are left for you to discover in-game).</p>
+ </div>
+ <span class="sync-badge">Fully Voiced · Lip-Synced</span>
+ </div>
+
+ <div class="ef-talk-layout">
+ <div class="ef-talk-topics" role="tablist" aria-label="Dialogue topics">
+ <button type="button" class="ef-topic-btn active" role="tab" aria-selected="true" data-topic="backstory">
+ <span class="ef-topic-tag">Backstory</span>
+ "Tell me a bit about where you come from."
+ </button>
+ <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="checkin">
+ <span class="ef-topic-tag">Friendship</span>
+ "Just checking in — how are you holding up?"
+ </button>
+ <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="skyrim">
+ <span class="ef-topic-tag">Skyrim</span>
+ "What do you make of Skyrim so far?"
+ </button>
+ <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="banter">
+ <span class="ef-topic-tag">Banter</span>
+ "Got a moment? I could use a distraction."
+ </button>
+ <button type="button" class="ef-topic-btn" role="tab" aria-selected="false" data-topic="quest">
+ <span class="ef-topic-tag">Quest Awareness</span>
+ "Any thoughts on what we're dealing with right now?"
+ </button>
+ </div>
+
+ <div class="ef-talk-stage" aria-live="polite">
+ <div class="ef-speaker-row">
+ <span class="ef-speaker-name">Elowen</span>
+ <span class="ef-speaker-meta" id="talkMeta">Backstory · Personal Lore</span>
+ </div>
+ <blockquote class="ef-dialogue-quote" id="talkQuote">
+ "People always expect some grand, tragic origin story. Honestly? I just wander, read, nap, and wait for something interesting to happen."
+ </blockquote>
+ <p class="ef-dialogue-note" id="talkNote">
+ From Elowen's Talk Hub personal backstory conversations.
+ </p>
+ </div>
+ </div>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- FILTERABLE QUEST COVERAGE (22 QUESTS) -->
+ <section class="ef-panel-card ef-quests-section" id="questCoverage" aria-label="Filterable Quest Coverage">
+ <div class="ef-section-head">
+ <div>
+ <div class="eyebrow ef-eyebrow">Reactive Commentary</div>
+ <h2>Quest Coverage <span class="ef-count-pill" id="questVisibleCount">22 Quests</span></h2>
+ <p class="ef-copy">Elowen comments naturally while each quest is underway and after you finish it—plus surprise v1.7 reactivity on select moral choices across Skyrim.</p>
+ </div>
+
+ <div class="ef-filter-bar" role="group" aria-label="Filter quests by questline">
+ <button type="button" class="ef-filter-btn active" data-filter="all">All (22)</button>
+ <button type="button" class="ef-filter-btn" data-filter="mq">Main Quest (14)</button>
+ <button type="button" class="ef-filter-btn" data-filter="mg">College of Winterhold (8)</button>
+ </div>
+ </div>
+
+ <div class="ef-quest-grid" id="questGrid">
+ <!-- Main Quest (14) -->
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ103</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Bleak Falls Barrow</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ104</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Dragon Rising</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ105</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Way of the Voice</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ105Ustengrav</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Horn of Jurgen Windcaller</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ106</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">A Blade in the Dark</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ201</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Diplomatic Immunity</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ202</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">A Cornered Rat</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ203</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Alduin's Wall</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ204</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Throat of the World</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ205</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Elder Knowledge</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ206</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Alduin's Bane</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ301</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">The Fallen</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQ305</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Dragonslayer</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mq"><div class="ef-quest-top"><span class="ef-quest-code">MQPaarthurnax</span><span class="ef-quest-cat">Main Quest</span></div><div class="ef-quest-title">Paarthurnax</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+
+ <!-- College of Winterhold (8) -->
+ <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG01</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">First Lessons</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG02</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Under Saarthal</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG03</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Hitting the Books</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG04</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Good Intentions</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG05</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Revealing the Unseen</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG06</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">Containment</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG07</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">The Staff of Magnus</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ <div class="ef-quest-item" data-cat="mg"><div class="ef-quest-top"><span class="ef-quest-code">MG08</span><span class="ef-quest-cat ef-cat-mg">College</span></div><div class="ef-quest-title">The Eye of Magnus</div><div class="ef-quest-tags"><span>Active</span><span>Completed</span></div></div>
+ </div>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- 3-STAGE ROADMAP -->
+ <section class="ef-panel-card ef-roadmap-section" id="roadmap" aria-label="Development Roadmap">
+ <div class="eyebrow ef-eyebrow">Development Plan</div>
+ <h2>3-Stage Roadmap</h2>
+ <p class="ef-copy">Where Elowen stands today and what's coming next as her story grows.</p>
+
+ <div class="ef-roadmap-grid">
+ <article class="ef-stage-card">
+ <div class="ef-stage-header">
+ <span class="ef-stage-num">Stage 01</span>
+ <span class="ef-status-pill ef-status-live">Completed</span>
+ </div>
+ <h3>Core, Friendship, Growth &amp; Romance</h3>
+ <p>Custom-voiced follower with her animated fox tail, Traveler Growth &amp; Traits (10 ranks + 6 traits), 22-quest commentary, full 4-stage romance &amp; Heat Cycle (SexLab, OStim Standalone, or Fade-to-Black), Slot 31 wig support, and 3 optional modded dungeon add-ons.</p>
+ </article>
+
+ <article class="ef-stage-card ef-stage-live">
+ <div class="ef-stage-header">
+ <span class="ef-stage-num">Stage 02</span>
+ <span class="ef-status-pill ef-status-live">Live Now (v1.7.1)</span>
+ </div>
+ <h3>Spotlight Wave, Cozy Hearth, Static Tail &amp; German ESL</h3>
+ <p>Evolving Personal Depth Arc + 4 handwritten Keepsake Notes, strong reactivity to select irreversible choices, Romance Caring Variants &amp; Morning-After Greetings, slot-safe Hearth Wardrobe &amp; inn habits, daily charm-warmed herbal teas (with Survival Mode warmth), silvery-white fox tail recolor + optional Pelvis-weighted Static Tail (no FSMP/XPMSSE required), v4.1 -17.0 dBFS audio mastering, 18-control MCM Helper menu, full German ESL (3,041 strings), and Speech Coordinator support for <a class="ef-inline-link" href="banter.html">Cousin Banter v1.2.1</a>.</p>
+ </article>
+
+ <article class="ef-stage-card ef-stage-future">
+ <div class="ef-stage-header">
+ <span class="ef-stage-num">Stage 03</span>
+ <span class="ef-status-pill ef-status-plan">Planned</span>
+ </div>
+ <h3>Future Updates — DLC Quests &amp; Crossovers</h3>
+ <p>Dawnguard &amp; Dragonborn quest commentary, voiced player name-calling expansion, and future companion crossover banter.</p>
+ </article>
+ </div>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- FEATURES + OPTIONAL FOMOD ADDONS -->
+ <section class="ef-section-grid" aria-label="Core Features and Optional Addons">
+ <article class="ef-panel-card">
+ <div class="eyebrow ef-eyebrow">What's Included</div>
+ <h2>Follower Features</h2>
+ <ul class="ef-list">
+ <li><strong>2,814 Custom Voiced Lines (v4.1 Mastered):</strong> Full lip-sync across radiant &amp; location commentary, 22-quest reactions, her evolving personal arc, moral reactivity, romance-aware combat &amp; morning check-ins, and cozy hearth chats—all mastered to -17.0 dBFS.</li>
+ <li><strong>Silvery-White Fox Tail (Physics or Static):</strong> Fresh silvery-white fur recolor matching Elowen's silver hair, with a FOMOD choice between her animated HDT-SMP physics tail or a lightweight Pelvis-weighted static tail (zero FSMP/XPMSSE required).</li>
+ <li><strong>Personal Depth &amp; Keepsake Notes:</strong> Get to know the person behind the quick wit over time, earn 4 readable handwritten notes, and discover how she reacts when tough choices cross her personal lines.</li>
+ <li><strong>Cozy Hearth Wardrobe &amp; Daily Travel Brews:</strong> Passive-by-default inn/home wardrobe (never touches Slot 31 wigs or her fox tail, with instant exterior re-equip), MCM-toggleable inn sleep habits, and daily 0-weight charm-warmed herbal teas in the Potions tab with built-in Survival Mode warmth.</li>
+ <li><strong>Traveler Growth, Romance &amp; 18-Control MCM:</strong> Scales across 10 Traveler Ranks and 6 traits as you explore, plus a 4-stage Romance &amp; Marriage arc with private voiced vows, Stage 3+ Heat Cycle, 3-tier Follow Distance, Summon Power, and an optional 18-control MCM Helper menu.</li>
+ </ul>
+ </article>
+
+ <article class="ef-panel-card">
+ <div class="eyebrow ef-eyebrow">Included in the Installer</div>
+ <h2>Optional Add-Ons</h2>
+ <p class="ef-copy">The installer automatically checks your load order and lets you pick any optional extras you want:</p>
+ <ul class="ef-list">
+ <li><strong>Fox Tail Physics Choice (Animated HDT-SMP vs. Static Tail):</strong> Keep Elowen's animated FSMP physics tail (default) or choose the Pelvis-weighted Static Tail if you don't run FSMP/XPMSSE.</li>
+ <li><strong>German / Deutsch Subtitles, Notes, UI &amp; MCM (Optional ESL):</strong> Full German translation across all 3,041 audited strings—subtitles, 4 Keepsake Notes, herbal teas, dialogue prompts, quests, spells, perks, and the 18-control German MCM (0 plugin slots, works on Skyrim 1.5.97 &amp; 1.6.x) while keeping all English voice acting &amp; lip-sync intact. Want to translate Elowen into another language? Grab the updated 3,089-row <code>.csv</code> pack on the <a class="ef-inline-link" href="community.html#translations">Community Translations Hub</a>!</li>
+ <li><strong>SexLab &amp; OStim Standalone Integration (Optional ESL):</strong> Connects Elowen's intimate heat-cycle scenes directly to SexLab or OStim Standalone—or stick with the built-in Fade-to-Black with no extra mods required.</li>
+ <li><strong>Modded Dungeon Packs:</strong> Optional ESL commentary patches for <strong>Hammet's Dungeon Pack 1</strong>, <strong>Maelstrom</strong>, and <strong>Vominheim</strong>.</li>
+ <li><strong>Cousin Banter Patch v1.2.1 (Separate Download):</strong> Pair Elowen with <a class="ef-inline-link" href="aruin.html">Aruin v1.3.2</a> for a dynamic reunion, 2,622 banter lines, and the 8-second Speech Coordinator on the <a class="ef-inline-link" href="banter.html">Cousin Banter tab</a>.</li>
+ </ul>
+ <p class="ef-note">Elowen's core mod always installs automatically—every add-on is completely optional.</p>
+ </article>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- CONSOLE COMMANDS DROPDOWN (MOVED LOWER & LABELED MILD SPOILERS) -->
+ <section class="ef-panel-card" id="betaConsole" aria-label="Console Commands Helper">
+ <div class="ef-section-head">
+ <div>
+ <div class="eyebrow ef-eyebrow">Optional Helper · Collapsed to Avoid Spoilers</div>
+ <h2>Quick Test &amp; Debug Console Commands</h2>
+ <p class="ef-copy">Upgrading an existing save to v1.7.1 or need quick debug commands? Expand the section below (contains quest names and mild mechanical spoilers).</p>
+ </div>
+ <span class="sync-badge">Console Helper</span>
+ </div>
+
+ <details class="ef-beta-dropdown">
+ <summary>
+ <div class="ef-beta-summary-text">
+ <span class="ef-beta-summary-title">Console Commands for Testing &amp; Troubleshooting (Mild Spoilers — Click to Expand)</span>
+ <span class="ef-beta-summary-sub">Start v1.7+ quests on older saves, check Affinity/Romance stages, or tweak Follow Distance &amp; Traveler Growth.</span>
+ </div>
+ <span class="ef-beta-chevron" aria-hidden="true">&#9662;</span>
+ </summary>
+
+ <div class="ef-beta-body">
+ <div class="ef-beta-callout">
+ <strong>Quick tip:</strong> Open the Skyrim console with <code>~</code> (US) or <code>^</code> (German).
+ After changing affinity or romance stage, <strong>close Elowen's dialogue and talk to her again</strong> so the new options show up.
+ </div>
+
+ <div class="ef-cmd-group">
+ <div class="ef-cmd-group-title">1. v1.7+ Mid-Save Startup &amp; Checks</div>
+ <div class="ef-cmd-list">
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">startquest ElowenCozyQuest</div>
+ <div class="ef-cmd-desc">Starts Elowen's Cozy Hearth, Sleep Habit, Morning-After, and Herbal Tea controller on an upgraded save.</div>
+ <button type="button" class="ef-copy-btn" data-copy="startquest ElowenCozyQuest">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">startquest ElowenDepthQuest</div>
+ <div class="ef-cmd-desc">Starts Elowen's Personal Depth Arc &amp; Keepsake Notes controller on an upgraded save.</div>
+ <button type="button" class="ef-copy-btn" data-copy="startquest ElowenDepthQuest">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">startquest ElowenAngerQuest</div>
+ <div class="ef-cmd-desc">Starts Elowen's Reactivity tracker on an upgraded save.</div>
+ <button type="button" class="ef-copy-btn" data-copy="startquest ElowenAngerQuest">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">setstage SKI_ConfigManagerInstance 1</div>
+ <div class="ef-cmd-desc">Forces MCM Helper / SkyUI to refresh Elowen's 18-control settings page right away without waiting.</div>
+ <button type="button" class="ef-copy-btn" data-copy="setstage SKI_ConfigManagerInstance 1">Copy</button>
+ </div>
+ </div>
+ </div>
+
+ <div class="ef-cmd-group">
+ <div class="ef-cmd-group-title">2. Friendship, Romance &amp; Heat Cycle</div>
+ <div class="ef-cmd-list">
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">getglobalvalue ElowenAffinity</div>
+ <div class="ef-cmd-desc">Shows Elowen's current friendship score.</div>
+ <button type="button" class="ef-copy-btn" data-copy="getglobalvalue ElowenAffinity">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">set ElowenAffinity to 40</div>
+ <div class="ef-cmd-desc">Raises Elowen's friendship high enough to spark romance (wait 1 in-game hour for natural unlock).</div>
+ <button type="button" class="ef-copy-btn" data-copy="set ElowenAffinity to 40">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">getglobalvalue ElowenRomanceStage</div>
+ <div class="ef-cmd-desc">Checks romance stage: <strong>0</strong> = Friends, <strong>1</strong> = Spark, <strong>2</strong> = Courting, <strong>3</strong> = Engaged, <strong>4</strong> = Married.</div>
+ <button type="button" class="ef-copy-btn" data-copy="getglobalvalue ElowenRomanceStage">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">set ElowenRomanceLockedOut to 0</div>
+ <div class="ef-cmd-desc">Re-opens romance if you previously turned Elowen down and changed your mind.</div>
+ <button type="button" class="ef-copy-btn" data-copy="set ElowenRomanceLockedOut to 0">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">set ElowenHeatActive to 1</div>
+ <div class="ef-cmd-desc">Triggers Elowen's heat cycle right away (requires <strong>Stage 3 or 4</strong>).</div>
+ <button type="button" class="ef-copy-btn" data-copy="set ElowenHeatActive to 1">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">set ElowenHeatForceFTB to 1</div>
+ <div class="ef-cmd-desc">Forces Fade-to-Black even with a SexLab or OStim add-on installed (set back to <strong>0</strong> for framework scenes).</div>
+ <button type="button" class="ef-copy-btn" data-copy="set ElowenHeatForceFTB to 1">Copy</button>
+ </div>
+ </div>
+ </div>
+
+ <div class="ef-cmd-group">
+ <div class="ef-cmd-group-title">3. Follow Distance, Traveler Growth &amp; Chatter</div>
+ <div class="ef-cmd-list">
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">set ElowenFollowDistance to 0</div>
+ <div class="ef-cmd-desc">Sets follow spacing: <strong>0</strong> = Close, <strong>1</strong> = Medium (Default), <strong>2</strong> = Far (also live in MCM Helper).</div>
+ <button type="button" class="ef-copy-btn" data-copy="set ElowenFollowDistance to 0">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">set ElowenIdleChance to 50</div>
+ <div class="ef-cmd-desc">Adjusts solo location/idle comment frequency (<code>0</code>–<code>100</code>; also in MCM Helper).</div>
+ <button type="button" class="ef-copy-btn" data-copy="set ElowenIdleChance to 50">Copy</button>
+ </div>
+ <div class="ef-cmd-row">
+ <div class="ef-cmd-code">startquest ElowenProgressionQuest</div>
+ <div class="ef-cmd-desc">Starts Elowen's Traveler Growth, Follow Distance, and MCM Summon controller cleanly on a pre-v1.6 save.</div>
+ <button type="button" class="ef-copy-btn" data-copy="startquest ElowenProgressionQuest">Copy</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </details>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- CREDITS & ASSETS USED (ELOWEN-SPECIFIC) -->
+ <section class="ef-panel-card" id="credits" aria-label="Elowen Credits and Assets Used">
+ <div class="eyebrow ef-eyebrow">Credits &amp; Thanks</div>
+ <h2>Assets Used for Elowen</h2>
+ <p class="ef-copy">Huge thanks to the talented mod authors whose assets and frameworks help bring Elowen to life:</p>
+
+ <div class="ef-credits-grid">
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">GR Inari EarsTails SMP</span>
+ <span class="ef-credit-tag">Fox Tail</span>
+ </div>
+ <span class="ef-credit-author">GR Inari Tails mod</span>
+ <p class="ef-credit-desc">Elowen's fox tail mesh and textures (recolored silvery-white, with an optional static Pelvis-weighted mesh in the FOMOD).</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">Faster HDT-SMP (FSMP)</span>
+ <span class="ef-credit-tag ef-credit-tag-opt">Optional</span>
+ </div>
+ <span class="ef-credit-author">HDT-SMP / FSMP Team</span>
+ <p class="ef-credit-desc">Powers the smooth movement of Elowen's animated fox tail—or choose the Static Tail option in the FOMOD to skip FSMP/XPMSSE.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">KS Hairdos SSE</span>
+ <span class="ef-credit-tag">Hair</span>
+ </div>
+ <span class="ef-credit-author">by Kalilies &amp; Stealthic</span>
+ <p class="ef-credit-desc">Hair meshes and bundled textures used for Elowen's silver hairstyle.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">High Poly Head</span>
+ <span class="ef-credit-tag">Head Mesh</span>
+ </div>
+ <span class="ef-credit-author">by KouLeifoh</span>
+ <p class="ef-credit-desc">High Poly Head mesh and morphs bundled for Elowen's face.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">RaceMenu</span>
+ <span class="ef-credit-tag">Sculpting</span>
+ </div>
+ <span class="ef-credit-author">by Expired</span>
+ <p class="ef-credit-desc">Used for face sculpting and exporting Elowen's custom head mesh.</p>
+ </article>
+
+ <article class="ef-credit-item">
+ <div class="ef-credit-top">
+ <span class="ef-credit-name">SKSE64, SexLab, OStim &amp; MCM Helper</span>
+ <span class="ef-credit-tag ef-credit-tag-opt">Optional</span>
+ </div>
+ <span class="ef-credit-author">Community Framework Authors</span>
+ <p class="ef-credit-desc">Optional support for SexLab / OStim Standalone intimate scene add-ons and the 18-control in-game settings menu.</p>
+ </article>
+ </div>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- INSTALLATION GUIDE -->
+ <section class="ef-panel-card ef-install-card" id="installGuide" aria-label="Installation Guide">
+ <div class="ef-section-head">
+ <div>
+ <div class="eyebrow ef-eyebrow">Nexus Mods Installation</div>
+ <h2>How to Install</h2>
+ </div>
+ <a
+ class="ef-download-btn ef-download-sm"
+ href="https://www.nexusmods.com/skyrimspecialedition/mods/204283" data-track-download
+ target="_blank"
+ rel="noopener noreferrer"
+ >
+ <span>Download on Nexus Mods</span>
+ </a>
+ </div>
+
+ <ol class="ef-steps">
+ <li>Download <strong>Elowen Custom-Voiced Lilmothiit Follower v1.7.1</strong> from <a class="ef-inline-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204283" data-track-download target="_blank" rel="noopener noreferrer">Nexus Mods</a> with your mod manager (MO2 / Vortex) or manually.</li>
+ <li>Open the FOMOD installer in <strong>Mod Organizer 2</strong> or <strong>Vortex</strong>.</li>
+ <li>Choose <strong>Animated HDT-SMP Physics Tail</strong> or <strong>Static Tail (No FSMP/XPMSSE)</strong>, pick between <strong>Fade-to-Black</strong>, <strong>SexLab Integration</strong>, or <strong>OStim Standalone Integration</strong>, choose <strong>English</strong> or <strong>German (Subtitles, Notes, UI &amp; MCM ESL)</strong>, check any modded dungeon packs you use, and click <strong>Install</strong>.</li>
+ <li>Enable Elowen in your mod manager, launch Skyrim SE, and meet her in the <strong>Arcanaeum at the College of Winterhold</strong>.</li>
+ <li><strong>Updating an older save to v1.7.1?</strong> Safe to update mid-save! Check the collapsible Console Helper above if any newly added quest needs a quick kick-start on an existing save.</li>
+ </ol>
+ <p class="ef-note"><strong>Open Source:</strong> Released under <em>"opensource, take what you need, build something greater!"</em> — feel free to learn from, patch, or build on top of it. Need FormIDs, globals, or ModEvents? Check <a class="ef-inline-link" href="community.html#res-elowen">Elowen's Modder Reference</a> or <a class="ef-inline-link" href="docs/ElowenFollower_Modder_Reference.md" download>download the .md doc</a>.</p>
+ </section>
+
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+ <!-- COMMUNITY COMMENTS SECTION -->
+ <section class="ef-panel-card ef-comments-section" id="followerComments" aria-label="Community Comments">
+ <div class="ef-section-head">
+ <div>
+ <div class="eyebrow ef-eyebrow">Community Feedback</div>
+ <h2>Comments &amp; Bug Reports <span class="ef-count-pill" id="efCommentsCount">Loading...</span></h2>
+ <p class="ef-copy">Share your experience with Elowen, report a bug, or suggest quests you'd like her to comment on next. No login required.</p>
+ </div>
+ <span class="sync-badge">Google Sheets Sync</span>
+ </div>
+
+ <form class="ef-comment-form" id="efCommentForm" novalidate>
+ <div class="ef-comment-form-row">
+ <div class="ef-field">
+ <label for="efCommentName">Your Name *</label>
+ <input type="text" id="efCommentName" name="name" placeholder="e.g. Dragonborn" maxlength="60" required />
+ </div>
+ <div class="ef-field">
+ <label for="efCommentTag">Category</label>
+ <select id="efCommentTag" name="tag">
+ <option value="General Feedback">General Feedback</option>
+ <option value="v1.7.1 Spotlight / Hearth / Tail Feedback">v1.7.1 Spotlight / Hearth / Tail Feedback</option>
+ <option value="Traveler Growth Feedback">Traveler Growth Feedback</option>
+ <option value="Romance / Marriage Feedback">Romance / Marriage Feedback</option>
+ <option value="German Translation Feedback">German Translation Feedback</option>
+ <option value="Cousin Banter Feedback">Cousin Banter Feedback</option>
+ <option value="Feedback / Suggestion">Feedback / Suggestion</option>
+ <option value="Bug Report">Bug Report</option>
+ <option value="Addon Patch">Addon Patch</option>
+ </select>
+ </div>
+ </div>
+
+ <div class="ef-hp" aria-hidden="true">
+ <label for="efCommentWebsite">Website</label>
+ <input type="text" id="efCommentWebsite" name="website" tabindex="-1" autocomplete="off" />
+ </div>
+
+ <div class="ef-field">
+ <label for="efCommentText">Comment *</label>
+ <textarea id="efCommentText" name="comment" rows="4" maxlength="1500" placeholder="Leave a comment, share a favorite line, or report an issue..." required></textarea>
+ </div>
+
+ <div class="ef-comment-actions">
+ <button type="submit" class="ef-download-btn ef-download-sm" id="efCommentSubmit">Post Comment</button>
+ <div class="ef-feedback" id="efCommentFeedback" role="status" aria-live="polite"></div>
+ </div>
+ </form>
+
+ <div class="ef-comments-list" id="efCommentsList">
+ <div class="ef-comments-empty">Loading comments...</div>
+ </div>
+ </section>
+
+ <footer>
+ <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
+ <a class="top-btn" href="#top">↑ Back to Top</a>
+ <div>
+ Elowen the Lilmothiit · Hafest-Works ·
+ <a class="ef-inline-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204283" data-track-download target="_blank" rel="noopener noreferrer">Download on Nexus Mods</a> ·
+ <a class="ef-inline-link" href="banter.html">Cousin Banter Patch</a>
+ </div>
+ </footer>
+ </div>
+
+ <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
+
+ <script src="js/follower.js"></script>
+ <script src="js/audio-previews.js"></script>
+ <script src="js/voice-player.js"></script>
+ <script>
+ document.querySelectorAll('.ef-copy-btn').forEach(function (btn) {
+ btn.addEventListener('click', function () {
+ var cmd = btn.getAttribute('data-copy');
+ if (!cmd) return;
+ var markCopied = function () {
+ var orig = btn.textContent;
+ btn.textContent = 'Copied!';
+ btn.classList.add('copied');
+ setTimeout(function () {
+ btn.textContent = orig;
+ btn.classList.remove('copied');
+ }, 1500);
+ };
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+ navigator.clipboard.writeText(cmd).then(markCopied).catch(function () {
+ var ta = document.createElement('textarea');
+ ta.value = cmd;
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand('copy');
+ document.body.removeChild(ta);
+ markCopied();
+ });
+ } else {
+ var ta = document.createElement('textarea');
+ ta.value = cmd;
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand('copy');
+ document.body.removeChild(ta);
+ markCopied();
+ }
+ });
+ });
+ </script>
 </body>
 </html>

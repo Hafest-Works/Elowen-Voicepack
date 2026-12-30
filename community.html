@@ -1,572 +1,574 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Community Project &amp; Modder Resources — Elowen, Aruin &amp; Cousin Banter</title>
-  <meta name="description" content="Open-source Community Project, Community Translations (.csv Download &amp; Upload Hub), and Modder Resources for Elowen Voicepack (125k+ lines / 580+ plugins), ElowenFollower.esp v1.7 (2,814 lines), AruinFollower.esp v1.3 (2,796 lines), and AruinElowenBanter.esp v1.2 (2,622 lines) — 8,232 combined core lines, 8,404 German ESL strings, open permissions, creator toolkit, globals, FormIDs, ModEvents, Papyrus APIs, audio specs, and downloadable reference docs." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/resources.css" />
-  <style>
-    /* Lightweight scoped helpers for merged Community Project + Modder Resources layout */
-    .cp-jump-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin: 0.9rem 0 0;
-    }
-    .cp-jump-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 175, 106, 0.35);
-      background: rgba(212, 175, 106, 0.08);
-      color: #f0d290;
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    }
-    .cp-jump-pill:hover {
-      background: rgba(212, 175, 106, 0.2);
-      border-color: rgba(212, 175, 106, 0.65);
-      transform: translateY(-1px);
-    }
-    .cp-jump-pill-accent {
-      background: rgba(212, 175, 106, 0.18);
-      border-color: rgba(235, 208, 150, 0.65);
-      color: #fff0cc;
-    }
-    .cp-voice-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      width: 100%;
-    }
-    .cp-voice-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-  </style>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Community Project &amp; Modder Resources — Elowen, Aruin &amp; Cousin Banter</title>
+ <meta name="description" content="Open-source Community Project, Community Translations (.csv Download &amp; Upload Hub), and Modder Resources for Elowen Voicepack (125k+ lines / 580+ plugins), ElowenFollower.esp v1.7 (2,814 lines), AruinFollower.esp v1.3 (2,796 lines), and AruinElowenBanter.esp v1.2 (2,622 lines) — 8,232 combined core lines, 8,404 German ESL strings, open permissions, creator toolkit, globals, FormIDs, ModEvents, Papyrus APIs, audio specs, and downloadable reference docs." />
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="css/styles.css" />
+ <link rel="stylesheet" href="css/nav-wrap.css" />
+ <link rel="stylesheet" href="css/resources.css" />
+ <style>
+ /* Lightweight scoped helpers for merged Community Project + Modder Resources layout */
+ .cp-jump-bar {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.55rem;
+ margin: 0.9rem 0 0;
+ }
+ .cp-jump-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.35rem;
+ padding: 0.42rem 0.85rem;
+ border-radius: 999px;
+ border: 1px solid rgba(212, 175, 106, 0.35);
+ background: rgba(212, 175, 106, 0.08);
+ color: #f0d290;
+ font-size: 0.82rem;
+ font-weight: 600;
+ text-decoration: none;
+ transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+ }
+ .cp-jump-pill:hover {
+ background: rgba(212, 175, 106, 0.2);
+ border-color: rgba(212, 175, 106, 0.65);
+ transform: translateY(-1px);
+ }
+ .cp-jump-pill-accent {
+ background: rgba(212, 175, 106, 0.18);
+ border-color: rgba(235, 208, 150, 0.65);
+ color: #fff0cc;
+ }
+ .cp-voice-rows {
+ display: flex;
+ flex-direction: column;
+ gap: 0.45rem;
+ width: 100%;
+ }
+ .cp-voice-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 0.6rem;
+ flex-wrap: wrap;
+ }
+ </style>
 </head>
 <body id="top">
-  <div class="bg-canvas" aria-hidden="true"></div>
-  <div class="bg-scrim" aria-hidden="true"></div>
+ <div class="bg-canvas" aria-hidden="true"></div>
+ <div class="bg-scrim" aria-hidden="true"></div>
 
-  <div class="container">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="voicepack.html">Voicepack</a>
-      <a class="nav-link" href="follower.html">Elowen</a>
-      <a class="nav-link" href="aruin.html">Aruin</a>
-      <a class="nav-link" href="banter.html">Cousin Banter</a>
-      <a class="nav-link" href="updates.html">Updates</a>
-      <a class="nav-link active" href="community.html">Community Project</a>
-    </nav>
+ <div class="container">
+ <nav class="site-nav" aria-label="Main navigation">
+ <a class="nav-link" href="index.html">Home</a>
+ <a class="nav-link" href="voicepack.html">Voicepack</a>
+ <a class="nav-link" href="anomimice.html">AnomiMIce's Additions</a>
+ <a class="nav-link" href="follower.html">Elowen</a>
+ <a class="nav-link" href="aruin.html">Aruin</a>
+ <a class="nav-link" href="banter.html">Cousin Banter</a>
+ <a class="nav-link" href="updates.html">Updates</a>
+ <a class="nav-link active" href="community.html">Community Project</a>
+ </nav>
 
-    <header class="updates-hero">
-      <div class="updates-hero-left">
-        <div class="updates-avatar-wrap">
-          <img src="images/art/elowen-portrait.jpg" alt="Elowen" />
-        </div>
-        <div>
-          <div class="eyebrow">Open Permissions · Translations (.csv Hub) · Modder Reference</div>
-          <h1>Community Project</h1>
-          <p class="hero-sub">Dissect it, translate it, remix it, patch it, or build something entirely new on top of Elowen, Aruin, and the Cousin Banter Patch—no permission gates.</p>
-          <div class="cp-jump-bar" aria-label="Page sections">
-            <a class="cp-jump-pill" href="#manifesto">Open-Source Philosophy</a>
-            <a class="cp-jump-pill cp-jump-pill-accent" href="#translations">Translations (.csv Hub)</a>
-            <a class="cp-jump-pill" href="#toolkit">Creator Toolkit</a>
-            <a class="cp-jump-pill" href="#permissions">What You Can Reuse</a>
-            <a class="cp-jump-pill" href="#docs">Downloadable Docs</a>
-            <a class="cp-jump-pill" href="#modderReference">Globals, FormIDs &amp; APIs</a>
-          </div>
-        </div>
-      </div>
-      <div class="updates-hero-stats">
-        <div class="stat-pill">
-          <span class="stat-num">Open</span>
-          <span class="stat-label">Permissions</span>
-        </div>
-      </div>
-    </header>
+ <header class="updates-hero">
+ <div class="updates-hero-left">
+ <div class="updates-avatar-wrap">
+ <img src="images/art/elowen-portrait.jpg" alt="Elowen" />
+ </div>
+ <div>
+ <div class="eyebrow">Open Permissions · Translations (.csv Hub) · Modder Reference</div>
+ <h1>Community Project</h1>
+ <p class="hero-sub">Dissect it, translate it, remix it, patch it, or build something entirely new on top of Elowen, Aruin, and the Cousin Banter Patch—no permission gates.</p>
+ <div class="cp-jump-bar" aria-label="Page sections">
+ <a class="cp-jump-pill" href="#manifesto">Open-Source Philosophy</a>
+ <a class="cp-jump-pill cp-jump-pill-accent" href="#translations">Translations (.csv Hub)</a>
+ <a class="cp-jump-pill" href="#toolkit">Creator Toolkit</a>
+ <a class="cp-jump-pill" href="#permissions">What You Can Reuse</a>
+ <a class="cp-jump-pill" href="#docs">Downloadable Docs</a>
+ <a class="cp-jump-pill" href="#modderReference">Globals, FormIDs &amp; APIs</a>
+ </div>
+ </div>
+ </div>
+ <div class="updates-hero-stats">
+ <div class="stat-pill">
+ <span class="stat-num">Open</span>
+ <span class="stat-label">Permissions</span>
+ </div>
+ </div>
+ </header>
 
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <!-- SECTION 1: Open-Source Manifesto -->
-    <section id="manifesto" class="community-manifesto" aria-label="Open Source Philosophy">
-      <div class="manifesto-quote">
-        <div class="manifesto-slogan">OPEN SOURCE: Take what you need, build something greater.</div>
-        <p class="manifesto-lead">
-          Everything I created across the Elowen Voicepack, Elowen Follower (v1.7), Aruin Follower (v1.3), and the Cousin Banter Patch (v1.2)—all 8,232+ follower voice files, custom Papyrus scripts (Traveler Growth, Elowen Personal Depth, Unique-Creature Reactivity, Cozy Hearth &amp; Magic-Warmed Teas, Oathkeeper Tank, Tender Moments, Threads of the North, Oswin Steed, Caretaking/Family, 323-Entry Name Bank, and the 8-Second Cross-Mod Speech Coordinator), German localization ESLs, dialogue patches, FOMODs, and MCM configs—is completely open for anyone to dissect, remix, translate, patch, or use in their own mods without asking first.
-        </p>
-      </div>
-      <div class="manifesto-note">
-        <strong>Voice &amp; Credits Note:</strong> Elowen is voiced using the public <strong>"Elowen"</strong> voice model on ElevenLabs—named intentionally so fellow creators can easily find it and generate matching lines for their own projects. Huge thanks to the <strong>DBReV Pack Maker</strong> and framework authors who made this possible in the first place. Any bundled or referenced third-party assets (KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV, SPVS) remain under their original authors' permissions—see the full credit lists on <a href="follower.html#credits" style="color:#ebd096;">Elowen's page</a> and <a href="aruin.html#credits" style="color:#ebd096;">Aruin's page</a>.
-      </div>
-    </section>
+ <!-- SECTION 1: Open-Source Manifesto -->
+ <section id="manifesto" class="community-manifesto" aria-label="Open Source Philosophy">
+ <div class="manifesto-quote">
+ <div class="manifesto-slogan">OPEN SOURCE: Take what you need, build something greater.</div>
+ <p class="manifesto-lead">
+ Everything I created across the Elowen Voicepack, Elowen Follower (v1.7), Aruin Follower (v1.3), and the Cousin Banter Patch (v1.2)—all 8,232+ follower voice files, custom Papyrus scripts (Traveler Growth, Elowen Personal Depth, Unique-Creature Reactivity, Cozy Hearth &amp; Magic-Warmed Teas, Oathkeeper Tank, Tender Moments, Threads of the North, Oswin Steed, Caretaking/Family, 323-Entry Name Bank, and the 8-Second Cross-Mod Speech Coordinator), German localization ESLs, dialogue patches, FOMODs, and MCM configs—is completely open for anyone to dissect, remix, translate, patch, or use in their own mods without asking first.
+ </p>
+ </div>
+ <div class="manifesto-note">
+ <strong>Voice &amp; Credits Note:</strong> Elowen is voiced using the public <strong>"Elowen"</strong> voice model on ElevenLabs—named intentionally so fellow creators can easily find it and generate matching lines for their own projects. Huge thanks to the <strong>DBReV Pack Maker</strong> and framework authors who made this possible in the first place. Any bundled or referenced third-party assets (KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV, SPVS) remain under their original authors' permissions—see the full credit lists on <a href="follower.html#credits" style="color:#ebd096;">Elowen's page</a> and <a href="aruin.html#credits" style="color:#ebd096;">Aruin's page</a>.
+ </div>
+ </section>
 
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <!-- SECTION 1.5: Community Translations Hub (Download .csv & Upload-Back) -->
-    <section id="translations" class="tr-section" aria-label="Community Translations Hub">
-      <div class="requests-header">
-        <div>
-          <div class="eyebrow">UTF-8 Spreadsheet Packs · No xEdit Needed · Credited Official FOMOD Option</div>
-          <h2>Community Translations Hub (.csv)</h2>
-          <p class="requests-sub">
-            Want to translate Elowen, Aruin, or Cousin Banter into Japanese, Russian, Chinese, Korean, French, Spanish, or any other language? Download a clean, context-tagged <code>.csv</code> pack below, translate in Google Sheets, Excel, or LibreOffice Calc, and upload it right back—if you don't want to maintain your own Nexus page, I'll compile it into a zero-slot ESL + localized MCM and bundle it straight into the official FOMOD with full credit to you!
-          </p>
-        </div>
-        <span class="sync-badge">UTF-8 BOM · Context-Tagged</span>
-      </div>
+ <!-- SECTION 1.5: Community Translations Hub (Download .csv & Upload-Back) -->
+ <section id="translations" class="tr-section" aria-label="Community Translations Hub">
+ <div class="requests-header">
+ <div>
+ <div class="eyebrow">UTF-8 Spreadsheet Packs · No xEdit Needed · Credited Official FOMOD Option</div>
+ <h2>Community Translations Hub (.csv)</h2>
+ <p class="requests-sub">
+ Want to translate Elowen, Aruin, or Cousin Banter into Japanese, Russian, Chinese, Korean, French, Spanish, or any other language? Download a clean, context-tagged <code>.csv</code> pack below, translate in Google Sheets, Excel, or LibreOffice Calc, and upload it right back—if you don't want to maintain your own Nexus page, I'll compile it into a zero-slot ESL + localized MCM and bundle it straight into the official FOMOD with full credit to you!
+ </p>
+ </div>
+ <span class="sync-badge">UTF-8 BOM · Context-Tagged</span>
+ </div>
 
-      <div class="tr-intl-banner">
-        <strong>Translators worldwide welcome!</strong> 日本語・中文・Русский・한국어・Français・Español・Polski・Português — Every CSV includes <code>Speaker</code>, <code>Quest_Topic</code>, <code>Relationship_Tier</code> (Platonic vs. Stage 2 Courting vs. Stage 3–4 Married), and <code>Scene_Context</code> columns so you always know the exact tone and pronouns without opening an ESP.
-      </div>
+ <div class="tr-intl-banner">
+ <strong>Translators worldwide welcome!</strong> 日本語・中文・Русский・한국어・Français・Español・Polski・Português — Every CSV includes <code>Speaker</code>, <code>Quest_Topic</code>, <code>Relationship_Tier</code> (Platonic vs. Stage 2 Courting vs. Stage 3–4 Married), and <code>Scene_Context</code> columns so you always know the exact tone and pronouns without opening an ESP.
+ </div>
 
-      <!-- 3 Download Cards -->
-      <div class="tr-pack-grid">
-        <article class="tr-pack-card">
-          <div>
-            <span class="tr-pack-tag">v1.7 · ESP + Notes + MCM</span>
-            <h3>ElowenFollower.esp</h3>
-            <p class="tr-pack-desc">All Elowen dialogue (incl. v1.7 Personal Depth, Reactivity &amp; Caring Variants), 4 handwritten Keepsake Notes, herbal teas, prompts, quests, powers/effects, and her 18-control MCM Helper menu.</p>
-            <div class="tr-pack-stats">
-              <span class="tr-stat-chip">3,089 rows</span>
-              <span class="tr-stat-chip">52 MCM</span>
-              <span class="tr-stat-chip">804 KB</span>
-            </div>
-          </div>
-          <a class="tr-dl-btn" href="translations/ElowenFollower_Translation_Template.csv" download>
-            ↓ Download Elowen .csv
-          </a>
-        </article>
+ <!-- 3 Download Cards -->
+ <div class="tr-pack-grid">
+ <article class="tr-pack-card">
+ <div>
+ <span class="tr-pack-tag">v1.7 · ESP + Notes + MCM</span>
+ <h3>ElowenFollower.esp</h3>
+ <p class="tr-pack-desc">All Elowen dialogue (incl. v1.7 Personal Depth, Reactivity &amp; Caring Variants), 4 handwritten Keepsake Notes, herbal teas, prompts, quests, powers/effects, and her 18-control MCM Helper menu.</p>
+ <div class="tr-pack-stats">
+ <span class="tr-stat-chip">3,089 rows</span>
+ <span class="tr-stat-chip">52 MCM</span>
+ <span class="tr-stat-chip">804 KB</span>
+ </div>
+ </div>
+ <a class="tr-dl-btn" href="translations/ElowenFollower_Translation_Template.csv" download>
+ ↓ Download Elowen .csv
+ </a>
+ </article>
 
-        <article class="tr-pack-card">
-          <div>
-            <span class="tr-pack-tag">v1.3 · ESP + Letters + MCM</span>
-            <h3>AruinFollower.esp</h3>
-            <p class="tr-pack-desc">All Aruin dialogue, 10 handwritten letters/notes, 20 core pet names &amp; titles, and his 34-control MCM (plus 914 optional Name Bank rows neatly grouped at the bottom).</p>
-            <div class="tr-pack-stats">
-              <span class="tr-stat-chip">2,856 core</span>
-              <span class="tr-stat-chip">+914 opt. names</span>
-              <span class="tr-stat-chip">120 MCM</span>
-              <span class="tr-stat-chip">873 KB</span>
-            </div>
-          </div>
-          <a class="tr-dl-btn" href="translations/AruinFollower_Translation_Template.csv" download>
-            ↓ Download Aruin .csv
-          </a>
-        </article>
+ <article class="tr-pack-card">
+ <div>
+ <span class="tr-pack-tag">v1.3 · ESP + Letters + MCM</span>
+ <h3>AruinFollower.esp</h3>
+ <p class="tr-pack-desc">All Aruin dialogue, 10 handwritten letters/notes, 20 core pet names &amp; titles, and his 34-control MCM (plus 914 optional Name Bank rows neatly grouped at the bottom).</p>
+ <div class="tr-pack-stats">
+ <span class="tr-stat-chip">2,856 core</span>
+ <span class="tr-stat-chip">+914 opt. names</span>
+ <span class="tr-stat-chip">120 MCM</span>
+ <span class="tr-stat-chip">873 KB</span>
+ </div>
+ </div>
+ <a class="tr-dl-btn" href="translations/AruinFollower_Translation_Template.csv" download>
+ ↓ Download Aruin .csv
+ </a>
+ </article>
 
-        <article class="tr-pack-card">
-          <div>
-            <span class="tr-pack-tag">v1.2 · HEDR 1.71 ESL</span>
-            <h3>AruinElowenBanter.esp</h3>
-            <p class="tr-pack-desc">All 2,622 cousin banter lines (reunion, 1,061 locations, 120 road/tavern chats, Oswin &amp; 4-branch Family scenes) plus quest titles &amp; journal entries.</p>
-            <div class="tr-pack-stats">
-              <span class="tr-stat-chip">2,630 rows</span>
-              <span class="tr-stat-chip">1,323 A / 1,299 E</span>
-              <span class="tr-stat-chip">596 KB</span>
-            </div>
-          </div>
-          <a class="tr-dl-btn" href="translations/AruinElowenBanter_Translation_Template.csv" download>
-            ↓ Download Banter .csv
-          </a>
-        </article>
-      </div>
+ <article class="tr-pack-card">
+ <div>
+ <span class="tr-pack-tag">v1.2 · HEDR 1.71 ESL</span>
+ <h3>AruinElowenBanter.esp</h3>
+ <p class="tr-pack-desc">All 2,622 cousin banter lines (reunion, 1,061 locations, 120 road/tavern chats, Oswin &amp; 4-branch Family scenes) plus quest titles &amp; journal entries.</p>
+ <div class="tr-pack-stats">
+ <span class="tr-stat-chip">2,630 rows</span>
+ <span class="tr-stat-chip">1,323 A / 1,299 E</span>
+ <span class="tr-stat-chip">596 KB</span>
+ </div>
+ </div>
+ <a class="tr-dl-btn" href="translations/AruinElowenBanter_Translation_Template.csv" download>
+ ↓ Download Banter .csv
+ </a>
+ </article>
+ </div>
 
-      <div class="tr-readme-row">
-        <span>
-          All packs use <strong>UTF-8 with BOM</strong> (opens cleanly in Excel, Google Sheets &amp; LibreOffice Calc). Fill in only column H (<code>Translation</code>) and leave column A (<code>Key</code>) untouched.
-        </span>
-        <a class="mr-action-btn" href="translations/TRANSLATOR_README.txt" download>↓ Translator Guide (.txt)</a>
-      </div>
+ <div class="tr-readme-row">
+ <span>
+ All packs use <strong>UTF-8 with BOM</strong> (opens cleanly in Excel, Google Sheets &amp; LibreOffice Calc). Fill in only column H (<code>Translation</code>) and leave column A (<code>Key</code>) untouched.
+ </span>
+ <a class="mr-action-btn" href="translations/TRANSLATOR_README.txt" download>↓ Translator Guide (.txt)</a>
+ </div>
 
-      <details class="mr-copy-details" style="margin-top:0;">
-        <summary>Quick 3-Step Guide &amp; Character Tone Cheat Sheet (Pronouns, Stages &amp; HTML Tags)</summary>
-        <div class="tr-guide-grid">
-          <div>
-            <strong>1. How to Edit Cleanly</strong>
-            Open the <code>.csv</code> in Google Sheets, LibreOffice Calc, or Excel. Fill in ONLY the <code>Translation</code> column (col H). Never edit <code>Key</code> (col A). Leave optional rows blank if you want them to stay English (like Aruin's optional Character Name Bank at the bottom).
-          </div>
-          <div>
-            <strong>2. Keep Tags &amp; Placeholders</strong>
-            Keep <code>{0}</code> in MCM slider labels (e.g. <code>{0} days</code>) and HTML tags in handwritten letters (<code>&lt;font&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;p&gt;</code>) verbatim—translate only the readable text between tags. All English <code>.fuz</code> voice audio stays untouched.
-          </div>
-          <div>
-            <strong>3. Voices &amp; Relationship Register</strong>
-            <strong>Elowen (~250, elder cousin):</strong> breezy, witty, playful, casual with Aruin.<br />
-            <strong>Aruin (~200, younger cousin):</strong> warm, steady, protective; grandmother is alive (present tense).<br />
-            <strong>Stage 2 (Courting):</strong> warm without spouse pet names; <strong>Stage 3–4:</strong> engaged/married intimacy.
-          </div>
-        </div>
-      </details>
+ <details class="mr-copy-details" style="margin-top:0;">
+ <summary>Quick 3-Step Guide &amp; Character Tone Cheat Sheet (Pronouns, Stages &amp; HTML Tags)</summary>
+ <div class="tr-guide-grid">
+ <div>
+ <strong>1. How to Edit Cleanly</strong>
+ Open the <code>.csv</code> in Google Sheets, LibreOffice Calc, or Excel. Fill in ONLY the <code>Translation</code> column (col H). Never edit <code>Key</code> (col A). Leave optional rows blank if you want them to stay English (like Aruin's optional Character Name Bank at the bottom).
+ </div>
+ <div>
+ <strong>2. Keep Tags &amp; Placeholders</strong>
+ Keep <code>{0}</code> in MCM slider labels (e.g. <code>{0} days</code>) and HTML tags in handwritten letters (<code>&lt;font&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;p&gt;</code>) verbatim—translate only the readable text between tags. All English <code>.fuz</code> voice audio stays untouched.
+ </div>
+ <div>
+ <strong>3. Voices &amp; Relationship Register</strong>
+ <strong>Elowen (~250, elder cousin):</strong> breezy, witty, playful, casual with Aruin.<br />
+ <strong>Aruin (~200, younger cousin):</strong> warm, steady, protective; grandmother is alive (present tense).<br />
+ <strong>Stage 2 (Courting):</strong> warm without spouse pet names; <strong>Stage 3–4:</strong> engaged/married intimacy.
+ </div>
+ </div>
+ </details>
 
-      <!-- Upload-Back Form + Existing Translations -->
-      <div class="tr-two-col">
-        <!-- Left: Upload-Back Form -->
-        <div class="tr-card">
-          <h3>Upload Completed Translation (.csv)</h3>
-          <p class="tr-card-sub">
-            Finished translating a pack (or even a partial work-in-progress)? Upload your <code>.csv</code> right here! Your file is validated instantly in your browser and sent directly to Hafest for ESL compilation, error-checking, and credited FOMOD inclusion.
-          </p>
+ <!-- Upload-Back Form + Existing Translations -->
+ <div class="tr-two-col">
+ <!-- Left: Upload-Back Form -->
+ <div class="tr-card">
+ <h3>Upload Completed Translation (.csv)</h3>
+ <p class="tr-card-sub">
+ Finished translating a pack (or even a partial work-in-progress)? Upload your <code>.csv</code> right here! Your file is validated instantly in your browser and sent directly to Hafest for ESL compilation, error-checking, and credited FOMOD inclusion.
+ </p>
 
-          <form id="translationUploadForm" class="tr-form" novalidate>
-            <div class="tr-form-row">
-              <div class="tr-field">
-                <label for="trPlugin">Plugin / Mod *</label>
-                <select id="trPlugin" name="plugin" required>
-                  <option value="ElowenFollower">ElowenFollower.esp (v1.7)</option>
-                  <option value="AruinFollower">AruinFollower.esp (v1.3)</option>
-                  <option value="AruinElowenBanter">AruinElowenBanter.esp (v1.2)</option>
-                </select>
-              </div>
-              <div class="tr-field">
-                <label for="trLanguage">Target Language *</label>
-                <select id="trLanguage" name="language" required>
-                  <option value="JP">Japanese / 日本語 (JP)</option>
-                  <option value="RU">Russian / Русский (RU)</option>
-                  <option value="CHS">Chinese Simplified / 简体中文 (CHS)</option>
-                  <option value="CHT">Chinese Traditional / 繁體中文 (CHT)</option>
-                  <option value="KO">Korean / 한국어 (KO)</option>
-                  <option value="FR">French / Français (FR)</option>
-                  <option value="ES">Spanish / Español (ES)</option>
-                  <option value="PL">Polish / Polski (PL)</option>
-                  <option value="PTBR">Portuguese (BR) / Português (PTBR)</option>
-                  <option value="IT">Italian / Italiano (IT)</option>
-                  <option value="TR">Turkish / Türkçe (TR)</option>
-                  <option value="UK">Ukrainian / Українська (UK)</option>
-                  <option value="CS">Czech / Čeština (CS)</option>
-                  <option value="DE">German / Deutsch (DE - Edits/Fixes)</option>
-                  <option value="OTHER">Other Language...</option>
-                </select>
-              </div>
-            </div>
+ <form id="translationUploadForm" class="tr-form" novalidate>
+ <div class="tr-form-row">
+ <div class="tr-field">
+ <label for="trPlugin">Plugin / Mod *</label>
+ <select id="trPlugin" name="plugin" required>
+ <option value="ElowenFollower">ElowenFollower.esp (v1.7)</option>
+ <option value="AruinFollower">AruinFollower.esp (v1.3)</option>
+ <option value="AruinElowenBanter">AruinElowenBanter.esp (v1.2)</option>
+ </select>
+ </div>
+ <div class="tr-field">
+ <label for="trLanguage">Target Language *</label>
+ <select id="trLanguage" name="language" required>
+ <option value="JP">Japanese / 日本語 (JP)</option>
+ <option value="RU">Russian / Русский (RU)</option>
+ <option value="CHS">Chinese Simplified / 简体中文 (CHS)</option>
+ <option value="CHT">Chinese Traditional / 繁體中文 (CHT)</option>
+ <option value="KO">Korean / 한국어 (KO)</option>
+ <option value="FR">French / Français (FR)</option>
+ <option value="ES">Spanish / Español (ES)</option>
+ <option value="PL">Polish / Polski (PL)</option>
+ <option value="PTBR">Portuguese (BR) / Português (PTBR)</option>
+ <option value="IT">Italian / Italiano (IT)</option>
+ <option value="TR">Turkish / Türkçe (TR)</option>
+ <option value="UK">Ukrainian / Українська (UK)</option>
+ <option value="CS">Czech / Čeština (CS)</option>
+ <option value="DE">German / Deutsch (DE - Edits/Fixes)</option>
+ <option value="OTHER">Other Language...</option>
+ </select>
+ </div>
+ </div>
 
-            <div class="tr-field" id="trCustomLangWrap" hidden>
-              <label for="trCustomLang">Specify Language Name &amp; Code *</label>
-              <input type="text" id="trCustomLang" name="customLang" placeholder="e.g. Dutch (NL) or Hungarian (HU)" maxlength="50" />
-            </div>
+ <div class="tr-field" id="trCustomLangWrap" hidden>
+ <label for="trCustomLang">Specify Language Name &amp; Code *</label>
+ <input type="text" id="trCustomLang" name="customLang" placeholder="e.g. Dutch (NL) or Hungarian (HU)" maxlength="50" />
+ </div>
 
-            <div class="tr-form-row">
-              <div class="tr-field">
-                <label for="trCreditName">Preferred Credit Name / Handle *</label>
-                <input type="text" id="trCreditName" name="creditName" placeholder="e.g. Your Nexus username" maxlength="80" required />
-              </div>
-              <div class="tr-field">
-                <label for="trCreditUrl">Credit Link (Optional)</label>
-                <input type="url" id="trCreditUrl" name="creditUrl" placeholder="https://www.nexusmods.com/profile/..." maxlength="260" />
-              </div>
-            </div>
+ <div class="tr-form-row">
+ <div class="tr-field">
+ <label for="trCreditName">Preferred Credit Name / Handle *</label>
+ <input type="text" id="trCreditName" name="creditName" placeholder="e.g. Your Nexus username" maxlength="80" required />
+ </div>
+ <div class="tr-field">
+ <label for="trCreditUrl">Credit Link (Optional)</label>
+ <input type="url" id="trCreditUrl" name="creditUrl" placeholder="https://www.nexusmods.com/profile/..." maxlength="260" />
+ </div>
+ </div>
 
-            <div class="tr-field">
-              <label for="trDistPref">How would you like it published?</label>
-              <select id="trDistPref" name="distributionPref">
-                <option value="Bundle into Official FOMOD (with Credit)">Include inside the Official FOMOD installer (with full credit to me)</option>
-                <option value="Host Own Nexus Page (Link Only)">I'll publish my own Nexus page (please link it here too)</option>
-                <option value="Either / Open Source">Either is fine — feel free to bundle it in the official FOMOD!</option>
-              </select>
-            </div>
+ <div class="tr-field">
+ <label for="trDistPref">How would you like it published?</label>
+ <select id="trDistPref" name="distributionPref">
+ <option value="Bundle into Official FOMOD (with Credit)">Include inside the Official FOMOD installer (with full credit to me)</option>
+ <option value="Host Own Nexus Page (Link Only)">I'll publish my own Nexus page (please link it here too)</option>
+ <option value="Either / Open Source">Either is fine — feel free to bundle it in the official FOMOD!</option>
+ </select>
+ </div>
 
-            <div class="tr-field">
-              <label for="trCsvFile">Completed Translation File (.csv) *</label>
-              <label class="tr-dropzone" for="trCsvFile" id="trDropzone">
-                <span class="tr-dropzone-title" id="trDropTitle">Choose or drag your completed .csv file here</span>
-                <span class="tr-dropzone-hint" id="trDropHint">UTF-8 CSV (or Excel/Sheets CSV) · Max 5 MB · Instant column check</span>
-              </label>
-              <input type="file" id="trCsvFile" class="tr-file-input" accept=".csv,.tsv,text/csv,text/plain" />
-            </div>
+ <div class="tr-field">
+ <label for="trCsvFile">Completed Translation File (.csv) *</label>
+ <label class="tr-dropzone" for="trCsvFile" id="trDropzone">
+ <span class="tr-dropzone-title" id="trDropTitle">Choose or drag your completed .csv file here</span>
+ <span class="tr-dropzone-hint" id="trDropHint">UTF-8 CSV (or Excel/Sheets CSV) · Max 5 MB · Instant column check</span>
+ </label>
+ <input type="file" id="trCsvFile" class="tr-file-input" accept=".csv,.tsv,text/csv,text/plain" />
+ </div>
 
-            <div id="trPreviewBox" class="tr-preview-box" hidden></div>
+ <div id="trPreviewBox" class="tr-preview-box" hidden></div>
 
-            <div class="tr-hp" aria-hidden="true">
-              <label for="trWebsite">Website</label>
-              <input type="text" id="trWebsite" name="website" tabindex="-1" autocomplete="off" />
-            </div>
+ <div class="tr-hp" aria-hidden="true">
+ <label for="trWebsite">Website</label>
+ <input type="text" id="trWebsite" name="website" tabindex="-1" autocomplete="off" />
+ </div>
 
-            <div class="tr-field">
-              <label for="trNotes">Notes for Hafest (Optional)</label>
-              <textarea id="trNotes" name="notes" rows="2" maxlength="800" placeholder="e.g. Partial translation (dialogue done, MCM coming soon), naming conventions, or special credit note..."></textarea>
-            </div>
+ <div class="tr-field">
+ <label for="trNotes">Notes for Hafest (Optional)</label>
+ <textarea id="trNotes" name="notes" rows="2" maxlength="800" placeholder="e.g. Partial translation (dialogue done, MCM coming soon), naming conventions, or special credit note..."></textarea>
+ </div>
 
-            <div class="tr-submit-row">
-              <button type="submit" id="trSubmitBtn" class="tr-submit-btn">Upload Translation CSV</button>
-              <div id="trFeedback" class="tr-feedback" role="status" aria-live="polite"></div>
-            </div>
-          </form>
-        </div>
+ <div class="tr-submit-row">
+ <button type="submit" id="trSubmitBtn" class="tr-submit-btn">Upload Translation CSV</button>
+ <div id="trFeedback" class="tr-feedback" role="status" aria-live="polite"></div>
+ </div>
+ </form>
+ </div>
 
-        <!-- Right: Official & Existing Community Translations -->
-        <div class="tr-card">
-          <h3>Available &amp; Community Translations</h3>
-          <p class="tr-card-sub">
-            Built-in official localizations plus standalone Nexus translations crafted by the community!
-          </p>
+ <!-- Right: Official & Existing Community Translations -->
+ <div class="tr-card">
+ <h3>Available &amp; Community Translations</h3>
+ <p class="tr-card-sub">
+ Built-in official localizations plus standalone Nexus translations crafted by the community!
+ </p>
 
-          <div class="tr-list">
-            <div class="tr-lang-item">
-              <div class="tr-lang-top">
-                <span class="tr-lang-title">German / Deutsch (DE) — Full Suite</span>
-                <span class="tr-lang-badge is-official">In Official FOMOD</span>
-              </div>
-              <p class="tr-lang-desc">
-                Built right into all three FOMOD installers as zero-slot ESLs (<code>ElowenFollower_DE.esp</code>, <code>AruinFollower_DE.esp</code> &amp; <code>AruinElowenBanter_DE.esp</code> — 8,404 audited strings, 14 keepsakes, hand-crafted <em>Kosenamen</em> &amp; German MCMs).
-              </p>
-            </div>
+ <div class="tr-list">
+ <div class="tr-lang-item">
+ <div class="tr-lang-top">
+ <span class="tr-lang-title">German / Deutsch (DE) — Full Suite</span>
+ <span class="tr-lang-badge is-official">In Official FOMOD</span>
+ </div>
+ <p class="tr-lang-desc">
+ Built right into all three FOMOD installers as zero-slot ESLs (<code>ElowenFollower_DE.esp</code>, <code>AruinFollower_DE.esp</code> &amp; <code>AruinElowenBanter_DE.esp</code> — 8,404 audited strings, 14 keepsakes, hand-crafted <em>Kosenamen</em> &amp; German MCMs).
+ </p>
+ </div>
 
-            <div class="tr-lang-item">
-              <div class="tr-lang-top">
-                <span class="tr-lang-title">Russian / Русский (RU) — Elowen &amp; Aruin</span>
-                <span class="tr-lang-badge">Community · Nexus</span>
-              </div>
-              <p class="tr-lang-desc">
-                Standalone Russian translations created by <strong>JonSolyris</strong> on Nexus Mods.
-              </p>
-              <div class="tr-lang-links">
-                <a class="tr-lang-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204353" target="_blank" rel="noopener noreferrer">Elowen RU ↗</a>
-                <a class="tr-lang-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204358" target="_blank" rel="noopener noreferrer">Aruin RU ↗</a>
-              </div>
-            </div>
+ <div class="tr-lang-item">
+ <div class="tr-lang-top">
+ <span class="tr-lang-title">Russian / Русский (RU) — Elowen &amp; Aruin</span>
+ <span class="tr-lang-badge">Community · Nexus</span>
+ </div>
+ <p class="tr-lang-desc">
+ Standalone Russian translations created by <strong>JonSolyris</strong> on Nexus Mods.
+ </p>
+ <div class="tr-lang-links">
+ <a class="tr-lang-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204353" target="_blank" rel="noopener noreferrer">Elowen RU ↗</a>
+ <a class="tr-lang-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204358" target="_blank" rel="noopener noreferrer">Aruin RU ↗</a>
+ </div>
+ </div>
 
-            <div class="tr-lang-item">
-              <div class="tr-lang-top">
-                <span class="tr-lang-title">Simplified Chinese / 简体中文 (CHS) — SPVS</span>
-                <span class="tr-lang-badge">Community · Nexus</span>
-              </div>
-              <p class="tr-lang-desc">
-                Community Simplified Chinese localization for the Elowen Smart Player Voice System (SPVS). Follower CSV packs above are open for CHS translators too!
-              </p>
-              <div class="tr-lang-links">
-                <a class="tr-lang-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/202846" target="_blank" rel="noopener noreferrer">Elowen SPVS CHS ↗</a>
-              </div>
-            </div>
+ <div class="tr-lang-item">
+ <div class="tr-lang-top">
+ <span class="tr-lang-title">Simplified Chinese / 简体中文 (CHS) — SPVS</span>
+ <span class="tr-lang-badge">Community · Nexus</span>
+ </div>
+ <p class="tr-lang-desc">
+ Community Simplified Chinese localization for the Elowen Smart Player Voice System (SPVS). Follower CSV packs above are open for CHS translators too!
+ </p>
+ <div class="tr-lang-links">
+ <a class="tr-lang-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/202846" target="_blank" rel="noopener noreferrer">Elowen SPVS CHS ↗</a>
+ </div>
+ </div>
 
-            <div class="tr-lang-item">
-              <div class="tr-lang-top">
-                <span class="tr-lang-title">Japanese / 日本語 (JP) — Translators Welcome!</span>
-                <span class="tr-lang-badge">Open · CSV Ready</span>
-              </div>
-              <p class="tr-lang-desc">
-                All 3 UTF-8 CSV packs above include Speaker &amp; Relationship Tier tags for natural Japanese pronouns and register (敬語・タメ口・恋人). Upload here to be bundled into the official FOMOD with full credit—or link your own release!
-              </p>
-            </div>
+ <div class="tr-lang-item">
+ <div class="tr-lang-top">
+ <span class="tr-lang-title">Japanese / 日本語 (JP) — Translators Welcome!</span>
+ <span class="tr-lang-badge">Open · CSV Ready</span>
+ </div>
+ <p class="tr-lang-desc">
+ All 3 UTF-8 CSV packs above include Speaker &amp; Relationship Tier tags for natural Japanese pronouns and register (敬語・タメ口・恋人). Upload here to be bundled into the official FOMOD with full credit—or link your own release!
+ </p>
+ </div>
 
-            <!-- Auto-populated from Google Sheets once new submissions are marked "In FOMOD" or "Linked" -->
-            <div id="trDynamicTranslations" class="tr-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+ <!-- Auto-populated from Google Sheets once new submissions are marked "In FOMOD" or "Linked" -->
+ <div id="trDynamicTranslations" class="tr-list"></div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <!-- SECTION 2: Creator Toolkit Cards -->
-    <section id="toolkit" aria-label="Creator Toolkit and Starting Points">
-      <div class="requests-header">
-        <div>
-          <h2>Creator Toolkit &amp; Starting Points</h2>
-          <p class="requests-sub">Everything you need to generate matching dialogue, inspect the archives, or ship your own patches and add-ons.</p>
-        </div>
-        <span class="sync-badge">No DM Required</span>
-      </div>
+ <!-- SECTION 2: Creator Toolkit Cards -->
+ <section id="toolkit" aria-label="Creator Toolkit and Starting Points">
+ <div class="requests-header">
+ <div>
+ <h2>Creator Toolkit &amp; Starting Points</h2>
+ <p class="requests-sub">Everything you need to generate matching dialogue, inspect the archives, or ship your own patches and add-ons.</p>
+ </div>
+ <span class="sync-badge">No DM Required</span>
+ </div>
 
-      <div class="community-grid">
-        <article class="toolkit-card">
-          <div>
-            <span class="toolkit-tag">Voice Synthesis</span>
-            <h3>ElevenLabs Matching Voices</h3>
-            <p>
-              Elowen shares her exact name with the public <strong>Elowen</strong> voice model on ElevenLabs so anyone can generate seamless new quest lines, banter, or custom patches without voice-mismatch—paired alongside Aruin's voice ID below.
-            </p>
-          </div>
-          <div class="toolkit-meta">
-            <div class="cp-voice-rows">
-              <div class="cp-voice-row">
-                <span class="plugin-code">Elowen: 3bMMFnv44fDwVPsFtKwZ</span>
-                <button type="button" class="copy-btn" style="opacity:1;" data-copy="3bMMFnv44fDwVPsFtKwZ">Copy ID</button>
-              </div>
-              <div class="cp-voice-row">
-                <span class="plugin-code">Aruin: A48Y4xFQ2YpCgXhLXguK</span>
-                <button type="button" class="copy-btn" style="opacity:1;" data-copy="A48Y4xFQ2YpCgXhLXguK">Copy ID</button>
-              </div>
-            </div>
-          </div>
-        </article>
+ <div class="community-grid">
+ <article class="toolkit-card">
+ <div>
+ <span class="toolkit-tag">Voice Synthesis</span>
+ <h3>ElevenLabs Matching Voices</h3>
+ <p>
+ Elowen shares her exact name with the public <strong>Elowen</strong> voice model on ElevenLabs so anyone can generate seamless new quest lines, banter, or custom patches without voice-mismatch—paired alongside Aruin's voice ID below.
+ </p>
+ </div>
+ <div class="toolkit-meta">
+ <div class="cp-voice-rows">
+ <div class="cp-voice-row">
+ <span class="plugin-code">Elowen: 3bMMFnv44fDwVPsFtKwZ</span>
+ <button type="button" class="copy-btn" style="opacity:1;" data-copy="3bMMFnv44fDwVPsFtKwZ">Copy ID</button>
+ </div>
+ <div class="cp-voice-row">
+ <span class="plugin-code">Aruin: A48Y4xFQ2YpCgXhLXguK</span>
+ <button type="button" class="copy-btn" style="opacity:1;" data-copy="A48Y4xFQ2YpCgXhLXguK">Copy ID</button>
+ </div>
+ </div>
+ </div>
+ </article>
 
-        <article class="toolkit-card">
-          <div>
-            <span class="toolkit-tag">Framework &amp; Pipeline</span>
-            <h3>DBReV, SPVS &amp; Standalone Modding</h3>
-            <p>
-              The voicepack builds on <strong>DBReV</strong> and <strong>SPVS</strong>, while Elowen, Aruin, and the Cousin Banter Patch run on clean standalone follower &amp; zero-master bridge architectures. Unpack the archives or grab the technical reference below to inspect <code>.fuz</code> pairs, scripts, and xEdit records.
-            </p>
-          </div>
-          <div class="toolkit-meta">
-            <span class="plugin-code">.fuz / .wav / ESL</span>
-            <a class="mod-link" href="voicepack.html">Browse 580+ Plugins</a>
-          </div>
-        </article>
+ <article class="toolkit-card">
+ <div>
+ <span class="toolkit-tag">Framework &amp; Pipeline</span>
+ <h3>DBReV, SPVS &amp; Standalone Modding</h3>
+ <p>
+ The voicepack builds on <strong>DBReV</strong> and <strong>SPVS</strong>, while Elowen, Aruin, and the Cousin Banter Patch run on clean standalone follower &amp; zero-master bridge architectures. Unpack the archives or grab the technical reference below to inspect <code>.fuz</code> pairs, scripts, and xEdit records.
+ </p>
+ </div>
+ <div class="toolkit-meta">
+ <span class="plugin-code">.fuz / .wav / ESL</span>
+ <a class="mod-link" href="voicepack.html">Browse 580+ Plugins</a>
+ </div>
+ </article>
 
-        <article class="toolkit-card">
-          <div>
-            <span class="toolkit-tag">Nexus Mods</span>
-            <h3>Open Patches &amp; Derivatives</h3>
-            <p>
-              Want to write a translation, build a new follower banter add-on, create a quest expansion, or port a framework bridge on Nexus? Upload freely and link back if you'd like to share what you built!
-            </p>
-          </div>
-          <div class="toolkit-meta">
-            <span class="plugin-code">Nexus: hafest</span>
-            <a class="mod-link" href="https://www.nexusmods.com/profile/hafest/mods" target="_blank" rel="noopener noreferrer">View Mods ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
+ <article class="toolkit-card">
+ <div>
+ <span class="toolkit-tag">Nexus Mods</span>
+ <h3>Open Patches &amp; Derivatives</h3>
+ <p>
+ Want to write a translation, build a new follower banter add-on, create a quest expansion, or port a framework bridge on Nexus? Upload freely and link back if you'd like to share what you built!
+ </p>
+ </div>
+ <div class="toolkit-meta">
+ <span class="plugin-code">Nexus: hafest</span>
+ <a class="mod-link" href="https://www.nexusmods.com/profile/hafest/mods" target="_blank" rel="noopener noreferrer">View Mods ↗</a>
+ </div>
+ </article>
+ </div>
+ </section>
 
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <!-- SECTION 3: Asset Permissions Breakdown -->
-    <section id="permissions" class="requests-section" style="margin-top:0;" aria-label="Asset Permissions Breakdown">
-      <div class="requests-header">
-        <div>
-          <h2>What You Can Reuse</h2>
-          <p class="requests-sub">A quick breakdown of open project files versus upstream third-party assets and frameworks.</p>
-        </div>
-        <span class="sync-badge">Community Friendly</span>
-      </div>
+ <!-- SECTION 3: Asset Permissions Breakdown -->
+ <section id="permissions" class="requests-section" style="margin-top:0;" aria-label="Asset Permissions Breakdown">
+ <div class="requests-header">
+ <div>
+ <h2>What You Can Reuse</h2>
+ <p class="requests-sub">A quick breakdown of open project files versus upstream third-party assets and frameworks.</p>
+ </div>
+ <span class="sync-badge">Community Friendly</span>
+ </div>
 
-      <div class="table-card" style="max-height:none;">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-plugin">Asset / Component</th>
-              <th class="col-name">What's Included</th>
-              <th class="col-link">Usage Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="plugin-code">Voiced .fuz / .wav Files</span></td>
-              <td class="mod-name">125,000+ generated dialogue &amp; lip-sync files across the Voicepack (580+ plugins), Elowen Follower v1.7 (2,814), Aruin Follower v1.3 (2,796 + Oswin whistle SFX), and Cousin Banter v1.2 (2,622) — <strong>8,232 combined core follower lines</strong></td>
-              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
-            </tr>
-            <tr>
-              <td><span class="plugin-code">Custom Scripts &amp; Configs</span></td>
-              <td class="mod-name">Standalone Papyrus controllers (Traveler Growth, Elowen Personal Depth, Unique-Creature Reactivity, Cozy Hearth &amp; Magic-Warmed Teas, Oathkeeper Vanguard Tank, Tender Moments, Threads of the North, Oswin Steed, Caretaking/Family, 323-Entry Name Bank, 8-Second Cross-Mod Speech Coordinator), zero-master MCM Helper JSON/quest setups, FOMOD XML installers, and SexLab / OStim 7.2+ ESL bridges</td>
-              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
-            </tr>
-            <tr>
-              <td><span class="plugin-code">Patches &amp; ESP/ESL Files</span></td>
-              <td class="mod-name">Dialogue routing patches, follower plugins, the complete German localization ESL trilogy (<code>ElowenFollower_DE.esp</code>, <code>AruinFollower_DE.esp</code> &amp; <code>AruinElowenBanter_DE.esp</code> — <strong>8,404 audited strings</strong>), downloadable Community Translation CSV packs, modded dungeon add-ons, and the HEDR 1.71 ESL Cousin Banter patch</td>
-              <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
-            </tr>
-            <tr>
-              <td><span class="plugin-code">Third-Party Assets</span></td>
-              <td class="mod-name">KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV, SPVS, SexLab &amp; OStim</td>
-              <td class="col-link"><span class="perm-badge-credit">Original Author Rules</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+ <div class="table-card" style="max-height:none;">
+ <table>
+ <thead>
+ <tr>
+ <th class="col-plugin">Asset / Component</th>
+ <th class="col-name">What's Included</th>
+ <th class="col-link">Usage Status</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><span class="plugin-code">Voiced .fuz / .wav Files</span></td>
+ <td class="mod-name">125,000+ generated dialogue &amp; lip-sync files across the Voicepack (580+ plugins), Elowen Follower v1.7 (2,814), Aruin Follower v1.3 (2,796 + Oswin whistle SFX), and Cousin Banter v1.2 (2,622) — <strong>8,232 combined core follower lines</strong></td>
+ <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
+ </tr>
+ <tr>
+ <td><span class="plugin-code">Custom Scripts &amp; Configs</span></td>
+ <td class="mod-name">Standalone Papyrus controllers (Traveler Growth, Elowen Personal Depth, Unique-Creature Reactivity, Cozy Hearth &amp; Magic-Warmed Teas, Oathkeeper Vanguard Tank, Tender Moments, Threads of the North, Oswin Steed, Caretaking/Family, 323-Entry Name Bank, 8-Second Cross-Mod Speech Coordinator), zero-master MCM Helper JSON/quest setups, FOMOD XML installers, and SexLab / OStim 7.2+ ESL bridges</td>
+ <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
+ </tr>
+ <tr>
+ <td><span class="plugin-code">Patches &amp; ESP/ESL Files</span></td>
+ <td class="mod-name">Dialogue routing patches, follower plugins, the complete German localization ESL trilogy (<code>ElowenFollower_DE.esp</code>, <code>AruinFollower_DE.esp</code> &amp; <code>AruinElowenBanter_DE.esp</code> — <strong>8,404 audited strings</strong>), downloadable Community Translation CSV packs, modded dungeon add-ons, and the HEDR 1.71 ESL Cousin Banter patch</td>
+ <td class="col-link"><span class="perm-badge-open">100% Open Use</span></td>
+ </tr>
+ <tr>
+ <td><span class="plugin-code">Third-Party Assets</span></td>
+ <td class="mod-name">KS Hairdos SSE, GR Inari EarsTails SMP, High Poly Head, The Eyes of Beauty, RaceMenu, Faster HDT-SMP, DBReV, SPVS, SexLab &amp; OStim</td>
+ <td class="col-link"><span class="perm-badge-credit">Original Author Rules</span></td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
 
-    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+ <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
 
-    <!-- SECTION 4: Downloadable Reference Docs Bar -->
-    <section id="docs" aria-label="Downloadable Modder Reference Docs">
-      <div class="requests-header">
-        <div>
-          <h2>Modder Resources &amp; Reference Docs</h2>
-          <p class="requests-sub">Grab clean Markdown reference sheets for offline reading, xEdit patching, or MCM / Papyrus scripting—or browse live below.</p>
-        </div>
-        <span class="sync-badge">.md Ready · Copy or Download</span>
-      </div>
+ <!-- SECTION 4: Downloadable Reference Docs Bar -->
+ <section id="docs" aria-label="Downloadable Modder Reference Docs">
+ <div class="requests-header">
+ <div>
+ <h2>Modder Resources &amp; Reference Docs</h2>
+ <p class="requests-sub">Grab clean Markdown reference sheets for offline reading, xEdit patching, or MCM / Papyrus scripting—or browse live below.</p>
+ </div>
+ <span class="sync-badge">.md Ready · Copy or Download</span>
+ </div>
 
-      <div class="mr-download-bar">
-        <a class="mr-doc-btn mr-doc-btn-primary" href="docs/Hafest_Followers_AllInOne_Modder_Reference.md" download>
-          <span class="mr-doc-title">↓ Complete All-in-One Reference</span>
-          <span class="mr-doc-meta">8,232 Lines · All 3 Mods (.md)</span>
-        </a>
-        <a class="mr-doc-btn" href="docs/ElowenFollower_Modder_Reference.md" download>
-          <span class="mr-doc-title">↓ ElowenFollower.esp Doc (v1.7)</span>
-          <span class="mr-doc-meta">Spotlight, Growth, Hearth, DE ESL (.md)</span>
-        </a>
-        <a class="mr-doc-btn" href="docs/AruinFollower_Modder_Reference.md" download>
-          <span class="mr-doc-title">↓ AruinFollower.esp Doc (v1.3)</span>
-          <span class="mr-doc-meta">Cozy, Oswin, Care, 323 Names (.md)</span>
-        </a>
-        <a class="mr-doc-btn" href="docs/AruinElowenBanter_Modder_Reference.md" download>
-          <span class="mr-doc-title">↓ AruinElowenBanter.esp Doc (v1.2)</span>
-          <span class="mr-doc-meta">Speech Coord, Oswin/Family, ESL (.md)</span>
-        </a>
-      </div>
-    </section>
+ <div class="mr-download-bar">
+ <a class="mr-doc-btn mr-doc-btn-primary" href="docs/Hafest_Followers_AllInOne_Modder_Reference.md" download>
+ <span class="mr-doc-title">↓ Complete All-in-One Reference</span>
+ <span class="mr-doc-meta">8,232 Lines · All 3 Mods (.md)</span>
+ </a>
+ <a class="mr-doc-btn" href="docs/ElowenFollower_Modder_Reference.md" download>
+ <span class="mr-doc-title">↓ ElowenFollower.esp Doc (v1.7)</span>
+ <span class="mr-doc-meta">Spotlight, Growth, Hearth, DE ESL (.md)</span>
+ </a>
+ <a class="mr-doc-btn" href="docs/AruinFollower_Modder_Reference.md" download>
+ <span class="mr-doc-title">↓ AruinFollower.esp Doc (v1.3)</span>
+ <span class="mr-doc-meta">Cozy, Oswin, Care, 323 Names (.md)</span>
+ </a>
+ <a class="mr-doc-btn" href="docs/AruinElowenBanter_Modder_Reference.md" download>
+ <span class="mr-doc-title">↓ AruinElowenBanter.esp Doc (v1.2)</span>
+ <span class="mr-doc-meta">Speech Coord, Oswin/Family, ESL (.md)</span>
+ </a>
+ </div>
+ </section>
 
-    <!-- SECTION 5: Tabbed Interactive Modder Reference -->
-    <section id="modderReference" aria-label="Interactive Modder Reference">
-      <p class="ef-note" style="margin:0 0 1rem; padding:0.65rem 0.9rem; border-radius:8px; border:1px solid rgba(212, 175, 106, 0.25); background:rgba(212, 175, 106, 0.06);"><strong>Modder Reference Notice (Contains Technical Story Triggers &amp; Spoilers):</strong> The tables below list exact quest stages, globals, FormIDs, and item names for patch authors and translators. If you are playing blind, stick to the spoiler-free follower pages above!</p>
-      <div class="mr-tabs" role="tablist" aria-label="Filter reference by mod">
-        <button type="button" class="mr-tab-btn active" role="tab" aria-selected="true" data-tab="all">All Mods</button>
-        <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="elowen">ElowenFollower.esp</button>
-        <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="aruin">AruinFollower.esp</button>
-        <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="banter">AruinElowenBanter.esp</button>
-        <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="shared">Audio &amp; xEdit Rules</button>
-      </div>
+ <!-- SECTION 5: Tabbed Interactive Modder Reference -->
+ <section id="modderReference" aria-label="Interactive Modder Reference">
+ <p class="ef-note" style="margin:0 0 1rem; padding:0.65rem 0.9rem; border-radius:8px; border:1px solid rgba(212, 175, 106, 0.25); background:rgba(212, 175, 106, 0.06);"><strong>Modder Reference Notice (Contains Technical Story Triggers &amp; Spoilers):</strong> The tables below list exact quest stages, globals, FormIDs, and item names for patch authors and translators. If you are playing blind, stick to the spoiler-free follower pages above!</p>
+ <div class="mr-tabs" role="tablist" aria-label="Filter reference by mod">
+ <button type="button" class="mr-tab-btn active" role="tab" aria-selected="true" data-tab="all">All Mods</button>
+ <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="elowen">ElowenFollower.esp</button>
+ <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="aruin">AruinFollower.esp</button>
+ <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="banter">AruinElowenBanter.esp</button>
+ <button type="button" class="mr-tab-btn" role="tab" aria-selected="false" data-tab="shared">Audio &amp; xEdit Rules</button>
+ </div>
 
-      <!-- PANEL 1: ELOWEN -->
-      <article class="mr-panel" id="res-elowen" data-mod="elowen">
-        <div class="mr-panel-head">
-          <div>
-            <div class="eyebrow">Standalone Follower · v1.7 · Standard ESP · 2,814 Core Lines</div>
-            <h3>ElowenFollower.esp Reference</h3>
-            <p class="mr-panel-sub">Core identifiers, v1.7 Spotlight Wave (<code>ElowenCozyQuest</code>, <code>ElowenDepthQuest</code> + 4 Keepsake Notes, <code>ElowenAngerQuest</code>, Magic-Warmed Herbal Teas with <code>Update.esm</code> Survival warmth), Traveler Growth &amp; Traits, <code>ElowenVoiceQuiet</code> Speech Coordinator gate, optional German ESL (<code>ElowenFollower_DE.esp</code> — 3,041 strings), 18-control zero-master MCM, and SexLab/OStim ModEvents.</p>
-          </div>
-          <div class="mr-panel-actions">
-            <button type="button" class="mr-action-btn" data-copy-target="copyElowenMd">Copy Full Reference</button>
-            <a class="mr-action-btn" href="docs/ElowenFollower_Modder_Reference.md" download>Download .md</a>
-          </div>
-        </div>
+ <!-- PANEL 1: ELOWEN -->
+ <article class="mr-panel" id="res-elowen" data-mod="elowen">
+ <div class="mr-panel-head">
+ <div>
+ <div class="eyebrow">Standalone Follower · v1.7 · Standard ESP · 2,814 Core Lines</div>
+ <h3>ElowenFollower.esp Reference</h3>
+ <p class="mr-panel-sub">Core identifiers, v1.7 Spotlight Wave (<code>ElowenCozyQuest</code>, <code>ElowenDepthQuest</code> + 4 Keepsake Notes, <code>ElowenAngerQuest</code>, Magic-Warmed Herbal Teas with <code>Update.esm</code> Survival warmth), Traveler Growth &amp; Traits, <code>ElowenVoiceQuiet</code> Speech Coordinator gate, optional German ESL (<code>ElowenFollower_DE.esp</code> — 3,041 strings), 18-control zero-master MCM, and SexLab/OStim ModEvents.</p>
+ </div>
+ <div class="mr-panel-actions">
+ <button type="button" class="mr-action-btn" data-copy-target="copyElowenMd">Copy Full Reference</button>
+ <a class="mr-action-btn" href="docs/ElowenFollower_Modder_Reference.md" download>Download .md</a>
+ </div>
+ </div>
 
-        <div class="mr-facts-grid">
-          <div class="mr-fact"><span class="mr-fact-lbl">Base Actor / Ref / Tail</span><span class="mr-fact-val">00ElowenFollower (xx005900) · ACHR xx00FB03 · Slot 40 Skin</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">v1.7 Quests</span><span class="mr-fact-val">Cozy xx024A7D · Depth xx024ACD · Anger xx024B22</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">MCM / DE ESL</span><span class="mr-fact-val">18 Controls + 4 Buttons · ElowenFollower_DE.esp (3,041 str)</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">v1.7 Notes &amp; Teas</span><span class="mr-fact-val">Notes xx024AC9–CC · Teas xx024A7B/7C · Wardrobe xx024A77</span></div>
-        </div>
+ <div class="mr-facts-grid">
+ <div class="mr-fact"><span class="mr-fact-lbl">Base Actor / Ref / Tail</span><span class="mr-fact-val">00ElowenFollower (xx005900) · ACHR xx00FB03 · Slot 40 Skin</span></div>
+ <div class="mr-fact"><span class="mr-fact-lbl">v1.7 Quests</span><span class="mr-fact-val">Cozy xx024A7D · Depth xx024ACD · Anger xx024B22</span></div>
+ <div class="mr-fact"><span class="mr-fact-lbl">MCM / DE ESL</span><span class="mr-fact-val">18 Controls + 4 Buttons · ElowenFollower_DE.esp (3,041 str)</span></div>
+ <div class="mr-fact"><span class="mr-fact-lbl">v1.7 Notes &amp; Teas</span><span class="mr-fact-val">Notes xx024AC9–CC · Teas xx024A7B/7C · Wardrobe xx024A77</span></div>
+ </div>
 
-        <h4 class="mr-subhead">Global Variables (Local FormIDs)</h4>
-        <div class="mr-table-wrap">
-          <table class="mr-table">
-            <thead><tr><th>Global EditorID</th><th>Local FormID</th><th>Default</th><th>Notes / Range</th></tr></thead>
-            <tbody>
-              <tr><td><code>ElowenFollowState</code></td><td><code>xx015158</code></td><td><code>0</code></td><td><code>0</code> Dismissed · <code>1</code> Following · <code>2</code> Waiting</td></tr>
-              <tr><td><code>ElowenFollowDistance</code></td><td><code>xx024A6A</code></td><td><code>1</code></td><td><code>0</code> Close (72/144) · <code>1</code> Medium (128/256) · <code>2</code> Far (280/512) (MCM-wired)</td></tr>
-              <tr><td><code>ElowenAffinity</code></td><td><code>xx01A63A</code></td><td><code>0</code></td><td>Friendship score (<code>&gt;= 35</code> Spark, <code>50</code> Depth T2 / Sleep Chat, <code>65</code> Note 2, <code>80+</code> Breakthrough)</td></tr>
-              <tr><td><code>ElowenRomanceStage</code></td><td><code>xx01A63C</code></td><td><code>0</code></td><td><code>0</code> Friends · <code>1</code> Spark · <code>2</code> Courting · <code>3</code> Engaged · <code>4</code> Married</td></tr>
-              <tr><td><code>ElowenIdleChance</code> / <code>QAEnabled</code></td><td><code>xx01F907</code> / <code>08</code></td><td><code>100</code> / <code>1</code></td><td>Solo radiant/location chatter % &amp; Quest commentary toggle (MCM-wired)</td></tr>
-              <tr><td><code>ElowenVoiceQuiet</code></td><td><code>xx024A6D</code></td><td><code>0</code></td><td>Cross-Mod Speech Coordinator quiet gate (gates <code>ElowenRadiantQuest</code>, <code>ElowenQuestAwareness</code> &amp; <code>EB1_AngerIdle</code>)</td></tr>
-              <tr><td><code>ElowenHeatActive</code> / <code>Enabled</code> / <code>ForceFTB</code></td><td><code>xx01F909</code> / <code>0B</code> / <code>0E</code></td><td><code>0/1/0</code></td><td>Stage 3+ Heat Cycle state, toggle &amp; Fade-to-Black override (MCM-wired)</td></tr>
-              <tr><td><code>ElowenGrowthEnabled</code> / <code>Notify</code> / <code>TraitEn*</code></td><td><code>xx024A2B</code>–<code>32</code></td><td><code>1</code></td><td>Traveler Growth master toggle, notifications &amp; 6 trait toggles (MCM-wired)</td></tr>
-              <tr><td><code>ElowenHearthOutfitEnabled</code> / <code>SleepHabitEnabled</code> / <code>DailyTeaEnabled</code></td><td><em>by EDID</em></td><td><code>1/1/1</code></td><td>v1.7 Cozy Hearth Wardrobe, Lilmothiit Sleep Habit &amp; Magic-Warmed Herbal Tea toggles (MCM-wired)</td></tr>
-              <tr><td><code>ElowenJustWokeUp</code> / <code>DepthStage</code> / <code>Note1..3Given</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>v1.7 Morning-After wake flag (2h decay) &amp; Personal Depth / Keepsake Note progression flags</td></tr>
-              <tr><td><code>ElowenAngerPaar</code> / <code>Tree</code> / <code>Barbas</code> / <code>DA05</code> / <code>AnyResolved</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>v1.7 Unique-creature reactivity states (<code>0</code> fresh, <code>1</code> idle spoken, <code>2</code> confronted) &amp; Aftermath gate</td></tr>
-            </tbody>
-          </table>
-        </div>
+ <h4 class="mr-subhead">Global Variables (Local FormIDs)</h4>
+ <div class="mr-table-wrap">
+ <table class="mr-table">
+ <thead><tr><th>Global EditorID</th><th>Local FormID</th><th>Default</th><th>Notes / Range</th></tr></thead>
+ <tbody>
+ <tr><td><code>ElowenFollowState</code></td><td><code>xx015158</code></td><td><code>0</code></td><td><code>0</code> Dismissed · <code>1</code> Following · <code>2</code> Waiting</td></tr>
+ <tr><td><code>ElowenFollowDistance</code></td><td><code>xx024A6A</code></td><td><code>1</code></td><td><code>0</code> Close (72/144) · <code>1</code> Medium (128/256) · <code>2</code> Far (280/512) (MCM-wired)</td></tr>
+ <tr><td><code>ElowenAffinity</code></td><td><code>xx01A63A</code></td><td><code>0</code></td><td>Friendship score (<code>&gt;= 35</code> Spark, <code>50</code> Depth T2 / Sleep Chat, <code>65</code> Note 2, <code>80+</code> Breakthrough)</td></tr>
+ <tr><td><code>ElowenRomanceStage</code></td><td><code>xx01A63C</code></td><td><code>0</code></td><td><code>0</code> Friends · <code>1</code> Spark · <code>2</code> Courting · <code>3</code> Engaged · <code>4</code> Married</td></tr>
+ <tr><td><code>ElowenIdleChance</code> / <code>QAEnabled</code></td><td><code>xx01F907</code> / <code>08</code></td><td><code>100</code> / <code>1</code></td><td>Solo radiant/location chatter % &amp; Quest commentary toggle (MCM-wired)</td></tr>
+ <tr><td><code>ElowenVoiceQuiet</code></td><td><code>xx024A6D</code></td><td><code>0</code></td><td>Cross-Mod Speech Coordinator quiet gate (gates <code>ElowenRadiantQuest</code>, <code>ElowenQuestAwareness</code> &amp; <code>EB1_AngerIdle</code>)</td></tr>
+ <tr><td><code>ElowenHeatActive</code> / <code>Enabled</code> / <code>ForceFTB</code></td><td><code>xx01F909</code> / <code>0B</code> / <code>0E</code></td><td><code>0/1/0</code></td><td>Stage 3+ Heat Cycle state, toggle &amp; Fade-to-Black override (MCM-wired)</td></tr>
+ <tr><td><code>ElowenGrowthEnabled</code> / <code>Notify</code> / <code>TraitEn*</code></td><td><code>xx024A2B</code>–<code>32</code></td><td><code>1</code></td><td>Traveler Growth master toggle, notifications &amp; 6 trait toggles (MCM-wired)</td></tr>
+ <tr><td><code>ElowenHearthOutfitEnabled</code> / <code>SleepHabitEnabled</code> / <code>DailyTeaEnabled</code></td><td><em>by EDID</em></td><td><code>1/1/1</code></td><td>v1.7 Cozy Hearth Wardrobe, Lilmothiit Sleep Habit &amp; Magic-Warmed Herbal Tea toggles (MCM-wired)</td></tr>
+ <tr><td><code>ElowenJustWokeUp</code> / <code>DepthStage</code> / <code>Note1..3Given</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>v1.7 Morning-After wake flag (2h decay) &amp; Personal Depth / Keepsake Note progression flags</td></tr>
+ <tr><td><code>ElowenAngerPaar</code> / <code>Tree</code> / <code>Barbas</code> / <code>DA05</code> / <code>AnyResolved</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>v1.7 Unique-creature reactivity states (<code>0</code> fresh, <code>1</code> idle spoken, <code>2</code> confronted) &amp; Aftermath gate</td></tr>
+ </tbody>
+ </table>
+ </div>
 
-        <details class="mr-copy-details">
-          <summary>View / Copy Plain-Text Markdown Reference (ElowenFollower.esp v1.7)</summary>
-          <pre class="mr-pre" id="copyElowenMd"># Elowen Follower (`ElowenFollower.esp`) — Modder Reference (v1.7)
+ <details class="mr-copy-details">
+ <summary>View / Copy Plain-Text Markdown Reference (ElowenFollower.esp v1.7)</summary>
+ <pre class="mr-pre" id="copyElowenMd"># Elowen Follower (`ElowenFollower.esp`) — Modder Reference (v1.7)
 
 Open Source: *&quot;Take what you need, build something greater.&quot;*
 You are free to dissect, patch, translate, or build add-ons on top of `ElowenFollower.esp`. Third-party visual assets remain under their original authors&#x27; permissions.
@@ -580,16 +582,16 @@ You are free to dissect, patch, translate, or build add-ons on top of `ElowenFol
 - **Combat Style &amp; Summon Power:** `ElowenCombatStyle` (`xx024A1E`) · `ElowenSummonPower` (`xx01F7A1`)
 - **FaceGen, Tail &amp; Slot 31 Wig Hair Parts:** `00005900.nif` / `00005900.dds` · Standalone Hair HDPT `ElowenHair` (`xx024A1D`) + Extra Parts `ElowenHairHL1` (`xx024A1B`) &amp; `ElowenHairHL2` (`xx024A1C`) · Fox Tail on `ElowenSkinNaked` (`xx00FB06`, `ElowenTailARMA` `xx00FB05`, Slot 40). *(Keep `00005900.nif` read-only so Creation Kit auto-FaceGen never overwrites her custom RaceMenu sculpt.)*
 - **v1.7 Keepsake Notes, Hearth Containers &amp; Magic-Warmed Herbal Teas:**
-  - 4 Readable `$HandwrittenFont` Keepsake Notes (`0.0` wt): `ElowenKeepsakeNote1` (`xx024AC9`), `ElowenKeepsakeNote2` (`xx024ACA`), `ElowenKeepsakeNote3Plat` (`xx024ACB`), `ElowenKeepsakeNote3Rom` (`xx024ACC`)
-  - 2 Hidden Persistent Containers (in `WinterholdCollegeArcanaeum` at `Z = -10000`): `ElowenHearthWardrobe` (`xx024A77`), `ElowenRoadGearStash` (`xx024A78`)
-  - 2 Zero-Weight Magic-Warmed Tea Flasks (`ALCH`, Potions tab, `Food Item = 0`, with `Update.esm` Survival Mode warmth `01002EE5`/`01002EE6` conditioned on `Survival_ModeEnabledShared` `0100314A`): `ElowenWildHerbTea` (`xx024A7B`), `ElowenSpicedTea` (`xx024A7C`)
+ - 4 Readable `$HandwrittenFont` Keepsake Notes (`0.0` wt): `ElowenKeepsakeNote1` (`xx024AC9`), `ElowenKeepsakeNote2` (`xx024ACA`), `ElowenKeepsakeNote3Plat` (`xx024ACB`), `ElowenKeepsakeNote3Rom` (`xx024ACC`)
+ - 2 Hidden Persistent Containers (in `WinterholdCollegeArcanaeum` at `Z = -10000`): `ElowenHearthWardrobe` (`xx024A77`), `ElowenRoadGearStash` (`xx024A78`)
+ - 2 Zero-Weight Magic-Warmed Tea Flasks (`ALCH`, Potions tab, `Food Item = 0`, with `Update.esm` Survival Mode warmth `01002EE5`/`01002EE6` conditioned on `Survival_ModeEnabledShared` `0100314A`): `ElowenWildHerbTea` (`xx024A7B`), `ElowenSpicedTea` (`xx024A7C`)
 - **Optional ESL Bridges, Translation &amp; Dungeon Patches:**
-  - `Elowen_SexLab.esp` (SexLab ESL bridge; zero master dependency on `ElowenFollower.esp`)
-  - `Elowen_OStim.esp` (OStim Standalone 7.x ESL bridge; zero master dependency — `Skyrim.esm` only)
-  - `ElowenFollower_DE.esp` (German subtitles, 4 Keepsake Notes, UI &amp; 18-control MCM ESL patch — HEDR 1.70, 0 plugin slots, **3,041** audited strings, 0 `NPC_` overrides, works on Skyrim 1.5.97 &amp; 1.6.x without BEES; all English `.fuz` voices stay untouched)
-  - `ElowenFollower_Patch_HammetDungeon01.esp`
-  - `ElowenFollower_Patch_Maelstrom.esp`
-  - `ElowenFollower_Patch_Vominheim.esp`
+ - `Elowen_SexLab.esp` (SexLab ESL bridge; zero master dependency on `ElowenFollower.esp`)
+ - `Elowen_OStim.esp` (OStim Standalone 7.x ESL bridge; zero master dependency — `Skyrim.esm` only)
+ - `ElowenFollower_DE.esp` (German subtitles, 4 Keepsake Notes, UI &amp; 18-control MCM ESL patch — HEDR 1.70, 0 plugin slots, **3,041** audited strings, 0 `NPC_` overrides, works on Skyrim 1.5.97 &amp; 1.6.x without BEES; all English `.fuz` voices stay untouched)
+ - `ElowenFollower_Patch_HammetDungeon01.esp`
+ - `ElowenFollower_Patch_Maelstrom.esp`
+ - `ElowenFollower_Patch_Vominheim.esp`
 
 ## 2. Core Quests &amp; AI Package Stack
 | Quest EditorID | Local FormID | Priority | Purpose &amp; Scripts |
@@ -640,18 +642,18 @@ Use `xx` as the active load-order prefix of `ElowenFollower.esp` (or `ElowenFoll
 Tracks unique spoken `ElowenRadiantIdle` lines in an O(1) bit-packed `Int[80]` array (zero `.fuz` rebuilds) driving:
 - **10 Traveler Ranks** (`5, 15, 30, 55, 85, 125, 175, 235, 310, 400` unique lines): swappable `ElowenGrowth_Tier01..Tier10` Ability SPELs + global-gated `ElowenGrowth_RankDamagePerk` (`xx024A65`, +10%..+100% weapon damage).
 - **6 Category-Driven 3-Tier Traits:**
-  - *Dungeons &amp; Ruins (`8 / 25 / 60`):* **Shadowblade** (`ElowenTrait_ShadowbladePerk` `xx024A66` + `ElowenShadowbladeBleedSpell` `xx024A5E`) &amp; **Fox-Footed** (`ElowenTrait_UtilityPerk` `xx024A68`, preserves Light Foot).
-  - *Cities &amp; Interiors (`6 / 20 / 50`):* **Nimble Fingers** (Favor lockpicking up to Expert, 5 spare lockpicks, Tier 3 `ElowenMasterLockPower` with quest-key safety) &amp; **Old-Tome Dabbler** (Fast Healing, Stoneflesh, Ebonyflesh, Ice Spike, +25% spell magnitude).
-  - *Wilderness &amp; Holds (`4 / 12 / 28`):* **Sharpshooter** (`ElowenTrait_SharpshooterPerk` `xx024A67`, `ElowenSharpshooterSlowSpell` `xx024A60`, 35% proc `ElowenSharpshooterStaggerSpell` `xx024A62`) &amp; **Road-Smart** (+Carry Weight, Stamina/Health regen, Magic Resist).
+ - *Dungeons &amp; Ruins (`8 / 25 / 60`):* **Shadowblade** (`ElowenTrait_ShadowbladePerk` `xx024A66` + `ElowenShadowbladeBleedSpell` `xx024A5E`) &amp; **Fox-Footed** (`ElowenTrait_UtilityPerk` `xx024A68`, preserves Light Foot).
+ - *Cities &amp; Interiors (`6 / 20 / 50`):* **Nimble Fingers** (Favor lockpicking up to Expert, 5 spare lockpicks, Tier 3 `ElowenMasterLockPower` with quest-key safety) &amp; **Old-Tome Dabbler** (Fast Healing, Stoneflesh, Ebonyflesh, Ice Spike, +25% spell magnitude).
+ - *Wilderness &amp; Holds (`4 / 12 / 28`):* **Sharpshooter** (`ElowenTrait_SharpshooterPerk` `xx024A67`, `ElowenSharpshooterSlowSpell` `xx024A60`, 35% proc `ElowenSharpshooterStaggerSpell` `xx024A62`) &amp; **Road-Smart** (+Carry Weight, Stamina/Health regen, Magic Resist).
 - **MCM Actions &amp; ModEvent Hook:** `RefreshFromMCM()`, `GrantSummonSpellFromMCM()` (`0x01F7A1` fallback), `OpenWardrobeFromMCM()` / `RestoreRoadGearFromMCM()` on `ElowenCozyControllerScript`, and optional `&quot;Elowen_ModdedLineSpoken&quot;` ModEvent listener for modded dungeon ESLs.
 
 ## 5. Romance, Vows &amp; SKSE ModEvent Hooks
 - **Self-Contained Marriage:** Stage 4 vows (`TIF_ElowenRom_Marry`) add Elowen to vanilla `PlayerMarriedFaction` (`000C6472`) and set Relationship Rank to `4` without editing `RelationshipMarriage` or Temple of Mara.
 - **Stage 3+ Heat Cycle Topics:** Linked under `ElowenRomRoot` -&gt; `ElowenRomHeat` (`xx024A0F`), `ElowenRomHeatAccept` (`xx024A10`, End Fragment `TIF_ElowenRom_HeatScene`), `ElowenRomHeatDecline` (`xx024A11`).
 - **ModEvents (Zero-Master Bridge Pattern):**
-  - Outbound from `ElowenHeatCycleScript`: `&quot;Elowen_StartHeatScene&quot;` pushing `(ElowenRef, PlayerRef)` (listened to by `Elowen_SexLab.esp` / `Elowen_OStim.esp`).
-  - Return event to `ElowenHeatCycleScript`: 0-arg `&quot;Elowen_EndHeatScene&quot;` (`ModEvent.Create`/`Send` — resets active flag and schedules next cooldown).
-  - *Tip:* Use an ESL-safe plugin check (`Game.GetModByName()` AND `Game.GetLightModByName()`) when detecting bridge plugins or `OStim.esp` in FE slots.
+ - Outbound from `ElowenHeatCycleScript`: `&quot;Elowen_StartHeatScene&quot;` pushing `(ElowenRef, PlayerRef)` (listened to by `Elowen_SexLab.esp` / `Elowen_OStim.esp`).
+ - Return event to `ElowenHeatCycleScript`: 0-arg `&quot;Elowen_EndHeatScene&quot;` (`ModEvent.Create`/`Send` — resets active flag and schedules next cooldown).
+ - *Tip:* Use an ESL-safe plugin check (`Game.GetModByName()` AND `Game.GetLightModByName()`) when detecting bridge plugins or `OStim.esp` in FE slots.
 
 ## 6. Voice Generation Specs (Matching Elowen&#x27;s Voice)
 - **ElevenLabs Public Voice:** `&quot;Elowen&quot;` (Voice ID: `3bMMFnv44fDwVPsFtKwZ`)
@@ -659,52 +661,52 @@ Tracks unique spoken `ElowenRadiantIdle` lines in an O(1) bit-packed `Int[80]` a
 - **Voice Settings (v4 3-key profile, omit `use_speaker_boost`):** normal `stability: 0.55`, `similarity_boost: 0.75`, `style: 0.16` | intimate `stability: 0.62`, `similarity_boost: 0.75`, `style: 0.12`
 - **Mastering &amp; Packing:** `-2.5 dB` high-shelf @ `5.5 kHz`, `-19.5 dBFS` active-speech RMS, `6 ms` lookahead envelope limiter @ `-1.5 dBFS` -&gt; `xwmaencode.exe -b 48000` + `LipGenerator.exe` (16 kHz mono WAV, `[tags]` stripped) -&gt; FUZE v1 `.fuz`.
 </pre>
-        </details>
-      </article>
+ </details>
+ </article>
 
-      <!-- PANEL 2: ARUIN -->
-      <article class="mr-panel" id="res-aruin" data-mod="aruin">
-        <div class="mr-panel-head">
-          <div>
-            <div class="eyebrow">Standalone Follower · v1.3 · Standard ESP · 2,796 Core Lines</div>
-            <h3>AruinFollower.esp Reference</h3>
-            <p class="mr-panel-sub">Globals, FormIDs, Oathkeeper Vanguard Tank, Tender Moments, Threads of the North, v1.3 Targets 1–4 (Cozy Hearth, Oswin Steed, Caretaking/Family, Pack Rituals &amp; 323-Entry Wave 1 Name Bank), <code>AruinVoiceQuiet</code>, 10 keepsakes, optional German ESL (<code>AruinFollower_DE.esp</code> — 2,734 strings), 34-control MCM, and OStim 7.2+ dialogue gestures.</p>
-          </div>
-          <div class="mr-panel-actions">
-            <button type="button" class="mr-action-btn" data-copy-target="copyAruinMd">Copy Full Reference</button>
-            <a class="mr-action-btn" href="docs/AruinFollower_Modder_Reference.md" download>Download .md</a>
-          </div>
-        </div>
+ <!-- PANEL 2: ARUIN -->
+ <article class="mr-panel" id="res-aruin" data-mod="aruin">
+ <div class="mr-panel-head">
+ <div>
+ <div class="eyebrow">Standalone Follower · v1.3 · Standard ESP · 2,796 Core Lines</div>
+ <h3>AruinFollower.esp Reference</h3>
+ <p class="mr-panel-sub">Globals, FormIDs, Oathkeeper Vanguard Tank, Tender Moments, Threads of the North, v1.3 Targets 1–4 (Cozy Hearth, Oswin Steed, Caretaking/Family, Pack Rituals &amp; 323-Entry Wave 1 Name Bank), <code>AruinVoiceQuiet</code>, 10 keepsakes, optional German ESL (<code>AruinFollower_DE.esp</code> — 2,734 strings), 34-control MCM, and OStim 7.2+ dialogue gestures.</p>
+ </div>
+ <div class="mr-panel-actions">
+ <button type="button" class="mr-action-btn" data-copy-target="copyAruinMd">Copy Full Reference</button>
+ <a class="mr-action-btn" href="docs/AruinFollower_Modder_Reference.md" download>Download .md</a>
+ </div>
+ </div>
 
-        <div class="mr-facts-grid">
-          <div class="mr-fact"><span class="mr-fact-lbl">Base Actor / Ref / Oswin</span><span class="mr-fact-val">00AruinFollower (xx000807) · ACHR xx00AC1D · Oswin xx027114</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">Voice / MCM / DE ESL</span><span class="mr-fact-val">2,796 .fuz · 34 MCM Controls + 9 Buttons · DE ESL (2,734 str)</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">v1.3 Quests</span><span class="mr-fact-val">Cozy xx0270F4 · Oswin xx02711B · Care xx02714C · Bond (by EDID)</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">SKSE ModEvents &amp; OStim</span><span class="mr-fact-val">Aruin_StartHeatScene / EndHeatScene / Aruin_OStimGesture (20 opts)</span></div>
-        </div>
+ <div class="mr-facts-grid">
+ <div class="mr-fact"><span class="mr-fact-lbl">Base Actor / Ref / Oswin</span><span class="mr-fact-val">00AruinFollower (xx000807) · ACHR xx00AC1D · Oswin xx027114</span></div>
+ <div class="mr-fact"><span class="mr-fact-lbl">Voice / MCM / DE ESL</span><span class="mr-fact-val">2,796 .fuz · 34 MCM Controls + 9 Buttons · DE ESL (2,734 str)</span></div>
+ <div class="mr-fact"><span class="mr-fact-lbl">v1.3 Quests</span><span class="mr-fact-val">Cozy xx0270F4 · Oswin xx02711B · Care xx02714C · Bond (by EDID)</span></div>
+ <div class="mr-fact"><span class="mr-fact-lbl">SKSE ModEvents &amp; OStim</span><span class="mr-fact-val">Aruin_StartHeatScene / EndHeatScene / Aruin_OStimGesture (20 opts)</span></div>
+ </div>
 
-        <h4 class="mr-subhead">Key v1.0–v1.3 Global Variables</h4>
-        <div class="mr-table-wrap">
-          <table class="mr-table">
-            <thead><tr><th>Global EditorID</th><th>Local FormID</th><th>Default</th><th>Notes / Range</th></tr></thead>
-            <tbody>
-              <tr><td><code>AruinFollowState</code> / <code>RelaxGlobal</code> / <code>FollowDistance</code></td><td><code>xx02098D</code> / <code>0803</code> / <code>269E8</code></td><td><code>0/0/1</code></td><td>Core follower state, relax sandboxing &amp; 3-tier Follow Distance (MCM-wired)</td></tr>
-              <tr><td><code>AruinAffinity</code> / <code>RomanceStage</code></td><td><code>xx000801</code> / <code>xx0267A5</code></td><td><code>0</code> / <code>0</code></td><td><code>0</code>–<code>100</code> Affinity (20/35/50/70/80/85/95/100) &amp; Romance Stages 0–4</td></tr>
-              <tr><td><code>AruinOath_Enabled</code> / <code>*On</code> (4 traits)</td><td><code>xx026ADD</code>–<code>E1</code></td><td><code>1</code></td><td>Platonic Oathkeeper Vanguard Tank master &amp; trait toggles (MCM-wired)</td></tr>
-              <tr><td><code>AruinOStimGesturesEnabled</code> / <code>Duration</code></td><td><code>xx0270E4</code> / <code>E5</code></td><td><code>1</code> / <code>12</code></td><td>Clothed OStim 7.2+ dialogue gestures toggle &amp; duration (0 = manual, MCM-wired)</td></tr>
-              <tr><td><code>AruinHearthOutfitEnabled</code> / <code>SleepHabitEnabled</code> / <code>DailyMealEnabled</code></td><td><em>by EDID</em></td><td><code>1/1/1</code></td><td>Target 1 Unarmored at the Hearth toggles (MCM-wired)</td></tr>
-              <tr><td><code>AruinOswinMountEnabled</code> / <code>SaddlebagsEnabled</code></td><td><em>by EDID</em></td><td><code>1/1</code></td><td>Target 2 Oswin auto-mount &amp; unlimited mobile saddlebags toggles (MCM-wired)</td></tr>
-              <tr><td><code>AruinCareEnabled</code> / <code>FamilyEnabled</code> / <code>CareCooldownHours</code></td><td><em>by EDID</em></td><td><code>1/1/6</code></td><td>Target 3 Caretaking &amp; Kids/Home toggles + 2–24h cooldown slider (MCM-wired)</td></tr>
-              <tr><td><code>AruinPackRitualEnabled</code> / <code>NameCallEnabled</code> / <code>PlayerNameID</code></td><td><em>by EDID</em></td><td><code>1/1/0</code></td><td>Target 4 Pack Rituals &amp; Wave 1 Name Calling (IDs 1–20 Pet/Titles, 101–403 Names; 6 MCM menus)</td></tr>
-              <tr><td><code>AruinKnowsCold</code> / <code>Drink</code> / <code>Past</code> / <code>War</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>Target 4 "Get to Know You" player preferences driving voiced memory callbacks</td></tr>
-              <tr><td><code>AruinVoiceQuiet</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>v1.3 Cross-Mod Speech Coordinator quiet gate (driven by Banter v1.2; stays <code>0</code> standalone)</td></tr>
-            </tbody>
-          </table>
-        </div>
+ <h4 class="mr-subhead">Key v1.0–v1.3 Global Variables</h4>
+ <div class="mr-table-wrap">
+ <table class="mr-table">
+ <thead><tr><th>Global EditorID</th><th>Local FormID</th><th>Default</th><th>Notes / Range</th></tr></thead>
+ <tbody>
+ <tr><td><code>AruinFollowState</code> / <code>RelaxGlobal</code> / <code>FollowDistance</code></td><td><code>xx02098D</code> / <code>0803</code> / <code>269E8</code></td><td><code>0/0/1</code></td><td>Core follower state, relax sandboxing &amp; 3-tier Follow Distance (MCM-wired)</td></tr>
+ <tr><td><code>AruinAffinity</code> / <code>RomanceStage</code></td><td><code>xx000801</code> / <code>xx0267A5</code></td><td><code>0</code> / <code>0</code></td><td><code>0</code>–<code>100</code> Affinity (20/35/50/70/80/85/95/100) &amp; Romance Stages 0–4</td></tr>
+ <tr><td><code>AruinOath_Enabled</code> / <code>*On</code> (4 traits)</td><td><code>xx026ADD</code>–<code>E1</code></td><td><code>1</code></td><td>Platonic Oathkeeper Vanguard Tank master &amp; trait toggles (MCM-wired)</td></tr>
+ <tr><td><code>AruinOStimGesturesEnabled</code> / <code>Duration</code></td><td><code>xx0270E4</code> / <code>E5</code></td><td><code>1</code> / <code>12</code></td><td>Clothed OStim 7.2+ dialogue gestures toggle &amp; duration (0 = manual, MCM-wired)</td></tr>
+ <tr><td><code>AruinHearthOutfitEnabled</code> / <code>SleepHabitEnabled</code> / <code>DailyMealEnabled</code></td><td><em>by EDID</em></td><td><code>1/1/1</code></td><td>Target 1 Unarmored at the Hearth toggles (MCM-wired)</td></tr>
+ <tr><td><code>AruinOswinMountEnabled</code> / <code>SaddlebagsEnabled</code></td><td><em>by EDID</em></td><td><code>1/1</code></td><td>Target 2 Oswin auto-mount &amp; unlimited mobile saddlebags toggles (MCM-wired)</td></tr>
+ <tr><td><code>AruinCareEnabled</code> / <code>FamilyEnabled</code> / <code>CareCooldownHours</code></td><td><em>by EDID</em></td><td><code>1/1/6</code></td><td>Target 3 Caretaking &amp; Kids/Home toggles + 2–24h cooldown slider (MCM-wired)</td></tr>
+ <tr><td><code>AruinPackRitualEnabled</code> / <code>NameCallEnabled</code> / <code>PlayerNameID</code></td><td><em>by EDID</em></td><td><code>1/1/0</code></td><td>Target 4 Pack Rituals &amp; Wave 1 Name Calling (IDs 1–20 Pet/Titles, 101–403 Names; 6 MCM menus)</td></tr>
+ <tr><td><code>AruinKnowsCold</code> / <code>Drink</code> / <code>Past</code> / <code>War</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>Target 4 "Get to Know You" player preferences driving voiced memory callbacks</td></tr>
+ <tr><td><code>AruinVoiceQuiet</code></td><td><em>by EDID</em></td><td><code>0</code></td><td>v1.3 Cross-Mod Speech Coordinator quiet gate (driven by Banter v1.2; stays <code>0</code> standalone)</td></tr>
+ </tbody>
+ </table>
+ </div>
 
-        <details class="mr-copy-details">
-          <summary>View / Copy Plain-Text Markdown Reference (AruinFollower.esp v1.3)</summary>
-          <pre class="mr-pre" id="copyAruinMd"># Aruin Follower (`AruinFollower.esp`) — Modder Reference (v1.3)
+ <details class="mr-copy-details">
+ <summary>View / Copy Plain-Text Markdown Reference (AruinFollower.esp v1.3)</summary>
+ <pre class="mr-pre" id="copyAruinMd"># Aruin Follower (`AruinFollower.esp`) — Modder Reference (v1.3)
 
 Open Source: *&quot;Take what you need, build something greater.&quot;*
 You are free to dissect, patch, translate, or build add-ons on top of `AruinFollower.esp`. Third-party visual assets remain under their original authors&#x27; permissions.
@@ -721,9 +723,9 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 - **Named Caravan Steed &amp; Containers:** `AruinOswinHorse` (`xx027113`), `AruinOswinRef` (`xx027114`), `AruinOswinSaddlebags` (unlimited non-respawning CONT), `AruinHearthWardrobe` / `AruinRoadGearStash`
 - **Spells, Meals &amp; 10 Readable Keepsakes:** `AruinWarmthSpell` (`xx0269F7`, +10% Stamina/Magicka regen 600s), `AruinHealPlayerSpell` (`xx0269F8`, 100 HP Restoration heal), `AruinHoneyFlatbread` (`xx0270F2`, 0.0 wt), `AruinCaravanRations` (`xx0270F3`, 0.0 wt), 6 Keepsake Letters (`AruinLetterStage1`–`4` `xx0269F9`–`FC`, `AruinLetterGrandmaPlat` `xx026CCE`, `AruinLetterGrandmaRom` `xx026CCF`) + 4 Rotating Pack Notes (`AruinPackNote1`–`4`, 0.0 wt)
 - **Optional ESL Bridges &amp; Translation:**
-  - `Aruin_SexLab.esp` (SexLab ESL bridge; zero master dependency on `AruinFollower.esp`)
-  - `Aruin_OStim.esp` v1.1 (OStim Standalone 7.2+ HEDR 1.70 ESL bridge; `Skyrim.esm`-only master; `AruinOStimGestureQuest` `0x000D63`, `Aruin_OStimController.pex`, `Aruin_OStimPlayerAlias.pex`, `Aruin_OStimBridge.pex` — Heat Cycle + 20 clothed dialogue gestures)
-  - `AruinFollower_DE.esp` (German subtitles, 10 Letters/Notes, hand-translated German *Kosenamen*, UI &amp; 34-control MCM ESL patch — HEDR 1.70, 0 plugin slots, **2,734** audited strings, 0 `NPC_` overrides, works on Skyrim 1.5.97 &amp; 1.6.x without BEES; English `.fuz` voices stay untouched)
+ - `Aruin_SexLab.esp` (SexLab ESL bridge; zero master dependency on `AruinFollower.esp`)
+ - `Aruin_OStim.esp` v1.1 (OStim Standalone 7.2+ HEDR 1.70 ESL bridge; `Skyrim.esm`-only master; `AruinOStimGestureQuest` `0x000D63`, `Aruin_OStimController.pex`, `Aruin_OStimPlayerAlias.pex`, `Aruin_OStimBridge.pex` — Heat Cycle + 20 clothed dialogue gestures)
+ - `AruinFollower_DE.esp` (German subtitles, 10 Letters/Notes, hand-translated German *Kosenamen*, UI &amp; 34-control MCM ESL patch — HEDR 1.70, 0 plugin slots, **2,734** audited strings, 0 `NPC_` overrides, works on Skyrim 1.5.97 &amp; 1.6.x without BEES; English `.fuz` voices stay untouched)
 
 ## 2. Core Quests &amp; 6-Slot AI Package Stack
 | Quest EditorID | Local FormID | Purpose &amp; Key Scripts |
@@ -776,56 +778,56 @@ You are free to dissect, patch, translate, or build add-ons on top of `AruinFoll
 
 ## 5. SKSE ModEvent Hooks
 - **Heat Cycle Bridge (`Aruin_SexLab.esp` / `Aruin_OStim.esp`):**
-  - Outbound: `&quot;Aruin_StartHeatScene&quot;` pushing `(PlayerRef, AruinRef)`.
-  - Return: 4-arg `&quot;Aruin_EndHeatScene&quot;` (resets active flag &amp; opens the 4-hour post-Heat aftercare window in `AruinHearthControllerScript`).
+ - Outbound: `&quot;Aruin_StartHeatScene&quot;` pushing `(PlayerRef, AruinRef)`.
+ - Return: 4-arg `&quot;Aruin_EndHeatScene&quot;` (resets active flag &amp; opens the 4-hour post-Heat aftercare window in `AruinHearthControllerScript`).
 - **OStim Clothed Dialogue Gestures (`Aruin_OStim.esp` v1.1):**
-  - Outbound from 20 dialogue choices: `&quot;Aruin_OStimGesture&quot;` carrying gesture tag string (`hug`, `kiss`, `cuddle`, `holdhands`, `comfort`, etc.) handled by `Aruin_OStimController.pex` after `Dialogue Menu` closes (`NoUndressing`, `NoAutoMode`, configurable duration via `AruinOStimGestureDuration`).
+ - Outbound from 20 dialogue choices: `&quot;Aruin_OStimGesture&quot;` carrying gesture tag string (`hug`, `kiss`, `cuddle`, `holdhands`, `comfort`, etc.) handled by `Aruin_OStimController.pex` after `Dialogue Menu` closes (`NoUndressing`, `NoAutoMode`, configurable duration via `AruinOStimGestureDuration`).
 
 ## 6. Voice &amp; Audio Pipeline Specs (v4 Transparent Mastering)
 - **Model &amp; Format:** ElevenLabs `eleven_v4_turbo`, `pcm_24000`, Voice ID `A48Y4xFQ2YpCgXhLXguK` — omit `use_speaker_boost` (3-key profile: normal `stability: 0.65`, `similarity_boost: 0.75`, `style: 0.12`; intimate `stability: 0.68`, `similarity_boost: 0.75`, `style: 0.10`)
 - **Mastering &amp; Packing:** `-2.5 dB` high-shelf @ `5.5 kHz`, `-19.5 dBFS` active RMS, `6 ms` lookahead envelope limiter @ `-1.5 dBFS` (0.001% THD) -&gt; `xwmaencode.exe -b 48000` + `LipGenerator.exe` (16 kHz mono WAV, ASCII `LipGen_Text`) -&gt; FUZE v1 `.fuz`.
 </pre>
-        </details>
-      </article>
+ </details>
+ </article>
 
-      <!-- PANEL 3: COUSIN BANTER PATCH -->
-      <article class="mr-panel" id="res-banter" data-mod="banter">
-        <div class="mr-panel-head">
-          <div>
-            <div class="eyebrow">Cross-Follower Patch · v1.2 · HEDR 1.71 ESL · 2,622 Lines</div>
-            <h3>AruinElowenBanter.esp Reference</h3>
-            <p class="mr-panel-sub">Compacted ESL layout (2,694 / 4,095 records), optional German ESL (<code>AruinElowenBanter_DE.esp</code> — 2,629 strings), globals, all Reunion/Location/Idle/Oswin/Family scenes, and the 8-Second Cross-Mod Speech Coordinator.</p>
-          </div>
-          <div class="mr-panel-actions">
-            <button type="button" class="mr-action-btn" data-copy-target="copyBanterMd">Copy Full Reference</button>
-            <a class="mr-action-btn" href="docs/AruinElowenBanter_Modder_Reference.md" download>Download .md</a>
-          </div>
-        </div>
+ <!-- PANEL 3: COUSIN BANTER PATCH -->
+ <article class="mr-panel" id="res-banter" data-mod="banter">
+ <div class="mr-panel-head">
+ <div>
+ <div class="eyebrow">Cross-Follower Patch · v1.2 · HEDR 1.71 ESL · 2,622 Lines</div>
+ <h3>AruinElowenBanter.esp Reference</h3>
+ <p class="mr-panel-sub">Compacted ESL layout (2,694 / 4,095 records), optional German ESL (<code>AruinElowenBanter_DE.esp</code> — 2,629 strings), globals, all Reunion/Location/Idle/Oswin/Family scenes, and the 8-Second Cross-Mod Speech Coordinator.</p>
+ </div>
+ <div class="mr-panel-actions">
+ <button type="button" class="mr-action-btn" data-copy-target="copyBanterMd">Copy Full Reference</button>
+ <a class="mr-action-btn" href="docs/AruinElowenBanter_Modder_Reference.md" download>Download .md</a>
+ </div>
+ </div>
 
-        <div class="mr-facts-grid">
-          <div class="mr-fact"><span class="mr-fact-lbl">Format &amp; Capacity</span><span class="mr-fact-val">HEDR 1.71 ESL · 2,694 / 4,095 records</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">.fuz Mask &amp; Count</span><span class="mr-fact-val">$00000FFF · 2,622 lines (1,323 A / 1,299 E)</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">German DE ESL</span><span class="mr-fact-val">AruinElowenBanter_DE.esp (HEDR 1.71 · 2,629 str)</span></div>
-          <div class="mr-fact"><span class="mr-fact-lbl">Speech Coordinator</span><span class="mr-fact-val">AEBanter_SpeechCoordQuest · 8s Cousin / 4s Player</span></div>
-        </div>
+ <div class="mr-facts-grid">
+ <div class="mr-fact"><span class="mr-fact-lbl">Format &amp; Capacity</span><span class="mr-fact-val">HEDR 1.71 ESL · 2,694 / 4,095 records</span></div>
+ <div class="mr-fact"><span class="mr-fact-lbl">.fuz Mask &amp; Count</span><span class="mr-fact-val">$00000FFF · 2,622 lines (1,323 A / 1,299 E)</span></div>
+ <div class="mr-fact"><span class="mr-fact-lbl">German DE ESL</span><span class="mr-fact-val">AruinElowenBanter_DE.esp (HEDR 1.71 · 2,629 str)</span></div>
+ <div class="mr-fact"><span class="mr-fact-lbl">Speech Coordinator</span><span class="mr-fact-val">AEBanter_SpeechCoordQuest · 8s Cousin / 4s Player</span></div>
+ </div>
 
-        <h4 class="mr-subhead">Quests, Scripts &amp; Systems</h4>
-        <div class="mr-table-wrap">
-          <table class="mr-table">
-            <thead><tr><th>Quest / System</th><th>Key Scripts</th><th>Lines</th><th>Behavior / Conditions</th></tr></thead>
-            <tbody>
-              <tr><td><code>AEBanter_SpeechCoordQuest</code> (Pri 60)</td><td><code>AEBanter_SpeechCoordScript</code>, <code>AEBanter_SpeechMonitorEffect</code></td><td>0</td><td>v1.2 8-Second Speech Coordinator: hidden Constant-Effect Ability (<code>Subject.IsTalking == 1</code>) on Aruin, Elowen &amp; Player driving <code>AruinVoiceQuiet</code> / <code>ElowenVoiceQuiet</code> + 6 synchronous C++ <code>IsTalking == 0</code> QDC overrides (0 ESL slots).</td></tr>
-              <tr><td><code>AruinElowenBanterQuest</code> (Pri 58)</td><td><code>AEBanter_LocationTriggerScript</code></td><td>2,579</td><td>1,061 unique location exchanges (2,299 lines, Say Once) + 120 non-repeating road/tavern/dungeon idle chats (280 lines). Gated on <code>AEBanter_ReunionState == 3</code>.</td></tr>
-              <tr><td><code>AEBanter_ReunionQuest</code> (Pri 65)</td><td><code>AEBanter_ReunionTriggerScript</code></td><td>28</td><td>3-path voiced reunion discovery (Elowen city lead, Aruin College lead, or mid-save road fallback) with romance-aware variants.</td></tr>
-              <tr><td><code>AEBanter_OswinQuest</code> (Pri 58)</td><td><code>AEBanter_OswinControllerScript</code></td><td>3</td><td>v1.2 once-only Oswin caravan-steed teasing crossover calibrated via Rule 10 <code>@WAV</code> timings.</td></tr>
-              <tr><td><code>AEBanter_FamilyQuest</code> (Pri 58)</td><td><code>AEBanter_FamilyControllerScript</code></td><td>12</td><td>v1.2 4-branch marriage-aware Adopted Kids &amp; Hearthfire Home crossover banter (Aruin-only, Elowen-only, dual-married, platonic).</td></tr>
-            </tbody>
-          </table>
-        </div>
+ <h4 class="mr-subhead">Quests, Scripts &amp; Systems</h4>
+ <div class="mr-table-wrap">
+ <table class="mr-table">
+ <thead><tr><th>Quest / System</th><th>Key Scripts</th><th>Lines</th><th>Behavior / Conditions</th></tr></thead>
+ <tbody>
+ <tr><td><code>AEBanter_SpeechCoordQuest</code> (Pri 60)</td><td><code>AEBanter_SpeechCoordScript</code>, <code>AEBanter_SpeechMonitorEffect</code></td><td>0</td><td>v1.2 8-Second Speech Coordinator: hidden Constant-Effect Ability (<code>Subject.IsTalking == 1</code>) on Aruin, Elowen &amp; Player driving <code>AruinVoiceQuiet</code> / <code>ElowenVoiceQuiet</code> + 6 synchronous C++ <code>IsTalking == 0</code> QDC overrides (0 ESL slots).</td></tr>
+ <tr><td><code>AruinElowenBanterQuest</code> (Pri 58)</td><td><code>AEBanter_LocationTriggerScript</code></td><td>2,579</td><td>1,061 unique location exchanges (2,299 lines, Say Once) + 120 non-repeating road/tavern/dungeon idle chats (280 lines). Gated on <code>AEBanter_ReunionState == 3</code>.</td></tr>
+ <tr><td><code>AEBanter_ReunionQuest</code> (Pri 65)</td><td><code>AEBanter_ReunionTriggerScript</code></td><td>28</td><td>3-path voiced reunion discovery (Elowen city lead, Aruin College lead, or mid-save road fallback) with romance-aware variants.</td></tr>
+ <tr><td><code>AEBanter_OswinQuest</code> (Pri 58)</td><td><code>AEBanter_OswinControllerScript</code></td><td>3</td><td>v1.2 once-only Oswin caravan-steed teasing crossover calibrated via Rule 10 <code>@WAV</code> timings.</td></tr>
+ <tr><td><code>AEBanter_FamilyQuest</code> (Pri 58)</td><td><code>AEBanter_FamilyControllerScript</code></td><td>12</td><td>v1.2 4-branch marriage-aware Adopted Kids &amp; Hearthfire Home crossover banter (Aruin-only, Elowen-only, dual-married, platonic).</td></tr>
+ </tbody>
+ </table>
+ </div>
 
-        <details class="mr-copy-details">
-          <summary>View / Copy Plain-Text Markdown Reference (AruinElowenBanter.esp v1.2)</summary>
-          <pre class="mr-pre" id="copyBanterMd"># Elowen &amp; Aruin: Cousin Banter (`AruinElowenBanter.esp`) — Modder Reference (v1.2)
+ <details class="mr-copy-details">
+ <summary>View / Copy Plain-Text Markdown Reference (AruinElowenBanter.esp v1.2)</summary>
+ <pre class="mr-pre" id="copyBanterMd"># Elowen &amp; Aruin: Cousin Banter (`AruinElowenBanter.esp`) — Modder Reference (v1.2)
 
 Open Source: *&quot;Take what you need, build something greater.&quot;*
 You are free to dissect, expand, translate, or add new location/mod banter scenes on top of `AruinElowenBanter.esp`.
@@ -837,10 +839,10 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 - **Masters:** `Skyrim.esm`, `Update.esm`, `Dawnguard.esm`, `HearthFires.esm`, `Dragonborn.esm`, `ElowenFollower.esp` (v1.6.2+ / v1.7), `AruinFollower.esp` (v1.3+).
 - **`.fuz` FormID Mask:** `$00000FFF` (ESL 12-bit mask).
 - **Voice Folders (2,622 `.fuz` files total):**
-  - `Sound\Voice\AruinElowenBanter.esp\AruinVoiceType\` (**1,323** files)
-  - `Sound\Voice\AruinElowenBanter.esp\ElowenVoiceType\` (**1,299** files)
+ - `Sound\Voice\AruinElowenBanter.esp\AruinVoiceType\` (**1,323** files)
+ - `Sound\Voice\AruinElowenBanter.esp\ElowenVoiceType\` (**1,299** files)
 - **Optional German Localization ESL:**
-  - `AruinElowenBanter_DE.esp` (HEDR 1.71 ESL, 0 plugin slots, **2,629** audited strings, 0 `NPC_`/`SCEN` overrides, 0 SSEEdit errors; requires BEES on Skyrim 1.5.97; English `.fuz` voices stay untouched)
+ - `AruinElowenBanter_DE.esp` (HEDR 1.71 ESL, 0 plugin slots, **2,629** audited strings, 0 `NPC_`/`SCEN` overrides, 0 SSEEdit errors; requires BEES on Skyrim 1.5.97; English `.fuz` voices stay untouched)
 
 ## 2. Quests &amp; Papyrus Scripts
 | Quest EditorID | Priority | Key Scripts | Purpose |
@@ -873,41 +875,41 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 4. **Pure-String ESL Local FormIDs:** On `0xFE` light plugins, extract the 3-hex-digit local offset (`00000xxx`) via string slicing in JvInterpreter to avoid 32-bit signed integer overflow.
 5. **Always Regenerate `.seq`:** After adding or editing Start Game Enabled quests or dialogue topics, run SSEEdit **Other -&gt; Create SEQ File** and include `Seq\AruinElowenBanter.seq`.
 </pre>
-        </details>
-      </article>
+ </details>
+ </article>
 
-      <!-- PANEL 4: SHARED AUDIO, FUZ & XEDIT RULES -->
-      <article class="mr-panel" id="res-shared" data-mod="shared">
-        <div class="mr-panel-head">
-          <div>
-            <div class="eyebrow">Pipeline &amp; Engine Standards</div>
-            <h3>Shared Audio, .fuz &amp; xEdit Rules</h3>
-            <p class="mr-panel-sub">Quick technical gotchas if you're generating matching voice lines, adding new dialogue topics, translating plugins, or building zero-master ESL add-ons.</p>
-          </div>
-          <div class="mr-panel-actions">
-            <button type="button" class="mr-action-btn" data-copy-target="copySharedCheat">Copy Cheat Sheet</button>
-          </div>
-        </div>
+ <!-- PANEL 4: SHARED AUDIO, FUZ & XEDIT RULES -->
+ <article class="mr-panel" id="res-shared" data-mod="shared">
+ <div class="mr-panel-head">
+ <div>
+ <div class="eyebrow">Pipeline &amp; Engine Standards</div>
+ <h3>Shared Audio, .fuz &amp; xEdit Rules</h3>
+ <p class="mr-panel-sub">Quick technical gotchas if you're generating matching voice lines, adding new dialogue topics, translating plugins, or building zero-master ESL add-ons.</p>
+ </div>
+ <div class="mr-panel-actions">
+ <button type="button" class="mr-action-btn" data-copy-target="copySharedCheat">Copy Cheat Sheet</button>
+ </div>
+ </div>
 
-        <div class="mr-table-wrap">
-          <table class="mr-table">
-            <thead><tr><th>Topic</th><th>Rule / Best Practice</th></tr></thead>
-            <tbody>
-              <tr><td><strong>.fuz Naming &amp; Truncation</strong></td><td>Only truncate when <code>len(QuestID) + len(TopicID) &gt; 25</code> (<code>Quest[:10]_Topic[:15]_FORMID_N.fuz</code>). Keep the full prefix when <code>&lt;= 25</code>. Use <code>$00000FFF</code> FormID mask for ESL plugins and <code>$00FFFFFF</code> for standard ESPs.</td></tr>
-              <tr><td><strong>Audio &amp; Lip-Sync Spec (v4)</strong></td><td>ElevenLabs <code>eleven_v4_turbo</code> @ <code>pcm_24000</code> (omit <code>use_speaker_boost</code>) &rarr; master to <code>-19.5 dBFS</code> active RMS / <code>6 ms</code> lookahead limiter @ <code>-1.5 dBFS</code> / <code>-2.5 dB</code> high-shelf @ <code>5.5 kHz</code> &rarr; <code>xwmaencode.exe -b 48000</code>. Resample to 16-bit 16 kHz mono WAV (ASCII text, <code>[tags]</code> stripped) for <code>LipGenerator.exe</code>, then pack FUZE v1.</td></tr>
-              <tr><td><strong>Cloned Quest Alias Rebind</strong></td><td>Cloning a <code>QUST</code> in SSEEdit copies <code>VMAD\Aliases[0]\Object Union\Object v2\FormID</code> from the template quest. Always rebind it to the new quest so <code>PlayerAlias</code> hooks (<code>OnSleepStop</code>, <code>OnLocationChange</code>, <code>OnMenuClose</code>) actually attach!</td></tr>
-              <tr><td><strong>Speech Coordination &amp; Timing</strong></td><td><code>Actor.IsTalking()</code> is a dialogue/spell <code>CTDA</code> condition, not a vanilla Papyrus method. Calibrate scripted multi-speaker <code>Utility.Wait()</code> pauses directly from real mastered WAV durations (<code>wav_sec + 0.55s</code>), and use a hidden Constant-Effect Ability (<code>Subject.IsTalking == 1</code>) + standalone quiet-gate globals for zero-master cross-mod speech coordination.</td></tr>
-              <tr><td><strong>Skyrim SE PNAM Heads</strong></td><td>Always write an explicit <code>PNAM = 00000000</code> subrecord on the logical head INFO of every multi-INFO topic, and set <code>Random End = 1</code> on the last INFO of each conditioned priority tier so higher tiers never bleed downward.</td></tr>
-              <tr><td><strong>Zero-Master OStim &amp; MCM Bridges</strong></td><td>Compile OStim Standalone 7.x bridges against the official <code>OThread.psc</code> header and never ship <code>OThread.psc</code>/<code>.pex</code>. For MCM Helper v2, use <code>slider</code>/<code>toggle</code> for <code>GlobalValue</code>, <code>menu</code> with <code>PropertyValueInt</code> for dropdowns, and <code>function</code> (not <code>functionName</code>) on <code>CallFunction</code> actions.</td></tr>
-              <tr><td><strong>UTF-8 Localization ESLs</strong></td><td>Launch SSEEdit with <code>-cp:utf-8</code> when building translation patches (<code>ElowenFollower_DE.esp</code>, <code>AruinFollower_DE.esp</code> [HEDR 1.70], and <code>AruinElowenBanter_DE.esp</code> [HEDR 1.71 using pure-string <code>GetCleanLocalHex</code>]), and avoid <code>NPC_</code>/<code>SCEN</code> overrides.</td></tr>
-              <tr><td><strong>TalkingActivator CTD Safety</strong></td><td>Always place <code>GetIsID</code> in slot 0 of <code>Quest Dialogue Conditions</code> on Start Game Enabled dialogue quests and strip any blank <code>GetWantBlocking</code> condition slots so activating TalkingActivators never dereferences a null Actor.</td></tr>
-            </tbody>
-          </table>
-        </div>
+ <div class="mr-table-wrap">
+ <table class="mr-table">
+ <thead><tr><th>Topic</th><th>Rule / Best Practice</th></tr></thead>
+ <tbody>
+ <tr><td><strong>.fuz Naming &amp; Truncation</strong></td><td>Only truncate when <code>len(QuestID) + len(TopicID) &gt; 25</code> (<code>Quest[:10]_Topic[:15]_FORMID_N.fuz</code>). Keep the full prefix when <code>&lt;= 25</code>. Use <code>$00000FFF</code> FormID mask for ESL plugins and <code>$00FFFFFF</code> for standard ESPs.</td></tr>
+ <tr><td><strong>Audio &amp; Lip-Sync Spec (v4)</strong></td><td>ElevenLabs <code>eleven_v4_turbo</code> @ <code>pcm_24000</code> (omit <code>use_speaker_boost</code>) &rarr; master to <code>-19.5 dBFS</code> active RMS / <code>6 ms</code> lookahead limiter @ <code>-1.5 dBFS</code> / <code>-2.5 dB</code> high-shelf @ <code>5.5 kHz</code> &rarr; <code>xwmaencode.exe -b 48000</code>. Resample to 16-bit 16 kHz mono WAV (ASCII text, <code>[tags]</code> stripped) for <code>LipGenerator.exe</code>, then pack FUZE v1.</td></tr>
+ <tr><td><strong>Cloned Quest Alias Rebind</strong></td><td>Cloning a <code>QUST</code> in SSEEdit copies <code>VMAD\Aliases[0]\Object Union\Object v2\FormID</code> from the template quest. Always rebind it to the new quest so <code>PlayerAlias</code> hooks (<code>OnSleepStop</code>, <code>OnLocationChange</code>, <code>OnMenuClose</code>) actually attach!</td></tr>
+ <tr><td><strong>Speech Coordination &amp; Timing</strong></td><td><code>Actor.IsTalking()</code> is a dialogue/spell <code>CTDA</code> condition, not a vanilla Papyrus method. Calibrate scripted multi-speaker <code>Utility.Wait()</code> pauses directly from real mastered WAV durations (<code>wav_sec + 0.55s</code>), and use a hidden Constant-Effect Ability (<code>Subject.IsTalking == 1</code>) + standalone quiet-gate globals for zero-master cross-mod speech coordination.</td></tr>
+ <tr><td><strong>Skyrim SE PNAM Heads</strong></td><td>Always write an explicit <code>PNAM = 00000000</code> subrecord on the logical head INFO of every multi-INFO topic, and set <code>Random End = 1</code> on the last INFO of each conditioned priority tier so higher tiers never bleed downward.</td></tr>
+ <tr><td><strong>Zero-Master OStim &amp; MCM Bridges</strong></td><td>Compile OStim Standalone 7.x bridges against the official <code>OThread.psc</code> header and never ship <code>OThread.psc</code>/<code>.pex</code>. For MCM Helper v2, use <code>slider</code>/<code>toggle</code> for <code>GlobalValue</code>, <code>menu</code> with <code>PropertyValueInt</code> for dropdowns, and <code>function</code> (not <code>functionName</code>) on <code>CallFunction</code> actions.</td></tr>
+ <tr><td><strong>UTF-8 Localization ESLs</strong></td><td>Launch SSEEdit with <code>-cp:utf-8</code> when building translation patches (<code>ElowenFollower_DE.esp</code>, <code>AruinFollower_DE.esp</code> [HEDR 1.70], and <code>AruinElowenBanter_DE.esp</code> [HEDR 1.71 using pure-string <code>GetCleanLocalHex</code>]), and avoid <code>NPC_</code>/<code>SCEN</code> overrides.</td></tr>
+ <tr><td><strong>TalkingActivator CTD Safety</strong></td><td>Always place <code>GetIsID</code> in slot 0 of <code>Quest Dialogue Conditions</code> on Start Game Enabled dialogue quests and strip any blank <code>GetWantBlocking</code> condition slots so activating TalkingActivators never dereferences a null Actor.</td></tr>
+ </tbody>
+ </table>
+ </div>
 
-        <details class="mr-copy-details">
-          <summary>View / Copy Shared Technical Cheat Sheet</summary>
-          <pre class="mr-pre" id="copySharedCheat"># Hafest-Works Shared Skyrim SE Modding Cheat Sheet
+ <details class="mr-copy-details">
+ <summary>View / Copy Shared Technical Cheat Sheet</summary>
+ <pre class="mr-pre" id="copySharedCheat"># Hafest-Works Shared Skyrim SE Modding Cheat Sheet
 - FUZ naming: truncate ONLY if len(QuestID) + len(TopicID) &gt; 25 -&gt; Quest[:10]_Topic[:15]_FORMID_N.fuz
 - FUZ FormID mask: $00000FFF (ESL: AruinElowenBanter.esp) | $00FFFFFF (ESP: ElowenFollower.esp, AruinFollower.esp)
 - Audio mastering (v4): pcm_24000 (omit use_speaker_boost) -&gt; -2.5 dB shelf @ 5.5 kHz, -19.5 dBFS active RMS, 6 ms lookahead limiter @ -1.5 dBFS -&gt; xwmaencode -b 48000
@@ -920,18 +922,18 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 - Zero-master MCM Helper v2: QUST binding MCM_ConfigBase + SKI_PlayerLoadGameAlias; use &quot;toggle&quot;/&quot;slider&quot; for GlobalValue, &quot;menu&quot; with PropertyValueInt for dropdowns, and &quot;function&quot; on CallFunction
 - UTF-8 Localization ESLs: launch SSEEdit with -cp:utf-8, HEDR 1.70 ESL (Elowen/Aruin) or HEDR 1.71 ESL (Banter + pure-string GetCleanLocalHex), 0 NPC_/SCEN overrides
 - TalkingActivator CTD guard: GetIsID in Quest Dialogue Conditions slot 0; strip all stray GetWantBlocking slots</pre>
-        </details>
-      </article>
-    </section>
+ </details>
+ </article>
+ </section>
 
-    <footer>
-      <a class="top-btn" href="#top">↑ Back to Top</a>
-      <div>Hafest-Works · Open Source Community Project, Translations &amp; Modder Resources</div>
-    </footer>
-  </div>
+ <footer>
+ <a class="top-btn" href="#top">↑ Back to Top</a>
+ <div>Hafest-Works · Open Source Community Project, Translations &amp; Modder Resources</div>
+ </footer>
+ </div>
 
-  <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
+ <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
 
-  <script src="js/resources.js"></script>
+ <script src="js/resources.js"></script>
 </body>
 </html>
