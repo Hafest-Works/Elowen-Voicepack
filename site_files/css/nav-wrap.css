@@ -1,0 +1,22 @@
+/* Clean 8-tab navigation layout (layers over css/styles.css without modifying it) */
+.site-nav {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-nav .nav-link {
+  padding: 8px 13px;
+  font-size: 0.80rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 780px) {
+  .site-nav {
+    gap: 6px;
+    padding: 8px;
+  }
+  .site-nav .nav-link {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+}
