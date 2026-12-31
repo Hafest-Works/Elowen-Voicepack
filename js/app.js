@@ -206,6 +206,22 @@ function updateResetTimer() {
 updateResetTimer();
 setInterval(updateResetTimer, 1000);
 
+
+// ============================================================
+// COMMUNITY CONTRIBUTOR ADDITIONS (ANOMIMICE)
+// ============================================================
+const ANOMIMICE_FULFILLED_REQUESTS = [
+  { n: "Become a Bard", pack: "Nexus Mods 1", d: "2026-12-30", u: "https://www.nexusmods.com/skyrimspecialedition/mods/2303", contributor: "AnomiMIce" },
+  { n: "Helgen Reborn", pack: "Nexus Mods 1", d: "2026-12-30", u: "https://www.nexusmods.com/skyrimspecialedition/mods/5673", contributor: "AnomiMIce" },
+  { n: "Prison Overhaul Patched (AE)", pack: "SL Mods 1", d: "2026-12-30", u: "https://www.loverslab.com/files/file/28554-prison-overhaul-patched-ae/", contributor: "AnomiMIce" },
+  { n: "SexLab Romance SE", pack: "SL Mods 1", d: "2026-12-30", u: "https://www.loverslab.com/files/file/9893-sexlab-romance-se/", contributor: "AnomiMIce" },
+  { n: "Troubles of Heroine (incl. DB & DG)", pack: "SL Mods 1", d: "2026-12-30", u: "https://www.loverslab.com/files/file/10454-troubles-of-heroine/", contributor: "AnomiMIce" },
+  { n: "Bestial Essence SE", pack: "SL Mods 2", d: "2026-12-30", u: "https://www.loverslab.com/files/file/10036-bestial-essence-se/", contributor: "AnomiMIce" },
+  { n: "Adventures with Balazar (Balazar's Bitch)", pack: "SL Mods 1", d: "2026-12-30", u: "https://www.loverslab.com/files/file/29983-adventures-with-balazar-balazars-bitch-beta/", contributor: "AnomiMIce" }
+];
+
+const ANOMIMICE_COVERED = [{"n": "Hearthfire Multiple Adoptions", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/3862"}, {"n": "Helgen Reborn", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/5673"}, {"n": "Loot and Degradation", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/21744"}, {"n": "Moon and Star", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/4301"}, {"n": "Wheels of Lull", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/748"}, {"n": "Bards Reborn", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/47994"}, {"n": "Become a Bard", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/2303"}, {"n": "The Adventurer's Guild", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/46591"}, {"n": "Tools of Kagrenac", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/14168"}, {"n": "Convenient Carriages", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/12693"}, {"n": "On a Crimson Trail", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/52647"}, {"n": "Keep it Clean", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/17846"}, {"n": "Thugs Not Assassins Extended", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/87634"}, {"n": "New Beginnings - Live Another Life Extension SSE", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/4939"}, {"n": "Blood on the Ice Redux SE", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/6126"}, {"n": "Wounds Add-Ons - Healers - Spells - Patches", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/31088"}, {"n": "Immersive Lap Sitting", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/69697"}, {"n": "Astronomer's Loft by the Key", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/38059"}, {"n": "Amulet Evangelism", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/34196"}, {"n": "Defy the Gardener", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/58079"}, {"n": "Followers Can Relax", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/4795"}, {"n": "Auto Sleep For Me Now", "pack": "Nexus Mods 1", "u": "https://www.nexusmods.com/skyrimspecialedition/mods/56850"}, {"n": "Animal Mansion Plus SE", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/13508-animal-mansion-plus-se/"}, {"n": "Balazar's Bitch", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/29983-adventures-with-balazar-balazars-bitch-beta/"}, {"n": "SexLab Demanding Trainers", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/12373-sexlab-demanding-trainers/"}, {"n": "SexLab Romance SE", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/9893-sexlab-romance-se/"}, {"n": "SLSF Fame Comments Reloaded", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/14089-slsf-fame-comments-reloaded/"}, {"n": "TDF Aggressive Prostitution", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/5827-sexlab-tdf-prostitution-and-pimping-the-former-aggressive-prostitution-2023/"}, {"n": "SexLab Pay Sex Crime", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/1816-sexlab-paysexcrime/"}, {"n": "SexLab Bounty", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/1837-sexlab-sex-bounty/"}, {"n": "Sleep for Credit SE", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/9894-sleep-for-credit-se/"}, {"n": "Troubles of Heroine (incl. DB & DG)", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/10454-troubles-of-heroine/"}, {"n": "Prison Overhaul Patched", "pack": "SL Mods 1", "u": "https://www.loverslab.com/files/file/28554-prison-overhaul-patched-ae/"}, {"n": "Bestial Essence SE", "pack": "SL Mods 2", "u": "https://www.loverslab.com/files/file/10036-bestial-essence-se/"}, {"n": "SexLab Dialogues", "pack": "SL Mods 2", "u": "https://www.loverslab.com/files/file/38860-sexlab-dialogues-se-december-2026/"}, {"n": "Sisterhood of Dibella", "pack": "SL Mods 2", "u": "https://www.loverslab.com/files/file/26037-the-sisterhood-of-dibella-se-december-2026/"}, {"n": "Cum Alchemy", "pack": "SL Mods 3", "u": "https://www.loverslab.com/files/file/20833-lese-cum-alchemy-remastered/"}, {"n": "Dibella's Love", "pack": "SL Mods 3", "u": "https://www.loverslab.com/files/file/47915-dibellas-love-vow-of-nudity-beta-leseae/"}, {"n": "Wartimes", "pack": "SL Mods 3", "u": "https://www.loverslab.com/blogs/entry/20177-wartimes-tweak/"}, {"n": "Remove Your Tats", "pack": "SL Mods 3", "u": "https://www.loverslab.com/files/file/31435-remove-your-tats-se/"}, {"n": "Reward Your Followers", "pack": "SL Mods 3", "u": "https://www.loverslab.com/files/file/1885-reward-your-followers-v9/"}, {"n": "SexLab Solutions Revisited", "pack": "SL Mods 3", "u": "https://www.loverslab.com/files/file/10742-sexlab-solutions-revisited-se/"}];
+
 // ============================================================
 // MOD REQUEST FORM & DIRECT ON-SITE VOTING SYSTEM
 // ============================================================
@@ -477,6 +493,28 @@ document.getElementById("modRequestForm").addEventListener("submit", async (e) =
     return;
   }
 
+  const extractLoversLabId = (str) => {
+    const m = String(str || "").match(/loverslab\.com\/files\/file\/(\d+)/i);
+    return m ? m[1] : null;
+  };
+  const reqLLId = extractLoversLabId(url);
+  const coveredByAnomi = ANOMIMICE_COVERED.find((m) => {
+    const mUrl = m.u ? normalizeUrlForCompare(m.u) : "";
+    const mNexusId = m.u ? extractNexusModId(m.u) : null;
+    const mLLId = m.u ? extractLoversLabId(m.u) : null;
+    if (reqNexusId && mNexusId && reqNexusId === mNexusId) return true;
+    if (reqLLId && mLLId && reqLLId === mLLId) return true;
+    if (reqNormUrl && mUrl && reqNormUrl === mUrl) return true;
+    const mNormName = normalizeText(m.n);
+    if (reqNormName && mNormName && reqNormName === mNormName) return true;
+    return false;
+  });
+  if (coveredByAnomi) {
+    feedback.className = "form-feedback error";
+    feedback.textContent = `Already covered by AnomiMIce! "${coveredByAnomi.n}" is included in AnomiMIce's Additions (${coveredByAnomi.pack}) — check Contributors -> AnomiMIce.`;
+    return;
+  }
+
   const normalizedUrl = url.replace(/\/+$/, "").toLowerCase();
   const duplicate = modRequests.find(
     r => r.name.toLowerCase() === name.toLowerCase() || r.url.replace(/\/+$/, "").toLowerCase() === normalizedUrl
@@ -516,15 +554,22 @@ function renderChangelog(recentMods) {
   const badge = document.getElementById("changelogBadge");
   if (!listEl) return;
 
-  if (!Array.isArray(recentMods) || recentMods.length === 0) {
+  const mainList = Array.isArray(recentMods) ? recentMods : [];
+  const contribList = ANOMIMICE_FULFILLED_REQUESTS;
+
+  if (mainList.length === 0 && contribList.length === 0) {
     if (badge) badge.textContent = "Live Sync";
     listEl.innerHTML = `<div class="empty-state" style="padding:24px 12px;"><h3>No recent additions yet</h3><p>Newly dated mods in the spreadsheet will appear here automatically.</p></div>`;
     return;
   }
 
-  if (badge) badge.textContent = `Last ${recentMods.length} Added`;
+  if (badge) {
+    badge.textContent = mainList.length > 0
+      ? `Last ${mainList.length} + ${contribList.length} Contributor`
+      : `${contribList.length} Contributor`;
+  }
 
-  listEl.innerHTML = recentMods.map(m => {
+  const mainHtml = mainList.map(m => {
     const title = escapeHtmlSafe(m.n || m.p);
     const plugin = escapeHtmlSafe(m.p || "");
     const date = escapeHtmlSafe(m.d || "");
@@ -547,6 +592,44 @@ function renderChangelog(recentMods) {
       </div>
     `;
   }).join("");
+
+  const contribHeader = `
+    <div class="changelog-subhead">
+      <span>Community Contributor · Fulfilled Requests by AnomiMIce (${contribList.length})</span>
+      <a class="mod-link is-contributor-link" href="anomimice.html" style="padding:4px 10px; font-size:0.72rem;">All 39 Net-New in AnomiMIce's Pack →</a>
+    </div>
+  `;
+
+  const contribHtml = contribList.map(m => {
+    const title = escapeHtmlSafe(m.n);
+    const date = escapeHtmlSafe(m.d);
+    const pack = escapeHtmlSafe(m.pack);
+    const contrib = escapeHtmlSafe(m.contributor);
+    const modPageLink = m.u
+      ? `<a class="mod-link" href="${escapeHtmlSafe(m.u)}" target="_blank" rel="noopener noreferrer">${getLinkLabel(m.u)}</a>`
+      : "";
+
+    return `
+      <div class="changelog-card is-contributor">
+        <div class="changelog-left">
+          <span class="changelog-date">${date}</span>
+          <div class="changelog-info">
+            <div class="changelog-title">${title}</div>
+            <div class="changelog-meta-row">
+              <span class="contributor-pill">By ${contrib}</span>
+              <span class="contributor-pack-pill">${pack}</span>
+            </div>
+          </div>
+        </div>
+        <div class="req-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="mod-link is-contributor-link" href="anomimice.html">Get Pack →</a>
+          ${modPageLink}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  listEl.innerHTML = mainHtml + contribHeader + contribHtml;
 }
 
 async function loadLiveMods() {
@@ -698,7 +781,8 @@ window.downloadStoredPluginsFile = function(idOrIndex = 0) {
   return true;
 };
 
-document.getElementById("pluginUploadForm").addEventListener("submit", async (e) => {
+const pluginUploadFormEl = document.getElementById("pluginUploadForm");
+if (pluginUploadFormEl) pluginUploadFormEl.addEventListener("submit", async (e) => {
   e.preventDefault();
   const nameInput = document.getElementById("uploaderName");
   const fileInput = document.getElementById("pluginsFileInput");

@@ -93,6 +93,105 @@
  grid-template-columns: 1fr;
  }
  }
+ .changelog-header-actions {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ flex-wrap: wrap;
+ }
+ .history-cta-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 7px 14px;
+ border-radius: 999px;
+ font-family: 'Cinzel', serif;
+ font-size: 0.74rem;
+ font-weight: 700;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ text-decoration: none;
+ color: #fff6dc;
+ background: linear-gradient(180deg, rgba(244, 214, 140, 0.24), rgba(201, 162, 82, 0.12));
+ border: 1px solid rgba(244, 214, 140, 0.58);
+ transition: transform 0.15s ease, box-shadow 0.18s ease, background 0.18s ease;
+ white-space: nowrap;
+ }
+ .history-cta-btn:hover {
+ transform: translateY(-1px);
+ background: linear-gradient(180deg, rgba(244, 214, 140, 0.34), rgba(201, 162, 82, 0.18));
+ box-shadow: 0 0 18px rgba(244, 214, 140, 0.26);
+ }
+ .changelog-subhead {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 8px;
+ margin: 14px 0 4px;
+ padding: 8px 12px;
+ border-radius: 10px;
+ font-family: 'JetBrains Mono', ui-monospace, monospace;
+ font-size: 0.73rem;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ color: #67f0d6;
+ background: rgba(61, 230, 198, 0.09);
+ border: 1px solid rgba(61, 230, 198, 0.30);
+ }
+ .changelog-card.is-contributor {
+ background: linear-gradient(90deg, rgba(61, 230, 198, 0.09), rgba(14, 24, 42, 0.84));
+ border-color: rgba(61, 230, 198, 0.38);
+ border-left: 3px solid #3de6c6;
+ }
+ .changelog-card.is-contributor:hover {
+ border-color: rgba(61, 230, 198, 0.72);
+ background: linear-gradient(90deg, rgba(61, 230, 198, 0.14), rgba(18, 32, 54, 0.90));
+ }
+ .changelog-card.is-contributor .changelog-date {
+ color: #7ef7e0;
+ background: rgba(61, 230, 198, 0.14);
+ border-color: rgba(61, 230, 198, 0.42);
+ }
+ .changelog-meta-row {
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 6px;
+ }
+ .contributor-pill {
+ display: inline-flex;
+ align-items: center;
+ padding: 2px 8px;
+ border-radius: 999px;
+ font-family: 'JetBrains Mono', ui-monospace, monospace;
+ font-size: 0.70rem;
+ font-weight: 600;
+ letter-spacing: 0.04em;
+ color: #052620;
+ background: #3de6c6;
+ }
+ .contributor-pack-pill {
+ display: inline-flex;
+ align-items: center;
+ padding: 2px 8px;
+ border-radius: 999px;
+ font-family: 'JetBrains Mono', ui-monospace, monospace;
+ font-size: 0.70rem;
+ color: #9ff7e7;
+ background: rgba(61, 230, 198, 0.12);
+ border: 1px solid rgba(61, 230, 198, 0.32);
+ }
+ .mod-link.is-contributor-link {
+ color: #7ef7e0;
+ border-color: rgba(61, 230, 198, 0.45);
+ background: rgba(61, 230, 198, 0.10);
+ }
+ .mod-link.is-contributor-link:hover {
+ color: #eafffa;
+ border-color: #3de6c6;
+ background: rgba(61, 230, 198, 0.22);
+ }
 </style>
 </head>
 <body id="top">
@@ -331,9 +430,12 @@
  <div class="requests-header">
  <div>
  <h2>Recently Added Mods</h2>
- <p class="requests-sub">The last 10 mods added to Elowen's voicepack, synced live with the spreadsheet.</p>
+ <p class="requests-sub">The last 10 main-pack additions (gold, synced live) plus requested mods fulfilled by community contributors (teal).</p>
  </div>
+ <div class="changelog-header-actions">
+ <a class="history-cta-btn" href="history.html">View Full Added History →</a>
  <span class="sync-badge" id="changelogBadge">Live Sync</span>
+ </div>
  </div>
 
  <div class="changelog-list" id="changelogList">
