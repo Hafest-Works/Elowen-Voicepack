@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everythin97 — PPA Elowen Voice Packs (Community Contributor)</title>
+  <meta name="description" content="Community contributor spotlight on Everythin97 — official FOMOD-installed PPA (Procedural Penis Animations) Elowen voice packs for SexLab &amp; OStim, covering both the player voicepack and Elowen Custom-Voiced Lilmothiit Follower." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/nav-wrap.css" />
+  <link rel="stylesheet" href="css/follower.css" />
+  <style>
+    .ev-packs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .ev-pack-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 106, 0.34);
+      background: linear-gradient(180deg, rgba(18, 25, 44, 0.86), rgba(11, 16, 30, 0.92));
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ev-pack-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(244, 214, 140, 0.72);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+    .ev-pack-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .ev-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #f4d68c;
+      background: rgba(201, 162, 82, 0.14);
+      border: 1px solid rgba(201, 162, 82, 0.40);
+    }
+    .ev-badge-teal {
+      color: #8bf5e2;
+      background: rgba(61, 230, 198, 0.12);
+      border-color: rgba(61, 230, 198, 0.38);
+    }
+    .ev-pack-card h3 {
+      margin: 4px 0 6px;
+      font-family: 'Cinzel', serif;
+      font-size: 1.12rem;
+      color: #fff3d6;
+    }
+    .ev-pack-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #c7d2e4;
+      line-height: 1.55;
+    }
+    .ev-pack-reqs {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(212, 175, 106, 0.18);
+      font-size: 0.82rem;
+      color: #9eb0cc;
+    }
+    .ev-pack-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .ev-notice-box {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 106, 0.30);
+      background: rgba(212, 175, 106, 0.07);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #dce4f2;
+    }
+    .ev-notice-box strong {
+      color: var(--gold-bright);
+    }
+    @media (max-width: 780px) {
+      .ev-packs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <div class="container">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="voicepack.html">Voicepack</a>
+      <a class="nav-link" href="follower.html">Elowen</a>
+      <a class="nav-link" href="aruin.html">Aruin</a>
+      <a class="nav-link" href="banter.html">Cousin Banter</a>
+      <a class="nav-link" href="updates.html">Updates</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link nav-dropdown-toggle active" aria-haspopup="true">Contributors <span class="nav-caret" aria-hidden="true">▾</span></button>
+        <div class="nav-dropdown-menu" role="menu" aria-label="Contributors">
+          <a class="nav-dropdown-item" href="anomimice.html" role="menuitem">
+            <span class="nav-dd-title">AnomiMIce</span>
+            <span class="nav-dd-sub">DBReV Voicepack Additions</span>
+          </a>
+          <a class="nav-dropdown-item active" href="everythin97.html" role="menuitem">
+            <span class="nav-dd-title">Everythin97</span>
+            <span class="nav-dd-sub">PPA Elowen Voice Packs</span>
+          </a>
+          <a class="nav-dropdown-item" href="community.html#translations" role="menuitem">
+            <span class="nav-dd-title">Community Translations</span>
+            <span class="nav-dd-sub">RU · CHS · DE &amp; Submit Yours</span>
+          </a>
+          <div class="nav-dropdown-divider" aria-hidden="true"></div>
+          <a class="nav-dropdown-item nav-dropdown-cta" href="community.html" role="menuitem">
+            <span class="nav-dd-title">Want to contribute? →</span>
+            <span class="nav-dd-sub">Open-source toolkit &amp; guidelines</span>
+          </a>
+        </div>
+      </div>
+      <a class="nav-link" href="community.html">Community Project</a>
+    </nav>
+
+    <div class="top-bar" aria-label="Community Contributor Spotlight">
+      <div class="credit-tracker">
+        <div class="credit-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+        </div>
+        <div class="credit-info">
+          <div class="credit-header">
+            <span class="credit-title">Community Contributor · Everythin97</span>
+            <span class="credit-numbers">2 Nexus Releases · FOMOD · PPA</span>
+          </div>
+          <div class="credit-meta-row">
+            <div class="credit-meta">Official PPA Elowen voice packs for SexLab &amp; OStim (Player &amp; Elowen Follower)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="donate-actions">
+        <a class="donate-btn" href="https://www.nexusmods.com/users/97177813" target="_blank" rel="noopener noreferrer">
+          Everythin97 on Nexus ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- HERO CARD -->
+    <section class="ef-card ef-page-hero" aria-label="Everythin97 Contributor Spotlight Hero">
+      <div class="ef-banner">
+        <img src="images/art/hero-banner.jpg" alt="Elowen standing beneath the auroras of Sovngarde" />
+        <span class="ef-badge">Community Contributor · Nexus Mods</span>
+      </div>
+
+      <div class="ef-body">
+        <div class="ef-header-row">
+          <div>
+            <div class="eyebrow ef-eyebrow">Community Collaboration · PPA Voices (18+ · SexLab / OStim)</div>
+            <h1>Everythin97's PPA Voice Packs</h1>
+            <p class="ef-subtitle">
+              Huge shoutout to <strong>Everythin97</strong>—known across Nexus for their popular PPA voice packs—who teamed up with Hafest to adopt and maintain the official <strong>PPA (Procedural Penis Animations)</strong> voice packs using Elowen's voice! Both releases are packaged with clean <strong>FOMOD installers</strong> so you can plug Elowen's voice right into PPA for SexLab or OStim without digging through TOML files by hand.
+            </p>
+          </div>
+          <div class="ef-actions">
+            <a
+              class="ef-download-btn"
+              href="https://www.nexusmods.com/skyrimspecialedition/mods/203186"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Player PPA Pack ↗</span>
+              <span class="ef-meta">Nexus Mods #203186 · FOMOD</span>
+            </a>
+            <a
+              class="ef-secondary-btn"
+              href="https://www.nexusmods.com/skyrimspecialedition/mods/204709"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follower PPA Pack (#204709) ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="ef-stats-row">
+          <div class="ef-stat">
+            <span class="ef-stat-val">2 Packs</span>
+            <span class="ef-stat-lbl">Player &amp; Follower</span>
+          </div>
+          <div class="ef-stat ef-stat-highlight">
+            <span class="ef-stat-val">SexLab &amp; OStim</span>
+            <span class="ef-stat-lbl">Via PPA Voices</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">FOMOD</span>
+            <span class="ef-stat-lbl">Plug-and-Play Setup</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">Same Voice</span>
+            <span class="ef-stat-lbl">Official Elowen Audio</span>
+          </div>
+          <div class="ef-stat">
+            <span class="ef-stat-val">Nexus Mods</span>
+            <span class="ef-stat-lbl">By Everythin97</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- TWO RELEASES -->
+    <section class="ef-panel-card" aria-label="Everythin97 PPA Voice Packs">
+      <div class="ef-section-head">
+        <div>
+          <div class="eyebrow ef-eyebrow">Official Community Collaborations · Hosted on Nexus Mods</div>
+          <h2>2 Dedicated PPA Elowen Voice Packs</h2>
+          <p class="ef-copy">
+            Whether you play <em>as</em> Elowen with the DBReV/SPVS player voicepacks or travel <em>with</em> Elowen as a custom-voiced follower, Everythin97 maintains a tailored PPA pack for each setup.
+          </p>
+        </div>
+        <span class="sync-badge">18+ · Adult Audio</span>
+      </div>
+
+      <div class="ev-packs-grid">
+        <article class="ev-pack-card">
+          <div>
+            <div class="ev-pack-top">
+              <span class="ev-badge">Player / General · 18+</span>
+              <span class="ev-badge ev-badge-teal">SexLab &amp; OStim · FOMOD</span>
+            </div>
+            <h3>PPA Voice pack Elowen</h3>
+            <p>
+              Adapts Elowen's voice to support the full range of PPA Voices features, cleanly replacing the default SexLab or OStim voice systems via PPA. Ideal if you're using Elowen's DBReV / SPVS player voicepacks and want matching PPA audio.
+            </p>
+            <div class="ev-pack-reqs">
+              <strong>Requires:</strong> Procedural Penis Animations (PPA) · Works with SexLab or OStim.
+            </div>
+          </div>
+          <div class="ev-pack-actions">
+            <a class="ef-download-btn ef-download-sm" href="https://www.nexusmods.com/skyrimspecialedition/mods/203186" target="_blank" rel="noopener noreferrer">
+              <span>Download on Nexus (#203186) ↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="ev-pack-card">
+          <div>
+            <div class="ev-pack-top">
+              <span class="ev-badge">For Elowen Follower · 18+</span>
+              <span class="ev-badge ev-badge-teal">SexLab &amp; OStim · FOMOD</span>
+            </div>
+            <h3>PPA Voice pack Elowen (for Elowen Follower)</h3>
+            <p>
+              A dedicated PPA voice pack configured specifically for <a class="ef-inline-link" href="follower.html">Elowen Custom-Voiced Lilmothiit Follower</a>, with pre-tuned TOML wiring and clean FOMOD choices so Elowen's follower scenes use matching PPA audio seamlessly.
+            </p>
+            <div class="ev-pack-reqs">
+              <strong>Requires:</strong> Procedural Penis Animations (PPA) + <a class="ef-inline-link" href="follower.html">Elowen Follower</a>.
+            </div>
+          </div>
+          <div class="ev-pack-actions">
+            <a class="ef-download-btn ef-download-sm" href="https://www.nexusmods.com/skyrimspecialedition/mods/204709" target="_blank" rel="noopener noreferrer">
+              <span>Download on Nexus (#204709) ↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="ev-notice-box">
+        <strong>Adult Content Heads-Up (18+):</strong> Both PPA packs are optional adult voice add-ons for SexLab / OStim setups using Procedural Penis Animations (PPA). You'll need to be logged into a Nexus Mods account with adult content enabled to view or download them.
+      </div>
+    </section>
+
+    <div class="nordic-divider" aria-hidden="true"><span class="nordic-diamond"></span></div>
+
+    <!-- INSTALLATION & COLLABORATION -->
+    <section class="ef-section-grid" aria-label="Installation and Collaboration Story">
+      <article class="ef-panel-card">
+        <div class="eyebrow ef-eyebrow">Quick Setup</div>
+        <h2>How to Install</h2>
+        <ol class="ef-steps">
+          <li>Make sure <strong>Procedural Penis Animations (PPA)</strong> and either <strong>SexLab</strong> or <strong>OStim Standalone</strong> are already set up in your load order.</li>
+          <li>Grab <a class="ef-inline-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/203186" target="_blank" rel="noopener noreferrer">PPA Voice pack Elowen (#203186) ↗</a> for general/player use, or <a class="ef-inline-link" href="https://www.nexusmods.com/skyrimspecialedition/mods/204709" target="_blank" rel="noopener noreferrer">PPA Voice pack Elowen for Follower (#204709) ↗</a> if you're using <a class="ef-inline-link" href="follower.html">Elowen Follower</a>.</li>
+          <li>Drag and drop into <strong>Mod Organizer 2</strong> or <strong>Vortex</strong> and pick the matching options in the FOMOD installer.</li>
+          <li>If you're using the follower pack, make sure the matching optional SexLab or OStim integration is enabled in Elowen's own FOMOD too.</li>
+        </ol>
+      </article>
+
+      <article class="ef-panel-card">
+        <div class="eyebrow ef-eyebrow">Open Source Ecosystem</div>
+        <h2>Why We Feature Original Creators</h2>
+        <p class="ef-copy">
+          This collaboration started when Hafest adapted a TOML config from Everythin97's PPA voice work early on and reached out so Everythin97 could adopt, expand, and host the official Elowen PPA packs under their own Nexus page—complete with brand-new FOMOD installers.
+        </p>
+        <p class="ef-copy" style="margin-top:0.85rem;">
+          Check out <a class="ef-inline-link" href="https://www.nexusmods.com/users/97177813" target="_blank" rel="noopener noreferrer">Everythin97's Nexus profile ↗</a> for their other PPA voice packs, or head over to the <a class="ef-inline-link" href="community.html">Community Project</a> page if you'd like to build and share your own Elowen / Aruin patch, pack, or translation!
+        </p>
+      </article>
+    </section>
+
+    <footer>
+      <img class="chibi-sprite chibi-trash" src="images/chibi/chibi-trash.png" alt="Elowen taking out the trash" title="Taking out the broken plugins!" />
+      <a class="top-btn" href="#top">↑ Back to Top</a>
+      <div>
+        Community Contributor Spotlight: <strong>Everythin97</strong> ·
+        <a class="ef-inline-link" href="https://www.nexusmods.com/users/97177813" target="_blank" rel="noopener noreferrer">Nexus Profile ↗</a> ·
+        <a class="ef-inline-link" href="voicepack.html">Voicepack</a> ·
+        <a class="ef-inline-link" href="follower.html">Elowen Follower</a> ·
+        <a class="ef-inline-link" href="community.html">Community Project</a>
+      </div>
+    </footer>
+  </div>
+
+  <img class="pinned-elowen" src="images/chibi/elowen-bottom.webp" alt="Elowen" />
+</body>
+</html>
