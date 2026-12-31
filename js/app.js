@@ -162,19 +162,75 @@ const FALLBACK_CREDITS = {
 
 document.getElementById('paypalDonateBtn').href = PAYPAL_DONATE_URL;
 
+function formatCompactCredits(n) {
+  if (n >= 1000000) return (n / 1000000).toFixed(2).replace(/\.00$/, '') + 'M';
+  if (n >= 1000) return Math.round(n / 1000) + 'k';
+  return String(n);
+}
+
 function updateCreditUI(data) {
   const remaining = Math.max(0, Number(data.remaining) || 0);
   const limit = Math.max(1, Number(data.limit) || 1);
-  const pct = Math.min(100, Math.max(0, Math.round((remaining / limit) * 100)));
+  const used = Math.max(0, limit - remaining);
+  const pctExact = (remaining / limit) * 100;
+  const pct = Math.min(100, Math.max(0, Math.round(pctExact)));
+  const barWidth = remaining > 0 ? Math.max(2, Math.min(100, pctExact)) : 0;
+  const estLines = Math.round(remaining / 20);
 
-  document.getElementById('creditNumbers').innerHTML =
-    `<strong>${remaining.toLocaleString()}</strong> / ${limit.toLocaleString()} credits (${pct}%)`;
-  document.getElementById('creditBarFill').style.width = pct + '%';
-  document.getElementById('creditBarTrack').setAttribute('aria-valuenow', String(pct));
+  const isEmpty = remaining <= 0;
+  const isLow = !isEmpty && (remaining < 60000 || pct <= 5);
 
-  if (data.updated) {
-    document.getElementById('creditMeta').textContent =
-      `Helps fund new voiced mod lines · Updated: ${data.updated}`;
+  const bigEl = document.getElementById('creditRemainingBig');
+  const statusEl = document.getElementById('creditStatusPill');
+  const estEl = document.getElementById('creditEstLines');
+  const poolEl = document.getElementById('creditPoolSummary');
+  const fillEl = document.getElementById('creditBarFill');
+  const trackEl = document.getElementById('creditBarTrack');
+  const metaEl = document.getElementById('creditMeta');
+
+  if (bigEl) {
+    bigEl.textContent = remaining.toLocaleString();
+    bigEl.classList.toggle('is-empty', isEmpty);
+    bigEl.classList.toggle('is-low', isLow);
+  } else {
+    document.getElementById('creditNumbers').innerHTML =
+      `<strong>${remaining.toLocaleString()}</strong> credits left (${pct}%)`;
+  }
+
+  if (statusEl) {
+    statusEl.classList.toggle('is-empty', isEmpty);
+    statusEl.classList.toggle('is-low', isLow);
+    if (isEmpty) statusEl.textContent = 'Out of Credits';
+    else if (isLow) statusEl.textContent = 'Running Low';
+    else if (remaining >= 250000) statusEl.textContent = 'Well Stocked';
+    else statusEl.textContent = 'Ready to Voice';
+  }
+
+  if (estEl) {
+    estEl.textContent = isEmpty
+      ? '0 lines left until reset'
+      : `≈ ${estLines.toLocaleString()} voice lines`;
+  }
+
+  if (poolEl) {
+    const pctLabel = remaining > 0 && pct === 0 ? '<1%' : `${pct}%`;
+    poolEl.textContent = `${pctLabel} of ${formatCompactCredits(limit)} cycle pool`;
+  }
+
+  if (fillEl) {
+    fillEl.style.width = barWidth + '%';
+    fillEl.classList.toggle('is-empty', isEmpty);
+    fillEl.classList.toggle('is-low', isLow);
+  }
+  if (trackEl) {
+    trackEl.setAttribute('aria-valuenow', String(pct));
+  }
+
+  if (metaEl) {
+    const usedStr = `${formatCompactCredits(used)} used this cycle`;
+    metaEl.textContent = data.updated
+      ? `${usedStr} · Updated: ${data.updated}`
+      : `${usedStr} · Helps fund new voiced mod lines`;
   }
 }
 

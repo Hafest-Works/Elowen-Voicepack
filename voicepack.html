@@ -192,6 +192,114 @@
  border-color: #3de6c6;
  background: rgba(61, 230, 198, 0.22);
  }
+ /* Redesigned Clear Voicepack Credit Tracker */
+ .vp-credit-tracker {
+ align-items: flex-start;
+ gap: 14px;
+ }
+ .vp-credit-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 8px;
+ margin-bottom: 4px;
+ }
+ .vp-credit-title-wrap {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ flex-wrap: wrap;
+ }
+ .vp-credit-status {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 2px 9px;
+ border-radius: 999px;
+ font-family: 'JetBrains Mono', ui-monospace, monospace;
+ font-size: 0.69rem;
+ font-weight: 600;
+ letter-spacing: 0.04em;
+ text-transform: uppercase;
+ color: #7ef7e0;
+ background: rgba(61, 230, 198, 0.14);
+ border: 1px solid rgba(61, 230, 198, 0.42);
+ }
+ .vp-credit-status.is-low {
+ color: #ffd27d;
+ background: rgba(245, 173, 66, 0.16);
+ border-color: rgba(245, 173, 66, 0.50);
+ }
+ .vp-credit-status.is-empty {
+ color: #ff9c9c;
+ background: rgba(239, 92, 92, 0.16);
+ border-color: rgba(239, 92, 92, 0.50);
+ }
+ .vp-credit-hero-row {
+ display: flex;
+ align-items: baseline;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 8px 14px;
+ margin-bottom: 7px;
+ }
+ .vp-credit-main {
+ display: inline-flex;
+ align-items: baseline;
+ flex-wrap: wrap;
+ gap: 7px;
+ }
+ .vp-credit-big {
+ font-family: 'JetBrains Mono', ui-monospace, monospace;
+ font-size: 1.42rem;
+ font-weight: 700;
+ line-height: 1.1;
+ color: #3de6c6;
+ text-shadow: 0 0 14px rgba(61, 230, 198, 0.25);
+ }
+ .vp-credit-big.is-low {
+ color: #ffd27d;
+ text-shadow: 0 0 14px rgba(245, 173, 66, 0.25);
+ }
+ .vp-credit-big.is-empty {
+ color: #ff9c9c;
+ text-shadow: 0 0 14px rgba(239, 92, 92, 0.25);
+ }
+ .vp-credit-unit {
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: #e8edf7;
+ }
+ .vp-credit-est {
+ display: inline-flex;
+ align-items: center;
+ padding: 2px 9px;
+ border-radius: 7px;
+ font-family: 'JetBrains Mono', ui-monospace, monospace;
+ font-size: 0.74rem;
+ color: #f4d68c;
+ background: rgba(201, 162, 82, 0.13);
+ border: 1px solid rgba(201, 162, 82, 0.34);
+ }
+ .vp-credit-pool {
+ font-family: 'JetBrains Mono', ui-monospace, monospace;
+ font-size: 0.74rem;
+ color: #9eb0cc;
+ }
+ .vp-credit-bar-track {
+ height: 9px;
+ background: rgba(255, 255, 255, 0.09);
+ border: 1px solid rgba(201, 162, 82, 0.28);
+ }
+ .vp-credit-bar-fill.is-low {
+ background: linear-gradient(90deg, #e07b39, #f5ad42, #ffd27d);
+ box-shadow: 0 0 10px rgba(245, 173, 66, 0.55);
+ }
+ .vp-credit-bar-fill.is-empty {
+ background: #ef5c5c;
+ box-shadow: none;
+ }
 </style>
 </head>
 <body id="top">
@@ -231,7 +339,7 @@
       <a class="nav-link" href="community.html">Community Project</a>
     </nav>
  <div class="top-bar" aria-label="ElevenLabs Voice Credits and Support">
- <div class="credit-tracker">
+ <div class="credit-tracker vp-credit-tracker">
  <div class="credit-icon" aria-hidden="true">
  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
@@ -240,12 +348,22 @@
  </svg>
  </div>
  <div class="credit-info">
- <div class="credit-header">
+ <div class="vp-credit-top">
+ <div class="vp-credit-title-wrap">
  <span class="credit-title">ElevenLabs Voice Credits</span>
- <span class="credit-numbers" id="creditNumbers">Loading...</span>
+ <span class="vp-credit-status" id="creditStatusPill">Checking...</span>
  </div>
- <div class="credit-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="creditBarTrack">
- <div class="credit-bar-fill" id="creditBarFill"></div>
+ <span class="vp-credit-pool" id="creditPoolSummary"></span>
+ </div>
+ <div class="vp-credit-hero-row">
+ <div class="vp-credit-main" id="creditNumbers">
+ <span class="vp-credit-big" id="creditRemainingBig">Loading...</span>
+ <span class="vp-credit-unit">credits left to use</span>
+ </div>
+ <span class="vp-credit-est" id="creditEstLines" title="Rough estimate at ~20 credits per voiced dialogue line on ElevenLabs v4 Turbo">Estimating lines...</span>
+ </div>
+ <div class="credit-bar-track vp-credit-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="creditBarTrack">
+ <div class="credit-bar-fill vp-credit-bar-fill" id="creditBarFill"></div>
  </div>
  <div class="credit-meta-row">
  <div class="credit-meta" id="creditMeta">Helps fund new voiced mod lines for Elowen</div>
