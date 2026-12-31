@@ -155,10 +155,17 @@ const PAYPAL_DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=B4MXQ
 
 // 2. Fallback values if credits.json is not yet set up via GitHub Actions:
 const FALLBACK_CREDITS = {
-  remaining: 250000,
-  limit: 500000,
+  remaining: 30524,
+  limit: 2108065,
+  cycle_used: 2077541,
+  prior_cycles_used: 160000,
+  lifetime_used: 2237541,
+  eur_per_1k_credits: 0.075,
+  lifetime_eur: 168,
   updated: "Manual estimate"
 };
+
+let nextResetUnixMs = null;
 
 document.getElementById('paypalDonateBtn').href = PAYPAL_DONATE_URL;
 
@@ -171,7 +178,23 @@ function formatCompactCredits(n) {
 function updateCreditUI(data) {
   const remaining = Math.max(0, Number(data.remaining) || 0);
   const limit = Math.max(1, Number(data.limit) || 1);
-  const used = Math.max(0, limit - remaining);
+  const used = Number.isFinite(Number(data.cycle_used))
+    ? Math.max(0, Number(data.cycle_used))
+    : Math.max(0, limit - remaining);
+  const priorUsed = Math.max(0, Number(data.prior_cycles_used) || 0);
+  const lifetimeUsed = Number.isFinite(Number(data.lifetime_used))
+    ? Math.max(used, Number(data.lifetime_used))
+    : (priorUsed + used);
+  const eurRate = Number(data.eur_per_1k_credits) || 0.075;
+  const lifetimeEur = Number.isFinite(Number(data.lifetime_eur))
+    ? Math.round(Number(data.lifetime_eur))
+    : Math.round((lifetimeUsed / 1000) * eurRate);
+
+  if (Number(data.next_reset_unix) > 0) {
+    nextResetUnixMs = Number(data.next_reset_unix) * 1000;
+    updateResetTimer();
+  }
+
   const pctExact = (remaining / limit) * 100;
   const pct = Math.min(100, Math.max(0, Math.round(pctExact)));
   const barWidth = remaining > 0 ? Math.max(2, Math.min(100, pctExact)) : 0;
@@ -183,6 +206,7 @@ function updateCreditUI(data) {
   const bigEl = document.getElementById('creditRemainingBig');
   const statusEl = document.getElementById('creditStatusPill');
   const estEl = document.getElementById('creditEstLines');
+  const lifetimeEl = document.getElementById('creditLifetimeSpend');
   const poolEl = document.getElementById('creditPoolSummary');
   const fillEl = document.getElementById('creditBarFill');
   const trackEl = document.getElementById('creditBarTrack');
@@ -210,6 +234,10 @@ function updateCreditUI(data) {
     estEl.textContent = isEmpty
       ? '0 lines left until reset'
       : `≈ ${estLines.toLocaleString()} voice lines`;
+  }
+
+  if (lifetimeEl) {
+    lifetimeEl.innerHTML = `Total used: ${formatCompactCredits(lifetimeUsed)} · <strong>~€${lifetimeEur.toLocaleString()}</strong>`;
   }
 
   if (poolEl) {
@@ -245,8 +273,10 @@ fetch('./credits.json', { cache: 'no-store' })
 // ============================================================
 function updateResetTimer() {
   const now = new Date();
-  const nextReset = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1, 0, 0, 0));
-  const diff = Math.max(0, nextReset.getTime() - now.getTime());
+  const targetMs = (nextResetUnixMs && nextResetUnixMs > now.getTime())
+    ? nextResetUnixMs
+    : new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1, 0, 0, 0)).getTime();
+  const diff = Math.max(0, targetMs - now.getTime());
 
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);

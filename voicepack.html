@@ -287,6 +287,27 @@
  font-size: 0.74rem;
  color: #9eb0cc;
  }
+ .vp-credit-lifetime {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 2px 9px;
+ border-radius: 7px;
+ font-family: 'JetBrains Mono', ui-monospace, monospace;
+ font-size: 0.73rem;
+ color: #e8d4ff;
+ background: rgba(139, 104, 232, 0.16);
+ border: 1px solid rgba(139, 104, 232, 0.40);
+ }
+ .vp-credit-lifetime strong {
+ color: #fff0cc;
+ }
+ .vp-credit-badges {
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 6px;
+ }
  .vp-credit-bar-track {
  height: 9px;
  background: rgba(255, 255, 255, 0.09);
@@ -360,7 +381,10 @@
  <span class="vp-credit-big" id="creditRemainingBig">Loading...</span>
  <span class="vp-credit-unit">credits left to use</span>
  </div>
+ <div class="vp-credit-badges">
  <span class="vp-credit-est" id="creditEstLines" title="Rough estimate at ~20 credits per voiced dialogue line on ElevenLabs v4 Turbo">Estimating lines...</span>
+ <span class="vp-credit-lifetime" id="creditLifetimeSpend" title="Cumulative ElevenLabs credits used and estimated spend across all billing cycles (at ~€0.075 / 1k credits)">Total: --</span>
+ </div>
  </div>
  <div class="credit-bar-track vp-credit-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="creditBarTrack">
  <div class="credit-bar-fill vp-credit-bar-fill" id="creditBarFill"></div>

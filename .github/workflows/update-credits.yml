@@ -19,6 +19,14 @@ jobs:
           import json, os, urllib.request
           from datetime import datetime, timezone
 
+          prev = {}
+          if os.path.exists("credits.json"):
+              try:
+                  with open("credits.json", "r", encoding="utf-8") as f:
+                      prev = json.load(f)
+              except Exception:
+                  prev = {}
+
           req = urllib.request.Request(
               "https://api.elevenlabs.io/v1/user/subscription",
               headers={"xi-api-key": os.environ["API_KEY"]}
@@ -28,12 +36,33 @@ jobs:
 
           limit = int(data.get("character_limit", 0))
           used = int(data.get("character_count", 0))
+          next_reset_unix = int(data.get("next_character_count_reset_unix") or 0)
+
+          prev_cycle_used = int(prev.get("cycle_used", max(0, int(prev.get("limit", 0)) - int(prev.get("remaining", 0)))))
+          prior_cycles_used = int(prev.get("prior_cycles_used", 160000))
+          prev_reset_unix = int(prev.get("next_reset_unix", 0))
+          eur_per_1k = float(prev.get("eur_per_1k_credits", 0.075))
+
+          # Detect monthly billing reset (either reset timestamp advanced or character_count dropped)
+          rolled_over = (prev_reset_unix > 0 and next_reset_unix > prev_reset_unix) or (used < prev_cycle_used)
+          if rolled_over and prev_cycle_used > 0:
+              prior_cycles_used += prev_cycle_used
+
+          lifetime_used = prior_cycles_used + used
+          lifetime_eur = round((lifetime_used / 1000.0) * eur_per_1k)
+
           out = {
               "remaining": max(0, limit - used),
               "limit": limit,
+              "cycle_used": used,
+              "prior_cycles_used": prior_cycles_used,
+              "lifetime_used": lifetime_used,
+              "eur_per_1k_credits": eur_per_1k,
+              "lifetime_eur": lifetime_eur,
+              "next_reset_unix": next_reset_unix,
               "updated": datetime.now(timezone.utc).strftime("%b %d, %Y %H:%M UTC")
           }
-          with open("credits.json", "w") as f:
+          with open("credits.json", "w", encoding="utf-8") as f:
               json.dump(out, f, indent=2)
           '
 

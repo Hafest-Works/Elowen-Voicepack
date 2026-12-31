@@ -1,5 +1,10 @@
 {
   "remaining": 30524,
   "limit": 2108065,
+  "cycle_used": 2077541,
+  "prior_cycles_used": 160000,
+  "lifetime_used": 2237541,
+  "eur_per_1k_credits": 0.075,
+  "lifetime_eur": 168,
   "updated": "Dec 31, 2026 20:30 UTC"
 }
