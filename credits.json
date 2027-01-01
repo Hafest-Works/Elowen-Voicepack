@@ -1,11 +1,11 @@
 {
-  "remaining": 30524,
+  "remaining": 28586,
   "limit": 2108065,
-  "cycle_used": 2077541,
+  "cycle_used": 2079479,
   "prior_cycles_used": 160000,
-  "lifetime_used": 2237541,
+  "lifetime_used": 2239479,
   "eur_per_1k_credits": 0.075,
   "lifetime_eur": 168,
   "next_reset_unix": 1798824269,
-  "updated": "Jan 01, 2027 08:45 UTC"
+  "updated": "Jan 01, 2027 12:43 UTC"
 }
