@@ -322,6 +322,9 @@
   function startCurrentTopicPlayback() {
     var entry = getActiveEntry();
     if (!entry) return;
+    if (typeof window.__hafestStopStories === "function") {
+      window.__hafestStopStories();
+    }
 
     if (state.mode === "banter") {
       var q = [];
@@ -403,4 +406,186 @@
   if (initialBtn) {
     applyTopic(initialBtn.getAttribute("data-topic"));
   }
+  window.__hafestStopTalkHub = stopPlayback;
+})();
+
+/**
+ * Fireside Stories Standalone Nordic Audio Players (.vp-story-slot)
+ * Reuses the exact .vp-bar visual language from the Talk Hub voice samples.
+ */
+(function () {
+  "use strict";
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".vp-story-slot[data-story-src]"));
+  if (!slots.length) return;
+
+  var PLAY_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>';
+  var PAUSE_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return "0:00";
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  var instances = [];
+
+  function pauseAllExcept(exceptInst) {
+    instances.forEach(function (inst) {
+      if (inst !== exceptInst && inst.playing) {
+        inst.pause(false);
+      }
+    });
+  }
+
+  window.__hafestStopStories = function () {
+    pauseAllExcept(null);
+  };
+
+  slots.forEach(function (slot) {
+    var src = slot.getAttribute("data-story-src");
+    var fallbackDur = slot.getAttribute("data-story-dur") || "0:00";
+    var speaker = slot.getAttribute("data-story-speaker") || "Narrator";
+
+    var audio = new Audio();
+    audio.preload = "none";
+
+    var bar = document.createElement("div");
+    bar.className = "vp-bar";
+    bar.style.marginTop = "12px";
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vp-play-btn";
+    btn.innerHTML = '<span class="vp-icon">' + PLAY_SVG + '</span><span class="vp-btn-text">Listen</span>';
+
+    var trackWrap = document.createElement("div");
+    trackWrap.className = "vp-track-wrap";
+
+    var statusRow = document.createElement("div");
+    statusRow.className = "vp-status-row";
+    var statusLabel = document.createElement("span");
+    statusLabel.className = "vp-status-label";
+    statusLabel.innerHTML = '<span class="vp-eq" aria-hidden="true"><span></span><span></span><span></span></span>';
+    var statusText = document.createElement("span");
+    statusText.textContent = "Full story audio";
+    statusLabel.appendChild(statusText);
+
+    var timeText = document.createElement("span");
+    timeText.className = "vp-time";
+    timeText.textContent = "0:00 / " + fallbackDur;
+
+    statusRow.appendChild(statusLabel);
+    statusRow.appendChild(timeText);
+
+    var prog = document.createElement("div");
+    prog.className = "vp-progress";
+    prog.setAttribute("role", "progressbar");
+    prog.setAttribute("aria-valuemin", "0");
+    prog.setAttribute("aria-valuemax", "100");
+    prog.setAttribute("aria-valuenow", "0");
+    var fill = document.createElement("div");
+    fill.className = "vp-progress-fill";
+    prog.appendChild(fill);
+
+    trackWrap.appendChild(statusRow);
+    trackWrap.appendChild(prog);
+    bar.appendChild(btn);
+    bar.appendChild(trackWrap);
+    slot.innerHTML = "";
+    slot.appendChild(bar);
+
+    var inst = {
+      playing: false,
+      loaded: false,
+      syncUI: function () {
+        bar.classList.toggle("is-playing", inst.playing);
+        btn.classList.toggle("is-playing", inst.playing);
+        var ic = btn.querySelector(".vp-icon");
+        var tx = btn.querySelector(".vp-btn-text");
+        if (ic) ic.innerHTML = inst.playing ? PAUSE_SVG : PLAY_SVG;
+        if (tx) tx.textContent = inst.playing ? "Pause" : (audio.currentTime > 0 && !audio.ended ? "Resume" : "Listen");
+      },
+      pause: function (reset) {
+        audio.pause();
+        if (reset) {
+          try { audio.currentTime = 0; } catch (e) {}
+          fill.style.width = "0%";
+          prog.setAttribute("aria-valuenow", "0");
+          var tot = isFinite(audio.duration) && audio.duration > 0 ? fmtTime(audio.duration) : fallbackDur;
+          timeText.textContent = "0:00 / " + tot;
+        }
+        inst.playing = false;
+        statusText.textContent = reset ? "Full story audio" : "Paused";
+        inst.syncUI();
+      },
+      play: function () {
+        pauseAllExcept(inst);
+        if (typeof window.__hafestStopTalkHub === "function") {
+          window.__hafestStopTalkHub();
+        }
+        if (!inst.loaded) {
+          audio.src = src;
+          inst.loaded = true;
+        }
+        inst.playing = true;
+        statusText.textContent = "Playing: " + speaker;
+        inst.syncUI();
+        var p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {
+            inst.pause(true);
+            statusText.textContent = "Could not load audio";
+          });
+        }
+      }
+    };
+
+    btn.addEventListener("click", function () {
+      if (inst.playing) {
+        inst.pause(false);
+      } else {
+        inst.play();
+      }
+    });
+
+    prog.addEventListener("click", function (ev) {
+      if (!inst.loaded) {
+        inst.play();
+        return;
+      }
+      if (!isFinite(audio.duration) || audio.duration <= 0) return;
+      var rect = prog.getBoundingClientRect();
+      var pct = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      audio.currentTime = pct * audio.duration;
+    });
+
+    audio.addEventListener("timeupdate", function () {
+      if (!isFinite(audio.duration) || audio.duration <= 0) return;
+      var pct = Math.min(100, (audio.currentTime / audio.duration) * 100);
+      fill.style.width = pct.toFixed(1) + "%";
+      prog.setAttribute("aria-valuenow", String(Math.round(pct)));
+      timeText.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(audio.duration);
+    });
+
+    audio.addEventListener("loadedmetadata", function () {
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        timeText.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(audio.duration);
+      }
+    });
+
+    audio.addEventListener("ended", function () {
+      inst.pause(true);
+      statusText.textContent = "Finished — click to replay";
+    });
+
+    audio.addEventListener("error", function () {
+      if (!inst.playing) return;
+      inst.pause(true);
+      statusText.textContent = "Audio unavailable";
+    });
+
+    instances.push(inst);
+  });
 })();

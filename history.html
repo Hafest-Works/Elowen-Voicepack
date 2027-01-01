@@ -87,6 +87,29 @@
       align-items: center;
       gap: 10px;
     }
+    #histSearchInput {
+      width: 100%;
+      padding: 13px 40px 13px 44px;
+      border-radius: 11px;
+      border: 1px solid rgba(201, 162, 82, 0.38);
+      background: rgba(6, 10, 21, 0.82);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #histSearchInput::placeholder {
+      color: var(--text-dim);
+    }
+    #histSearchInput:focus {
+      border-color: var(--aurora-teal);
+      box-shadow: 0 0 0 3px rgba(61, 230, 198, 0.16), 0 0 18px rgba(61, 230, 198, 0.15);
+    }
+    #histSearchInput::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
     .hist-source-pills {
       display: flex;
       flex-wrap: wrap;
