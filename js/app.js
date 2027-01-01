@@ -949,6 +949,33 @@ if (pluginUploadFormEl) pluginUploadFormEl.addEventListener("submit", async (e) 
 render();
 
 // ============================================================
+// HIDDEN SNAPSHOT DOWNLOAD CLICK TRACKER
+// ============================================================
+document.querySelectorAll('[data-track-snapshot]').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (!VOTES_API_URL) return;
+    const key = 'elowen_dl_dbrev_snapshot';
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch (_) {}
+    const body = JSON.stringify({ action: 'visit', page: '/download/dbrev-snapshot' });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(VOTES_API_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+        return;
+      }
+    } catch (_) {}
+    fetch(VOTES_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body,
+      keepalive: true
+    }).catch(() => {});
+  });
+});
+
+// ============================================================
 // HIDDEN SESSION VISIT TRACKER
 // ============================================================
 (function trackVisit() {

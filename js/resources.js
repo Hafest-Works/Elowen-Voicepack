@@ -485,6 +485,31 @@
     });
   });
 
+  // 4b. Hidden DBReV Snapshot Download Click Tracker
+  document.querySelectorAll('[data-track-snapshot]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!VISIT_API_URL) return;
+      const key = "elowen_dl_dbrev_snapshot";
+      try {
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, "1");
+      } catch (_) {}
+      const body = JSON.stringify({ action: "visit", page: "/download/dbrev-snapshot" });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(VISIT_API_URL, new Blob([body], { type: "text/plain;charset=utf-8" }));
+          return;
+        }
+      } catch (_) {}
+      fetch(VISIT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body,
+        keepalive: true,
+      }).catch(() => {});
+    });
+  });
+
   // 5. Hidden Session Visit Tracker
   (function trackVisit() {
     if (!VISIT_API_URL) return;
