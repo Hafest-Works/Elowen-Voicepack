@@ -589,6 +589,14 @@
         <span class="sync-badge">4 Full Stories · ~13.5 Min</span>
       </div>
 
+      <style>
+        #firesideStories .ef-credits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        #firesideStories .ef-credit-item { display: flex; flex-direction: column; }
+        #firesideStories .vp-story-slot { margin-top: auto; padding-top: 12px; }
+        #firesideStories .vp-bar { margin-top: 0 !important; overflow: hidden; }
+        #firesideStories .vp-track-wrap { min-width: 0; }
+        @media (max-width: 780px) { #firesideStories .ef-credits-grid { grid-template-columns: 1fr; } }
+      </style>
       <div class="ef-credits-grid">
         <article class="ef-credit-item">
           <div class="ef-credit-top">
