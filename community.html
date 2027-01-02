@@ -532,6 +532,10 @@
           <span class="mr-doc-title">↓ AruinElowenBanter.esp Doc (v1.3.1)</span>
           <span class="mr-doc-meta">Speech Coord, Batch 4 Crossovers, ESL (.md)</span>
         </a>
+        <a class="mr-doc-btn" href="docs/Hafest_External_Banter_Bridge_Template.zip" download>
+          <span class="mr-doc-title">↓ External Banter Bridge Template (.zip)</span>
+          <span class="mr-doc-meta">Zero-Master ESL + PSC/PEX + xEdit Scaffold</span>
+        </a>
         <a class="mr-doc-btn" href="https://drive.google.com/file/d/1MBbed8MzULw0n8pe8cNdYWugaTRZ7XHD/view?usp=sharing" data-track-snapshot="community" target="_blank" rel="noopener noreferrer">
           <span class="mr-doc-title">↗ DBReV Elowen Raw Snapshot (3.0 GB)</span>
           <span class="mr-doc-meta">Unmaintained Jan 1 Export · Google Drive (.7z)</span>
@@ -577,17 +581,17 @@
             <thead><tr><th>Global EditorID</th><th>Local FormID</th><th>Default</th><th>Notes / Range</th></tr></thead>
             <tbody>
               <tr><td><code>ElowenFollowState</code></td><td><code>xx015158</code></td><td><code>0</code></td><td><code>0</code> Dismissed · <code>1</code> Following · <code>2</code> Waiting</td></tr>
-              <tr><td><code>ElowenFollowDistance</code></td><td><code>xx024A6A</code></td><td><code>1</code></td><td><code>0</code> Close (72/144) · <code>1</code> Medium (128/256) · <code>2</code> Far (280/512) (MCM-wired)</td></tr>
+              <tr><td><code>ElowenFollowDistance</code></td><td><code>xx024A6A</code></td><td><code>1</code></td><td><code>0</code> Close (140/240) · <code>1</code> Medium (240/384) · <code>2</code> Far (384/640) (MCM-wired)</td></tr>
               <tr><td><code>ElowenAffinity</code></td><td><code>xx01A63A</code></td><td><code>0</code></td><td>Friendship score (<code>&gt;= 25</code> Spark / Early Heat, <code>50</code> Depth T2 / Nutmeg Ride Trust, <code>65</code> Note 2, <code>80+</code> Breakthrough)</td></tr>
               <tr><td><code>ElowenRomanceStage</code></td><td><code>xx01A63C</code></td><td><code>0</code></td><td><code>0</code> Friends · <code>1</code> Spark · <code>2</code> Courting · <code>3</code> Engaged · <code>4</code> Married</td></tr>
-              <tr><td><code>ElowenIdleChance</code> / <code>QAEnabled</code></td><td><code>xx01F907</code> / <code>08</code></td><td><code>100</code> / <code>1</code></td><td>Solo radiant/location chatter % &amp; Quest commentary toggle (MCM-wired)</td></tr>
+              <tr><td><code>ElowenIdleChance</code> / <code>QAEnabled</code></td><td><code>xx01F907</code> / <code>08</code></td><td><code>50</code> / <code>1</code></td><td>Solo radiant/location chatter % &amp; Quest commentary toggle (MCM-wired)</td></tr>
               <tr><td><code>ElowenVoiceQuiet</code></td><td><code>xx024A6D</code></td><td><code>0</code></td><td>Cross-Mod Speech Coordinator quiet gate (gates <code>ElowenRadiantQuest</code>, <code>ElowenQuestAwareness</code> &amp; <code>EB1_AngerIdle</code>)</td></tr>
               <tr><td><code>ElowenHeatActive</code> / <code>Enabled</code> / <code>ForceFTB</code></td><td><code>xx01F909</code> / <code>0B</code> / <code>0E</code></td><td><code>0/1/0</code></td><td>Affinity 25+ Heat Cycle state, toggle &amp; Fade-to-Black override (MCM-wired; Anytime Intimacy ignores <code>Enabled</code>)</td></tr>
               <tr><td><code>ElowenLastIntimacyDay</code></td><td><em>by EDID</em></td><td><code>-1</code></td><td>v1.8 timestamp updated on Anytime Intimacy / Heat completion; broadcasts <code>Hafest_IntimacyComplete("Elowen")</code></td></tr>
               <tr><td><code>ElowenNutmegStage</code> / <code>Method</code> / <code>PlayerTrusted</code></td><td><em>by EDID</em></td><td><code>0/0/0</code></td><td>v1.8 Nutmeg stage (<code>0</code> seeking, <code>1</code> spotted, <code>2</code> heist wait, <code>3</code> unlocked), method (<code>1</code> Pay, <code>2</code> Exch, <code>3</code> Heist, <code>4</code> Skip) &amp; Affinity 50+ riding trust</td></tr>
               <tr><td><code>ElowenNutmegMountEnabled</code> / <code>SaddlebagsEnabled</code> / <code>CombatDismount</code></td><td><em>by EDID</em></td><td><code>1/1/1</code></td><td>v1.8 Nutmeg auto-mount, saddlebags &amp; combat-dismount toggles (MCM-wired)</td></tr>
               <tr><td><code>ElowenGrowthEnabled</code> / <code>Notify</code> / <code>TraitEn*</code></td><td><code>xx024A2B</code>–<code>32</code></td><td><code>1</code></td><td>Traveler Growth master toggle, notifications &amp; 6 trait toggles (MCM-wired)</td></tr>
-              <tr><td><code>ElowenCombatMode</code> / <code>ElowenNoFriendlyFire</code></td><td><code>xx024BA1</code> / <code>BA2</code></td><td><code>0/1</code></td><td>v1.8.5 MCM Combat Style (<code>0</code> Balanced, <code>1</code> Archer, <code>2</code> Mage, <code>3</code> Melee) &amp; Friendly Fire Protection perk toggle</td></tr>
+              <tr><td><code>ElowenCombatMode</code> / <code>ElowenNoFriendlyFire</code></td><td><code>xx024BA1</code> / <code>BA2</code></td><td><code>0/1</code></td><td>v1.8.5 MCM Combat Style (<code>0</code> Balanced, <code>1</code> Archer, <code>2</code> Mage, <code>3</code> Melee, <code>4</code> Passive) &amp; Friendly Fire Protection perk toggle</td></tr>
               <tr><td><code>ElowenHearthOutfitEnabled</code> / <code>SleepHabitEnabled</code> / <code>DailyTeaEnabled</code></td><td><em>by EDID</em></td><td><code>1/1/1</code></td><td>v1.7 Cozy Hearth Wardrobe, Lilmothiit Sleep Habit &amp; Magic-Warmed Herbal Tea toggles (MCM-wired)</td></tr>
             </tbody>
           </table>
@@ -775,6 +779,42 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 - UTF-8 Localization ESLs: launch SSEEdit with -cp:utf-8, mirror new Root hub Link To (TCLT) entries into _DE.esp overrides, 0 NPC_/SCEN overrides
 - TalkingActivator CTD guard: GetIsID in Quest Dialogue Conditions slot 0; strip all stray GetWantBlocking slots</pre>
         </details>
+      </article>
+
+      <!-- PANEL 5: OPEN-SOURCE EXTERNAL BANTER BRIDGE TEMPLATE -->
+      <article class="mr-panel" id="res-banter-template" data-mod="shared">
+        <div class="mr-panel-head">
+          <div>
+            <div class="eyebrow">Open-Source Starter Kit · Zero Hard Masters · HEDR 1.71 ESL · 0% Idle Polling</div>
+            <h3>External Follower Banter Bridge Template</h3>
+            <p class="mr-panel-sub">Plug any custom Skyrim SE follower into Elowen, Aruin, and the 8-Second Speech Coordinator without adding hard ESP masters or background polling loops.</p>
+          </div>
+          <div class="mr-panel-actions">
+            <a class="btn-outline" href="docs/Hafest_External_Banter_Bridge_Template.zip" download>↓ Download Starter Kit (.zip)</a>
+            <a class="btn-outline" href="docs/Hafest_External_Banter_Bridge_Template.md" download>↓ Read Contract (.md)</a>
+          </div>
+        </div>
+
+        <div class="mr-facts-grid">
+          <div class="mr-fact"><span class="mr-fact-lbl">Included Scripts</span><span class="mr-fact-val">HafestExtBanter_TemplateScript + PlayerAlias (.psc &amp; .pex)</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">SSEEdit Scaffold</span><span class="mr-fact-val">Scaffold_External_Banter_ESL.pas (4.1.5f)</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">ModEvent Bus</span><span class="mr-fact-val">AEBanter_MuteSolo / AEBanter_UnmuteSolo</span></div>
+          <div class="mr-fact"><span class="mr-fact-lbl">Pacing Engine</span><span class="mr-fact-val">Async OnUpdate + GetCurrentRealTime() (Drift-Free)</span></div>
+        </div>
+
+        <h4 class="mr-subhead">Soft-Lookup Contract (<code>Game.GetFormFromFile</code> — Zero Hard Masters)</h4>
+        <div class="mr-table-wrap">
+          <table class="mr-table">
+            <thead><tr><th>Plugin</th><th>EditorID</th><th>Local FormID</th><th>Role in External Banter</th></tr></thead>
+            <tbody>
+              <tr><td><code>ElowenFollower.esp</code></td><td><code>ElowenRef</code> / <code>ElowenFollowState</code></td><td><code>0x00FB03</code> / <code>0x015158</code></td><td>Resolve Elowen actor &amp; confirm active following (<code>== 1</code>)</td></tr>
+              <tr><td><code>ElowenFollower.esp</code></td><td><code>ElowenVoiceQuiet</code> / <code>ElowenStoryActive</code></td><td><code>0x024A6D</code> / <code>0x024BAB</code></td><td>Standalone quiet-gate fallback &amp; Fireside Story non-interrupt check</td></tr>
+              <tr><td><code>AruinFollower.esp</code></td><td><code>AruinRef</code> / <code>AruinFollowState</code></td><td><code>0x00AC1D</code> / <code>0x02098D</code></td><td>Resolve Aruin actor &amp; confirm active following (<code>== 1</code>)</td></tr>
+              <tr><td><code>AruinFollower.esp</code></td><td><code>AruinVoiceQuiet</code> / <code>AruinStoryActive</code></td><td><code>0x02718E</code> / <code>0x027492</code></td><td>Standalone quiet-gate fallback &amp; Grandmother's Story non-interrupt check</td></tr>
+              <tr><td><code>AruinElowenBanter.esp</code></td><td><code>AEBanter_MuteSolo</code> / <code>UnmuteSolo</code></td><td><em>SKSE ModEvent</em></td><td>Optional: holds both quiet gates during banter &amp; runs 8-second post-banter buffer</td></tr>
+            </tbody>
+          </table>
+        </div>
       </article>
     </section>
 
