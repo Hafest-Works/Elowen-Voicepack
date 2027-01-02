@@ -761,6 +761,7 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
               <tr><td><strong>Cloned Quest Alias Rebind</strong></td><td>Cloning a <code>QUST</code> in SSEEdit copies <code>VMAD\Aliases[0]\Object Union\Object v2\FormID</code> from the template quest. Always rebind it to the new quest so <code>PlayerAlias</code> hooks (<code>OnSleepStop</code>, <code>OnLocationChange</code>, <code>OnMenuClose</code>) actually attach!</td></tr>
               <tr><td><strong>UTF-8 Localization &amp; Root Hub <code>Link To</code></strong></td><td>Launch SSEEdit with <code>-cp:utf-8</code> when building translation ESLs (<code>_DE.esp</code>), avoid <code>NPC_</code>/<code>SCEN</code> overrides, and always mirror newly added Root hub <code>Link To</code> (<code>TCLT</code>) entries onto existing <code>_DE.esp</code> overrides so Rule of One doesn't hide new topics.</td></tr>
               <tr><td><strong>TalkingActivator CTD Safety</strong></td><td>Always place <code>GetIsID</code> in slot 0 of <code>Quest Dialogue Conditions</code> on Start Game Enabled dialogue quests and strip every phantom <code>GetWantBlocking</code> condition row auto-created by <code>Add(info, 'Conditions', True)</code>.</td></tr>
+              <tr><td><strong>Vanilla <code>DNAM</code> Shared Info Rule (Undocumented)</strong></td><td>When reusing vanilla NPC lines via <code>DNAM</code> Shared Info wrappers (zero redistributed Bethesda audio, auto-localized), Skyrim SE <code>Actor.Say()</code> <strong>silently fails</strong> if the target <code>INFO</code> belongs to a stopped vanilla quest (<code>Start Game Enabled = 0</code> or temporary <code>SCEN</code> quests like <code>C03</code> / <code>DialogueCompanionsFarkasAthis2</code>). Only target <code>INFO</code>s owned by always-running <code>SGE = 1</code> quests (e.g., <code>DialogueCompanionsJorrvaskr</code>, <code>DialogueWinterholdCollege</code>), remove wrapper <code>Responses</code>, and never chain <code>DNAM &rarr; DNAM</code>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -777,7 +778,8 @@ You are free to dissect, expand, translate, or add new location/mod banter scene
 - Skyrim SE PNAM head: always write explicit PNAM = 00000000 on logical head INFO + Random End = 1 per tier
 - Cloned Quest Alias Rebind: always rebind VMAD\Aliases[0] FormID to the new quest so PlayerAlias hooks attach
 - UTF-8 Localization ESLs: launch SSEEdit with -cp:utf-8, mirror new Root hub Link To (TCLT) entries into _DE.esp overrides, 0 NPC_/SCEN overrides
-- TalkingActivator CTD guard: GetIsID in Quest Dialogue Conditions slot 0; strip all stray GetWantBlocking slots</pre>
+- TalkingActivator CTD guard: GetIsID in Quest Dialogue Conditions slot 0; strip all stray GetWantBlocking slots
+- Vanilla DNAM Shared Info rule: Actor.Say() silently drops DNAM redirects whose target INFO belongs to a stopped (SGE=0) or temporary SCEN quest -> ONLY target always-running SGE=1 quests (e.g. DialogueCompanionsJorrvaskr, DialogueWinterholdCollege), strip wrapper Responses, and never chain DNAM -> DNAM</pre>
         </details>
       </article>
 
